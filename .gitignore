@@ -1,0 +1,17 @@
+# data
+data/raw/
+data/processed/
+data/samples/
+
+# model weights and outputs
+outputs/checkpoints/
+outputs/predictions/
+*.pt
+*.pth
+*.ckpt
+
+# python / notebooks
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
