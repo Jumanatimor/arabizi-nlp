@@ -2,6 +2,7 @@
 data/raw/
 data/processed/
 data/samples/
+data/splits/
 
 # model weights and outputs
 outputs/checkpoints/
