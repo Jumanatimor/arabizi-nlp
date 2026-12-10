@@ -1,0 +1,15 @@
+{
+  "nfkc": true,
+  "remove_zero_width": true,
+  "remove_emoji": true,
+  "unify_apostrophes": true,
+  "eastern_digits": true,
+  "lowercase": true,
+  "squash_repeats": 0,
+  "punct_spacing": "keep",
+  "arabic_in_franco": "keep",
+  "attach_article": true,
+  "attach_clitics": true,
+  "whitespace": true,
+  "drop_blank_lines": true
+}

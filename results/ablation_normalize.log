@@ -1,0 +1,35 @@
+cache: 976,252 train lines, 97,394 dev lines (100s)
+  done: all steps off (raw text)  B1 0.15232  B2 0.16038  (400s)
+  done: remove_zero_width OFF  B1 0.15225  B2 0.16031  (558s)
+  done: reference (default config)  B1 0.15225  B2 0.16031  (561s)
+  done: nfkc OFF  B1 0.15224  B2 0.16029  (562s)
+  done: remove_emoji OFF  B1 0.15225  B2 0.16031  (507s)
+  done: unify_apostrophes OFF  B1 0.15232  B2 0.16037  (525s)
+  done: eastern_digits OFF  B1 0.15225  B2 0.16031  (527s)
+  done: lowercase OFF  B1 0.15225  B2 0.16031  (533s)
+  done: squash_repeats 0 (off)  B1 0.15227  B2 0.16033  (456s)
+  done: squash_repeats 1  B1 0.15230  B2 0.16036  (521s)
+  done: arabic_in_franco remove  B1 0.15226  B2 0.16032  (536s)
+  done: punct_spacing separate  B1 0.29335  B2 0.29548  (551s)
+  done: whitespace OFF  B1 0.15225  B2 0.16031  (467s)
+  done: attach_article ON  B1 0.12425  B2 0.12680  (608s)
+  done: attach_clitics ON  B1 0.13195  B2 0.14070  (652s)
+  done: attach_article + attach_clitics ON  B1 0.10195  B2 0.10085  (722s)
+| run                                |   train_lines_equal_tokens_pct |   B1_cer |   B1_delta |   B2_cer |   B2_delta |   B2_wer |   B2_oov |
+|:-----------------------------------|-------------------------------:|---------:|-----------:|---------:|-----------:|---------:|---------:|
+| reference (default config)         |                       26.92000 |  0.15225 |    0.00000 |  0.16031 |    0.00000 |  0.46632 |  0.09887 |
+| all steps off (raw text)           |                       26.93000 |  0.15232 |    0.00007 |  0.16038 |    0.00007 |  0.46652 |  0.09922 |
+| nfkc OFF                           |                       26.92000 |  0.15224 |   -0.00001 |  0.16029 |   -0.00001 |  0.46630 |  0.09887 |
+| remove_zero_width OFF              |                       26.92000 |  0.15225 |    0.00000 |  0.16031 |    0.00000 |  0.46632 |  0.09887 |
+| remove_emoji OFF                   |                       26.92000 |  0.15225 |    0.00000 |  0.16031 |    0.00000 |  0.46632 |  0.09887 |
+| unify_apostrophes OFF              |                       26.92000 |  0.15232 |    0.00006 |  0.16037 |    0.00007 |  0.46648 |  0.09909 |
+| eastern_digits OFF                 |                       26.92000 |  0.15225 |    0.00000 |  0.16031 |   -0.00000 |  0.46632 |  0.09887 |
+| lowercase OFF                      |                       26.92000 |  0.15225 |   -0.00000 |  0.16031 |    0.00000 |  0.46632 |  0.09887 |
+| squash_repeats 0 (off)             |                       26.92000 |  0.15227 |    0.00002 |  0.16033 |    0.00002 |  0.46638 |  0.09901 |
+| squash_repeats 1                   |                       26.92000 |  0.15230 |    0.00005 |  0.16036 |    0.00005 |  0.46643 |  0.09888 |
+| punct_spacing separate             |                        4.61000 |  0.29335 |    0.14109 |  0.29548 |    0.13518 |  0.95373 |  0.22196 |
+| arabic_in_franco remove            |                       26.91000 |  0.15226 |    0.00001 |  0.16032 |    0.00001 |  0.46635 |  0.09890 |
+| whitespace OFF                     |                       26.92000 |  0.15225 |    0.00000 |  0.16031 |    0.00000 |  0.46632 |  0.09887 |
+| attach_article ON                  |                       34.95000 |  0.12425 |   -0.02800 |  0.12680 |   -0.03351 |  0.34006 |  0.09963 |
+| attach_clitics ON                  |                       43.57000 |  0.13195 |   -0.02030 |  0.14070 |   -0.01961 |  0.34949 |  0.09203 |
+| attach_article + attach_clitics ON |                       65.30000 |  0.10195 |   -0.05030 |  0.10085 |   -0.05946 |  0.22406 |  0.08750 |

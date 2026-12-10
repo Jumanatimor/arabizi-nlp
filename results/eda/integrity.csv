@@ -1,0 +1,10 @@
+﻿,value
+rows,542947
+empty/blank Franco,11
+empty/blank Egyptian,1
+duplicate IDs,0
+"duplicate (Franco, Egyptian) rows (extra copies)",14
+duplicate Franco rows (extra copies),25
+duplicate Egyptian rows (extra copies),39
+Franco strings mapping to >1 different target,2
+Franco == Egyptian (identical cells),121

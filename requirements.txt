@@ -3,3 +3,9 @@ numpy
 matplotlib
 torch
 tqdm
+rapidfuzz          # fast Levenshtein for metrics.py (pure-Python fallback exists)
+tabulate           # markdown tables in reports
+nbformat           # build/execute notebooks/01_eda.ipynb
+nbconvert
+ipykernel
+pytest

@@ -16,3 +16,13 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+# raw data, generated data and big caches
+data/*.csv
+data/*.log
+data/processed/
+results/eda/eda_stats.pkl
+
+# baseline model (regenerate with src/baseline.py)
+models/
+# dev predictions: commit only the gzipped copies
+results/predictions/*.csv
