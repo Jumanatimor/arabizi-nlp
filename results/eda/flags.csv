@@ -1,0 +1,16 @@
+﻿property,rows,% rows
+Franco: rows with uppercase,413422,76.14%
+Franco: rows with Western digits,538097,99.11%
+Franco: rows with Arabic-Indic digits,4844,0.89%
+Franco: rows with ANY Arabic letter,89152,16.42%
+Franco: rows MOSTLY Arabic (>30% of letters),18378,3.38%
+"Franco: rows with accented Latin (é, ü…)",9019,1.66%
+Franco: rows with emoji,5985,1.10%
+Egyptian: rows with emoji,6083,1.12%
+Egyptian: rows with Latin letters,179175,33.00%
+Egyptian: rows with Western digits 0-9,361627,66.60%
+Egyptian: rows with Arabic-Indic digits,64224,11.83%
+Egyptian: rows with tashkeel,452173,83.28%
+Egyptian: rows with tatweel ـ,74614,13.74%
+rows with zero-width chars (F / E),98 / 195,
+rows with odd whitespace (F / E),62 / 99,

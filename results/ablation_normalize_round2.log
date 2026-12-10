@@ -1,0 +1,20 @@
+  done: all steps off (raw text)  B1 0.15017  B2 0.15095  (373s)
+  done: attach_clitics OFF  B1 0.12231  B2 0.12177  (599s)
+  done: attach_article OFF  B1 0.13277  B2 0.13515  (662s)
+  done: reference R2 (default + attach_article + attach_clitics)  B1 0.10335  B2 0.10256  (746s)
+  done: attach both OFF  B1 0.15010  B2 0.15088  (570s)
+  done: squash_repeats 0 (off)  B1 0.10337  B2 0.10258  (1016s)
+  done: unify_apostrophes OFF  B1 0.10344  B2 0.10265  (1120s)
+  done: squash_repeats 1  B1 0.10340  B2 0.10261  (1043s)
+  done: arabic_in_franco remove  B1 0.10336  B2 0.10258  (919s)
+| run                                                      |   train_lines_equal_tokens_pct |   B1_cer |   B1_delta |   B2_cer |   B2_delta |   B2_wer |   B2_oov |
+|:---------------------------------------------------------|-------------------------------:|---------:|-----------:|---------:|-----------:|---------:|---------:|
+| reference R2 (default + attach_article + attach_clitics) |                       65.30000 |  0.10335 |    0.00000 |  0.10256 |    0.00000 |  0.23120 |  0.09450 |
+| all steps off (raw text)                                 |                       26.93000 |  0.15017 |    0.04682 |  0.15095 |    0.04839 |  0.47657 |  0.10865 |
+| attach_article OFF                                       |                       43.57000 |  0.13277 |    0.02941 |  0.13515 |    0.03258 |  0.36327 |  0.09998 |
+| attach_clitics OFF                                       |                       34.95000 |  0.12231 |    0.01896 |  0.12177 |    0.01921 |  0.34735 |  0.10879 |
+| attach both OFF                                          |                       26.92000 |  0.15010 |    0.04675 |  0.15088 |    0.04831 |  0.47637 |  0.10830 |
+| unify_apostrophes OFF                                    |                       65.28000 |  0.10344 |    0.00008 |  0.10265 |    0.00008 |  0.23141 |  0.09477 |
+| squash_repeats 0 (off)                                   |                       65.30000 |  0.10337 |    0.00001 |  0.10258 |    0.00001 |  0.23125 |  0.09462 |
+| squash_repeats 1                                         |                       65.30000 |  0.10340 |    0.00005 |  0.10261 |    0.00005 |  0.23131 |  0.09452 |
+| arabic_in_franco remove                                  |                       65.28000 |  0.10336 |    0.00001 |  0.10258 |    0.00001 |  0.23123 |  0.09451 |

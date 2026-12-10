@@ -1,0 +1,28 @@
+{
+  "min_freq": 3,
+  "config": {
+    "nfkc": true,
+    "remove_zero_width": true,
+    "remove_emoji": true,
+    "unify_apostrophes": true,
+    "eastern_digits": true,
+    "lowercase": true,
+    "squash_repeats": 0,
+    "punct_spacing": "keep",
+    "arabic_in_franco": "keep",
+    "attach_article": true,
+    "attach_clitics": true,
+    "whitespace": true,
+    "drop_blank_lines": true
+  },
+  "src_vocab_size": 1326,
+  "tgt_vocab_size": 1759,
+  "src_distinct_chars_in_train": 2992,
+  "tgt_distinct_chars_in_train": 3700,
+  "train_src_char_coverage": 0.999998,
+  "train_tgt_char_coverage": 0.999997,
+  "dev_src_unk_rate": 5.438490198791129e-06,
+  "dev_tgt_unk_rate": 5.548715599732642e-06,
+  "dev_src_unk_chars": 114,
+  "dev_tgt_unk_chars": 98
+}
