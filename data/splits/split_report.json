@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "articles": {
+    "train": 502420,
+    "dev": 10000,
+    "test_internal": 10000
+  },
+  "lines": {
+    "train": 4889577,
+    "dev": 97394,
+    "test_internal": 97929
+  },
+  "leakage_exact_franco_line_in_train": {
+    "dev": {
+      "lines": 97394,
+      "lines_seen_in_train": 889,
+      "pct": 0.91,
+      "lines_5plus_words_seen_in_train": 216,
+      "pct_5plus_words": 0.24
+    },
+    "test_internal": {
+      "lines": 97929,
+      "lines_seen_in_train": 818,
+      "pct": 0.84,
+      "lines_5plus_words_seen_in_train": 231,
+      "pct_5plus_words": 0.26
+    }
+  }
+}
