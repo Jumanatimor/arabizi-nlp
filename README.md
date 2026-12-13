@@ -39,6 +39,14 @@ Transformer sizes (9M, 27M and 47M parameters; run with `--arch transformer --tr
 | 27M | `--d_model 384 --heads 6 --enc_layers 6 --dec_layers 6 --ff 1536` |
 | 47M | `--d_model 512 --heads 8 --enc_layers 6 --dec_layers 6 --ff 2048` |
 
+**One model on both GPUs** (full training runs; works for both architectures). Use `--run_name`, because `torchrun`
+rejects `--run`:
+```bash
+!torchrun --standalone --nproc_per_node=2 src/train_bilstm.py --run_name NAME --train_split train_filtered --epochs 3 --max_hours 10 ...
+```
+`--max_tokens` is per GPU, so every step sees twice the data and an epoch has half as many steps. Do not compare runs
+with different numbers of GPUs by step count. `--max_hours` now counts the current session only.
+
 Save `models/<run>/last.pt` before a session ends; with it in place, the same command resumes the run.
 
 ## Status (13 Dec 2026, data v1)

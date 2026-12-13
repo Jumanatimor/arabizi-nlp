@@ -19,6 +19,8 @@ Evaluation
 Usage
     python src/char_data.py --max_len 512                         # optional: build the train cache first
     python src/train_bilstm.py --run bilstm_v1 --epochs 3          # train (resumes if the run exists)
+    torchrun --standalone --nproc_per_node=2 src/train_bilstm.py --run_name X   # one model on 2 GPUs: --max_tokens is per GPU,
+                                                                   # so each step sees 2x the data and an epoch has half the steps
     python src/train_bilstm.py --run bilstm_v1 --eval_full         # score best.pt on the whole dev set
     python src/train_bilstm.py --run smoke --limit 20000 --max_steps 200 --eval_every 100   # smoke test
 
@@ -277,18 +279,38 @@ def hard_exit(code: int = 0):
     sys.exit(code)
 
 
+def setup_distributed():
+    """(rank, world, device). Started with torchrun: one process per GPU. Otherwise: a single process."""
+    world = int(os.environ.get("WORLD_SIZE", 1))
+    if world == 1:
+        return 0, 1, torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    import datetime
+    rank, local = int(os.environ["RANK"]), int(os.environ["LOCAL_RANK"])
+    cuda = torch.cuda.is_available()
+    if cuda:
+        torch.cuda.set_device(local)
+    # long timeout: the other processes wait while rank 0 builds the cache or scores the dev sample
+    torch.distributed.init_process_group("nccl" if cuda else "gloo", timeout=datetime.timedelta(hours=2))
+    if rank != 0:
+        sys.stdout = open(os.devnull, "w")       # only rank 0 prints
+    return rank, world, torch.device("cuda", local) if cuda else torch.device("cpu")
+
+
 def train(args):
     from metrics import evaluate
     keep_awake(True)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    rank, world, device = setup_distributed()
+    main_proc = rank == 0
     if device.type != "cuda":
         print("WARNING: no CUDA GPU found, training on CPU will be very slow")
     torch.manual_seed(args.seed); np.random.seed(args.seed); random.seed(args.seed)
     vs, vt = load_vocabs()
     path = cache_path(args.max_len, args.train_split) + (f"_n{args.limit}" if args.limit else "")
-    if not os.path.exists(os.path.join(path, "meta.json")):
+    if main_proc and not os.path.exists(os.path.join(path, "meta.json")):
         print(f"building train cache {path} ...")
         build_cache(args.max_len, args.train_split, args.limit)
+    if world > 1:
+        torch.distributed.barrier()
     cache = PairCache(path)
     keep = np.nonzero((cache.src_len > 0) & (cache.tgt_len > 0) & (cache.tgt_len <= int(1.5 * args.max_len)))[0]
     print(f"train segments: {len(cache):,} ({len(keep):,} kept), cache meta: {cache.meta}")
@@ -302,11 +324,12 @@ def train(args):
     model_dir = os.path.join(ROOT, "models", args.run)
     log_dir = os.path.join(ROOT, "results", "runs", args.run)
     os.makedirs(model_dir, exist_ok=True); os.makedirs(log_dir, exist_ok=True)
-    with open(os.path.join(model_dir, "args.json"), "w", encoding="utf-8") as fh:
-        json.dump(vars(args), fh, indent=2)
+    if main_proc:
+        with open(os.path.join(model_dir, "args.json"), "w", encoding="utf-8") as fh:
+            json.dump({**vars(args), "gpus": world}, fh, indent=2)
 
     lengths =np.maximum(cache.src_len, cache.tgt_len)
-    epoch_batches = len(token_batches(lengths[keep], args.max_tokens, np.random.default_rng(0)))
+    epoch_batches = len(token_batches(lengths[keep], args.max_tokens, np.random.default_rng(0))) // world
     total = args.max_steps or epoch_batches * args.epochs
     step, epoch, batch_in_epoch, best, elapsed_prev = 0, 0, 0, float("inf"), 0.0
     last_ckpt = os.path.join(model_dir, "last.pt")
@@ -321,15 +344,22 @@ def train(args):
                 torch.cuda.set_rng_state(ck["rng"]["cuda"].cpu())
         print(f"resumed from step {step} (epoch {epoch}, batch {batch_in_epoch}, best dev CER {best:.4f}, "
               f"{elapsed_prev:.2f} h already trained)")
-    print(f"{epoch_batches:,} batches per epoch, {total:,} steps planned")
+    print(f"{epoch_batches:,} steps per epoch, {total:,} steps planned, {world} process(es)")
+    net = model                                  # what the training step calls; `model` is used for saving and decoding
+    if world > 1:
+        net = torch.nn.parallel.DistributedDataParallel(model)   # averages the gradients over the processes
+        if rank:
+            torch.manual_seed(args.seed + 1000 * rank + step)    # different dropout masks per process
 
     dev = load_dev(args.eval_lines, seed=1)
     dev_src, dev_ref = dev.Franco_norm.tolist(), dev.Egyptian.tolist()
-    logf = open(os.path.join(log_dir, "log.jsonl"), "a", encoding="utf-8")
+    logf = open(os.path.join(log_dir, "log.jsonl") if main_proc else os.devnull, "a", encoding="utf-8")
 
     def save(name):
         """Atomic: write to a temp file, then rename over the old checkpoint, so a crash mid-save
         never leaves a corrupt last.pt / best.pt behind."""
+        if not main_proc:
+            return
         final = os.path.join(model_dir, name)
         tmp = final + ".tmp"
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "scaler": scaler.state_dict(),
@@ -340,21 +370,23 @@ def train(args):
                     "args": vars(args)}, tmp)
         os.replace(tmp, final)
 
-    t_start, t_log = time.time() - elapsed_prev * 3600, time.time()
+    t_session = time.time()
+    t_start, t_log = t_session - elapsed_prev * 3600, t_session
     tok_count, loss_sum, n_sum = 0, 0.0, 0
     stop = step >= total                         # resumed a finished run: don't train extra steps
     while not stop:
         batches = token_batches(lengths[keep], args.max_tokens, np.random.default_rng(args.seed + epoch))
-        for bi, b in enumerate(batches):
-            if bi < batch_in_epoch:              # resuming: skip batches already trained in this epoch
-                continue
-            batch_in_epoch = bi + 1
+        # every step uses `world` batches, one per process. batch_in_epoch counts batches (not steps), so a run
+        # can resume with a different number of GPUs. A last incomplete group of batches is skipped.
+        for bi in range(batch_in_epoch, len(batches) - world + 1, world):
+            b = batches[bi + rank]
+            batch_in_epoch = bi + world
             model.train()
             src, sl, tin, tout = make_batch(cache, keep[b], device)
             for g in opt.param_groups:
                 g["lr"] = lr_at(step, args, total)
             with torch.autocast("cuda", dtype=torch.float16, enabled=device.type == "cuda"):
-                logits = model(src, sl, tin)
+                logits = net(src, sl, tin)
             loss = F.cross_entropy(logits.float().view(-1, logits.size(-1)), tout.view(-1),
                                    ignore_index=PAD, label_smoothing=args.label_smoothing)
             opt.zero_grad(set_to_none=True)
@@ -369,7 +401,7 @@ def train(args):
             if step % args.log_every == 0:
                 dt = time.time() - t_log
                 rec = {"step": step, "epoch": epoch, "loss": loss_sum / max(1, n_sum), "lr": opt.param_groups[0]["lr"],
-                       "src_tok_per_s": tok_count / dt, "elapsed_h": (time.time() - t_start) / 3600,
+                       "src_tok_per_s": world * tok_count / dt, "elapsed_h": (time.time() - t_start) / 3600,
                        "gpu_mem_gb": torch.cuda.max_memory_allocated() / 2**30 if device.type == "cuda" else 0}
                 eta = (total - step) * dt / args.log_every / 3600
                 print(f"step {step:,}/{total:,} ep {epoch} loss {rec['loss']:.4f} lr {rec['lr']:.2e} "
@@ -377,7 +409,9 @@ def train(args):
                 logf.write(json.dumps(rec) + "\n"); logf.flush()
                 t_log, tok_count, loss_sum, n_sum = time.time(), 0, 0.0, 0
 
-            if step % args.eval_every == 0 or step == total:
+            if not main_proc:
+                pass                             # rank 0 scores and saves; the others wait at the next step
+            elif step % args.eval_every == 0 or step == total:
                 preds = transliterate_lines(model, dev_src, vs, vt, device, args.max_len)
                 res = evaluate(preds, dev_ref)
                 improved = res["cer"] < best
@@ -396,7 +430,13 @@ def train(args):
             elif args.save_every and step % args.save_every == 0:
                 save("last.pt")                  # crash insurance between dev checks
 
-            if step >= total or (args.max_hours and time.time() - t_start > args.max_hours * 3600):
+            out_of_time = False
+            if args.max_hours and step % 50 == 0:       # all processes must stop at the same step
+                flag = torch.tensor([float(time.time() - t_session > args.max_hours * 3600)], device=device)
+                if world > 1:
+                    torch.distributed.broadcast(flag, 0)
+                out_of_time = bool(flag.item())
+            if step >= total or out_of_time:
                 stop = True
                 break
         else:
@@ -404,6 +444,9 @@ def train(args):
             batch_in_epoch = 0
     save("last.pt")
     logf.close()
+    if world > 1:
+        torch.distributed.barrier()
+        torch.distributed.destroy_process_group()
     print(f"finished at step {step}, best dev-sample CER {best:.4f}. Models in {model_dir}")
 
 
@@ -487,7 +530,7 @@ def eval_full(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--run", default="bilstm_v1")
+    ap.add_argument("--run", "--run_name", default="bilstm_v1", help="with torchrun use --run_name (torchrun rejects --run)")
     # model
     ap.add_argument("--arch", choices=["bilstm", "transformer"], default="bilstm")
     # BiLSTM
@@ -508,11 +551,11 @@ def main():
     ap.add_argument("--train_split", default="train",
                     help="train on data/<name>_norm.csv; train_filtered = without bad pairs (src/filter_train.py)")
     ap.add_argument("--limit", type=int, default=None, help="use only the first N train lines")
-    ap.add_argument("--max_tokens", type=int, default=16000, help="padded tokens per batch")
+    ap.add_argument("--max_tokens", type=int, default=16000, help="padded tokens per batch (per GPU)")
     # optimisation
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--max_steps", type=int, default=0, help="overrides --epochs if > 0")
-    ap.add_argument("--max_hours", type=float, default=0, help="stop after this many hours (0 = no limit)")
+    ap.add_argument("--max_hours", type=float, default=0, help="stop this session after this many hours, saving last.pt (0 = no limit)")
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--min_lr_ratio", type=float, default=0.05)
     ap.add_argument("--warmup", type=int, default=2000)
