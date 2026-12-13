@@ -6,6 +6,8 @@ Reads configs/normalize.json (chosen by src/ablate_normalize.py) and writes:
     data/vocab_src.json, data/vocab_tgt.json
         {"<pad>": 0, "<bos>": 1, "<eos>": 2, "<unk>": 3, <chars by frequency>...}
         built from TRAIN ONLY; characters seen fewer than --min_freq times map to <unk>.
+        An existing vocabulary is KEPT, because trained models only load with the vocabulary they were trained
+        with. Pass --rebuild_vocab to replace it (then every model must be retrained).
     data/vocab_report.json   sizes, coverage, <unk> rate on dev
 All later models (LSTM, Transformer, ensemble) must use these files.
 
@@ -69,16 +71,22 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default=os.path.join(ROOT, "configs", "normalize.json"))
     ap.add_argument("--min_freq", type=int, default=3)
+    ap.add_argument("--rebuild_vocab", action="store_true", help="replace data/vocab_*.json (old models stop loading)")
     args = ap.parse_args()
     cfg = load_config(args.config)
     cs, ct = Counter(), Counter()
     train_norm = write_norm("train", cfg, cs, ct)
     dev_norm = write_norm("dev", cfg)
     write_norm("test_internal", cfg)
-    vs, vt = make_vocab(cs, args.min_freq), make_vocab(ct, args.min_freq)
-    for name, v in [("vocab_src.json", vs), ("vocab_tgt.json", vt)]:
-        with open(os.path.join(ROOT, "data", name), "w", encoding="utf-8") as fh:
-            json.dump(v, fh, ensure_ascii=False, indent=0)
+    paths = [os.path.join(ROOT, "data", name) for name in ["vocab_src.json", "vocab_tgt.json"]]
+    if not args.rebuild_vocab and all(os.path.exists(p) for p in paths):
+        vs, vt = (json.load(open(p, encoding="utf-8")) for p in paths)
+        print("keeping the existing vocabularies")
+    else:
+        vs, vt = make_vocab(cs, args.min_freq), make_vocab(ct, args.min_freq)
+        for p, v in zip(paths, [vs, vt]):
+            with open(p, "w", encoding="utf-8") as fh:
+                json.dump(v, fh, ensure_ascii=False, indent=0)
     u_s, t_s = unk_rate(dev_norm, "Franco_norm", vs)
     u_t, t_t = unk_rate(dev_norm, "Egyptian", vt)
     rep = {"min_freq": args.min_freq, "config": cfg,

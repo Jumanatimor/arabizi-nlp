@@ -4,7 +4,44 @@ Transliterate Franco-Arabic (Latin letters + digits such as 2, 3, 5, 7) into Egy
 keeping the dialect. Ranked by **CER** (corpus-level; lower is better); WER and exact match are also reported.
 Everything is learned from `data/dataset.csv` only: no external data, models or word lists.
 
-## Status (13 Dec 2026)
+## Data v2 (13 Dec 2026): read this first
+The line aligner had a bug (merged lines counted double), which mispaired many lines in the 11% of articles whose two
+sides have different line counts. It is fixed, and **all data files were rebuilt** (details: Part E of
+`results/preprocessing_report.md`). The article split and the vocabularies are unchanged, so old models still load.
+
+* **Scores on data v2 cannot be compared with the older scores in the Status table.** Re-score old models first.
+* There are two training files: `train_norm.csv` (all pairs) and `train_filtered_norm.csv` (without pairs whose Arabic
+  is not a transliteration). Choose with `--train_split train` or `--train_split train_filtered`.
+* Training logs and `--eval_full` now also report `cer_clean`: CER on dev lines with similarity >= 0.7.
+* If you trained before this change: **delete `data/processed/char_cache`** (it holds the old data) and use **new run
+  names** (an old name resumes the old run).
+
+### Train on Kaggle
+Add the team's private dataset (`train_norm.csv`, `train_filtered_norm.csv`, `dev_norm.csv`), choose the GPU "T4 x2",
+turn Internet on, then in a notebook cell:
+```bash
+!git clone -b fix-alignment https://github.com/Jumanatimor/arabizi-nlp.git
+%cd arabizi-nlp
+!pip install -q rapidfuzz
+!for f in $(find /kaggle/input -name "*_norm.csv"); do ln -sf "$f" data/; done; ls -la data
+```
+A/B data test (same small BiLSTM, one GPU each):
+```bash
+!CUDA_VISIBLE_DEVICES=0 python -u src/train_bilstm.py --run ab_all --train_split train --max_steps 40000 > ab_all.out 2>&1 & \
+ CUDA_VISIBLE_DEVICES=1 python -u src/train_bilstm.py --run ab_filtered --train_split train_filtered --max_steps 40000 > ab_filtered.out 2>&1 & wait
+```
+Transformer sizes (9M, 27M and 47M parameters; run with `--arch transformer --train_split train_filtered --dropout 0.1
+--lr 0.0005 --warmup 4000 --max_steps 40000` and a different `--run` name each):
+
+| Size | Settings |
+|---|---|
+| 9M | defaults |
+| 27M | `--d_model 384 --heads 6 --enc_layers 6 --dec_layers 6 --ff 1536` |
+| 47M | `--d_model 512 --heads 8 --enc_layers 6 --dec_layers 6 --ff 2048` |
+
+Save `models/<run>/last.pt` before a session ends; with it in place, the same command resumes the run.
+
+## Status (13 Dec 2026, data v1)
 **Best system so far: `bilstm_v1`, dev CER 7.18%.** All scores below are on the full dev set (97,394 lines), greedy decoding.
 
 | System | CER | WER | Exact match | Article CER | CER seen words | CER unseen words |
@@ -116,6 +153,7 @@ src/
   metrics.py         CER / WER / exact match (+ bootstrap CI)
   baseline.py        B0 rules, B1 dictionary, B2 + context, B3 + learned char model; predict()
   ablate_normalize.py  normalization ablations with B1/B2
+  filter_train.py    training file without pairs that are not transliterations
   char_data.py       char vocab encoding, long-line segmentation, train cache, length-bucketed batches
   train_bilstm.py    train / resume / --eval_full / --eval_sample, for the BiLSTM and (--arch transformer) the Transformer
   transformer_model.py  char Transformer encoder-decoder
@@ -150,7 +188,8 @@ python src/split.py                          # ~12 min -> train/dev/test_interna
 python src/check_split.py                    # must print [ok] for every file
 python src/ablate_normalize.py --round 1     # ablations (20% of train, full dev)
 python src/ablate_normalize.py --round 2
-python src/finalize_preprocessing.py         # normalized splits + vocab
+python src/finalize_preprocessing.py         # normalized splits (keeps the vocab)
+python src/filter_train.py                   # train_filtered_norm.csv: train without bad pairs
 python src/baseline.py --systems B0 B1 B2 B3 --save_best
 python src/char_data.py --max_len 512        # a few min, train cache for the neural models
 python src/train_bilstm.py --run bilstm_v1 --epochs 3   # ~7.5 h on an RTX 4050; resumable

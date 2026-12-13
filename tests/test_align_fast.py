@@ -37,3 +37,15 @@ def test_same_links_on_data():
             assert align_fast.align_lines(fl, el) == align.align_lines(fl, el)
             n += 1
     assert n > 0
+
+
+def test_missing_heading_does_not_shift_the_rest():
+    """Regression: merges used to count double, so headings were glued to the wrong paragraph."""
+    fl = ["kol maksarat kteer", "7awel le nezam ghza2y malyan bel maksarat", "daff tawabel le ta3amak",
+          "el ab7ath bt2ol en el tawabel mofida", "balash tad5een"]
+    el = ["كل مكسرات كتير", "حول لنظام غذائي مليان بالمكسرات", "ضيف توابل لطعامك",
+          "الأبحاث بتقول إن التوابل مفيدة", "بلاش تدخين"]
+    for k in range(len(fl)):                      # drop any one Franco line: the others must still pair 1-1
+        want = [(f, e) for i, (f, e) in enumerate(zip(fl, el)) if i != k]
+        got = [(f, e) for f, e, _ in align_fast.align_lines(fl[:k] + fl[k + 1:], el)]
+        assert got == want

@@ -109,7 +109,7 @@ def line_sim(franco_line, arabic_line):
 
 
 # --- line alignment -------------------------------------------------------------
-def align_lines(fl, el, skip_penalty=0.15, band=6):
+def align_lines(fl, el, skip_penalty=0.0, band=6, min_link=0.5, merge_penalty=0.05):
     """Align two lists of lines, allowing 1-1, 1-2, 2-1 and 1-0 / 0-1 (skip).
     Dynamic programming that maximises total similarity, the same idea as
     Gale-Church sentence alignment but scored with skeleton similarity.
@@ -136,7 +136,10 @@ def align_lines(fl, el, skip_penalty=0.15, band=6):
                 if di == 0 or dj == 0:
                     score = -skip_penalty
                 else:
-                    score = dice("".join(fs[i:ni]), "".join(es[j:nj])) * max(di, dj)
+                    # weight by lines covered on BOTH sides: max(di, dj) counted merges double, so 2-1/1-2
+                    # merges beat correct 1-1 links. Links below min_link score worse than skipping.
+                    sim = dice("".join(fs[i:ni]), "".join(es[j:nj]))
+                    score = (sim - min_link) * (di + dj) / 2 - merge_penalty * (di + dj - 2)
                 if best[i][j] + score > best[ni][nj]:
                     best[ni][nj] = best[i][j] + score
                     back[ni][nj] = (i, j)
