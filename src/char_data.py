@@ -5,14 +5,15 @@
     - training: a (Franco, Egyptian) pair is cut only where BOTH sides can be cut into the same number of
       pieces: first at sentence ends (. ! ? / . ! ? ؟), then at commas (, ; / ، , ؛ ;). Each source
       piece is paired with the matching target piece, and neighbouring pieces are merged again up to
-      max_len. Segments that still exceed max_len (or whose cut counts do not match) are dropped
-      and counted in the cache's meta.json.
+      max_len. If that fails and both sides have the same number of words, the pair is cut at word
+      boundaries (word i <-> word i). Segments that still cannot be cut are dropped from TRAINING only
+      and counted in the cache's meta.json. Dev/test are never dropped (see segment_source).
     - inference: the source alone is cut the same way (plus at spaces as a last resort); the outputs are
       joined with a space. See `segment_source`.
 * Train cache: the encoded train set is stored once as flat uint16 arrays + int64 offsets in
   data/processed/char_cache/train_L<max_len>/ (memory-mapped, about 2 bytes per character).
 
-Usage:  python src/char_data.py --max_len 320      # build the train cache and print its statistics
+Usage:  python src/char_data.py --max_len 512      # build the train cache and print its statistics
 """
 from __future__ import annotations
 
@@ -108,7 +109,7 @@ def segment_pair(f: str, e: str, max_len: int, level: int = 0):
     if len(f) <= max_len:
         return [(f, e)], 0
     if level >= len(_LEVELS):
-        return [], len(f)
+        return _word_cut(f, e, max_len) or _clause_align(f, e, max_len)
     rf, re_ = _LEVELS[level]
     fs, es = rf.split(f), re_.split(e)
     if len(fs) < 2 or len(fs) != len(es):           # no cut, or the two sides disagree: try finer cuts
@@ -119,6 +120,47 @@ def segment_pair(f: str, e: str, max_len: int, level: int = 0):
         out += segs
         dropped += d
     return out, dropped
+
+
+def _word_cut(f, e, max_len):
+    """Both sides have the same number of words: word i <-> word i, so cut at any space.
+    Returns (segments, dropped) or None if the word counts differ."""
+    fw, ew = f.split(), e.split()
+    if len(fw) < 2 or len(fw) != len(ew):
+        return None
+    out, dropped = [], 0
+    for a, b in _merge(list(zip(fw, ew)), max_len, key=lambda p: len(p[0])):
+        if len(a) <= max_len:
+            out.append((a, b))
+        else:                                        # a single "word" longer than max_len
+            dropped += len(a)
+    return out, dropped
+
+
+# same thresholds as the line alignment in src/build_clean.py
+ALIGN_MIN_SIM, RATIO_MIN, RATIO_MAX = 0.6, 0.5, 1.3
+_CLAUSE_F = re.compile(r"(?<=[.!?,;])\s+")
+_CLAUSE_E = re.compile(r"(?<=[.!?؟،,؛;])\s+")
+
+
+def _clause_align(f, e, max_len):
+    """Punctuation counts differ: pair clauses by consonant-skeleton similarity (the aligner used for lines in
+    build_clean.py, links 1-1/1-2/2-1/1-3/3-1), keep confident links only. Unmatched clauses are dropped."""
+    from align_fast import align_lines
+    fs, es = _CLAUSE_F.split(f), _CLAUSE_E.split(e)
+    if len(fs) < 2 or len(es) < 2:
+        return [], len(f)
+    out, kept = [], 0
+    for a, b, sim in align_lines(fs, es):
+        if sim < ALIGN_MIN_SIM or not RATIO_MIN <= len(b) / max(1, len(a)) <= RATIO_MAX:
+            continue
+        if len(a) <= max_len:
+            out.append((a, b)); kept += len(a)
+        else:
+            wc = _word_cut(a, b, max_len)
+            if wc:
+                out += wc[0]; kept += len(a) - wc[1]
+    return out, max(0, len(f) - kept - (len(out) - 1))
 
 
 def segment_source(f: str, max_len: int) -> list[str]:
@@ -244,7 +286,7 @@ def token_batches(lengths: np.ndarray, max_tokens: int, rng: np.random.Generator
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--max_len", type=int, default=320)
+    ap.add_argument("--max_len", type=int, default=512)
     ap.add_argument("--split", default="train")
     ap.add_argument("--limit", type=int, default=None, help="only the first N lines (smoke tests)")
     args = ap.parse_args()

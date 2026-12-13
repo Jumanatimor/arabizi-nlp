@@ -1,0 +1,26 @@
+train segments: 5,361,687 (5,361,460 kept), cache meta: {'lines': 4889577, 'lines_kept_whole': 4578163, 'lines_segmented': 310321, 'lines_dropped': 1093, 'segments': 5361687, 'src_chars_total': 1044960891, 'src_chars_dropped': 10904595, 'max_len': 512, 'src_chars_dropped_pct': 1.044}
+model: bilstm, parameters: 18.49M
+66,821 batches per epoch, 200,463 steps planned
+train segments: 5,361,687 (5,361,460 kept), cache meta: {'lines': 4889577, 'lines_kept_whole': 4578163, 'lines_segmented': 310321, 'lines_dropped': 1093, 'segments': 5361687, 'src_chars_total': 1044960891, 'src_chars_dropped': 10904595, 'max_len': 512, 'src_chars_dropped_pct': 1.044}
+model: bilstm, parameters: 18.49M
+66,821 batches per epoch, 200,463 steps planned
+step 200/200,463 ep 0 loss 5.0299 lr 1.00e-04 73,577 tok/s mem 1.4GB eta 11.7h
+step 400/200,463 ep 0 loss 3.4610 lr 2.00e-04 75,025 tok/s mem 1.4GB eta 11.5h
+step 600/200,463 ep 0 loss 2.9425 lr 3.00e-04 73,299 tok/s mem 1.4GB eta 11.7h
+step 800/200,463 ep 0 loss 1.6537 lr 4.00e-04 76,639 tok/s mem 1.4GB eta 11.2h
+step 1,000/200,463 ep 0 loss 1.5138 lr 5.00e-04 69,879 tok/s mem 1.4GB eta 12.2h
+step 1,200/200,463 ep 0 loss 1.4549 lr 6.00e-04 69,066 tok/s mem 1.4GB eta 12.4h
+step 1,400/200,463 ep 0 loss 1.4029 lr 7.00e-04 73,246 tok/s mem 1.4GB eta 11.7h
+step 1,600/200,463 ep 0 loss 1.3819 lr 8.00e-04 71,471 tok/s mem 1.4GB eta 11.9h
+step 1,800/200,463 ep 0 loss 1.3625 lr 9.00e-04 73,000 tok/s mem 1.4GB eta 11.6h
+step 2,000/200,463 ep 0 loss 1.3503 lr 1.00e-03 71,300 tok/s mem 1.4GB eta 12.0h
+step 2,200/200,463 ep 0 loss 1.3358 lr 1.00e-03 68,220 tok/s mem 1.4GB eta 12.4h
+step 2,400/200,463 ep 0 loss 1.3140 lr 1.00e-03 71,886 tok/s mem 1.4GB eta 11.9h
+step 2,600/200,463 ep 0 loss 1.3029 lr 1.00e-03 74,981 tok/s mem 1.4GB eta 11.4h
+step 2,800/200,463 ep 0 loss 1.3025 lr 1.00e-03 67,682 tok/s mem 1.4GB eta 12.5h
+step 3,000/200,463 ep 0 loss 1.2908 lr 1.00e-03 77,622 tok/s mem 1.4GB eta 10.9h
+step 3,200/200,463 ep 0 loss 1.2857 lr 1.00e-03 73,008 tok/s mem 1.4GB eta 11.6h
+step 3,400/200,463 ep 0 loss 1.2812 lr 1.00e-03 69,856 tok/s mem 1.4GB eta 12.1h
+step 3,600/200,463 ep 0 loss 1.2801 lr 1.00e-03 75,589 tok/s mem 1.4GB eta 11.1h
+step 3,800/200,463 ep 0 loss 1.2724 lr 1.00e-03 70,716 tok/s mem 1.4GB eta 11.8h
+step 4,000/200,463 ep 0 loss 1.2663 lr 1.00e-03 76,374 tok/s mem 1.4GB eta 11.0h

@@ -22,7 +22,12 @@ data/*.log
 data/processed/
 results/eda/eda_stats.pkl
 
-# baseline model (regenerate with src/baseline.py)
-models/
+# models: commit only weights-only exports (src/export_weights.py), settings and the gzipped baseline
+models/*
+!models/*/
+models/*/*
+!models/*/weights.pt
+!models/*/args.json
+!models/baseline_best.pkl.gz
 # dev predictions: commit only the gzipped copies
 results/predictions/*.csv

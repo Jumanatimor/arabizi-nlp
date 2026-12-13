@@ -1,0 +1,11 @@
+decoded 97,394 dev lines in 862s
+{
+  "cer": 0.07336,
+  "wer": 0.15702,
+  "em": 21.3853,
+  "n": 97394,
+  "article_cer": 0.0647,
+  "cer_seen_words": 0.0362,
+  "cer_unseen_words": 0.12588
+}
+logged Transformer_transformer_v1 to results/leaderboard.csv

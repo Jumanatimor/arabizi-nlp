@@ -5,17 +5,19 @@ Model
     decoder: char embedding -> 2-layer LSTM, initialised from the encoder's final states
     attention: Luong "general" attention on top of the decoder outputs (no input feeding, so training
                runs the decoder as one cuDNN call), then tanh(W[dec; context]) -> softmax over target chars
+    --arch transformer: char Transformer encoder-decoder instead (src/transformer_model.py); same training,
+               checkpoints, evaluation and beam search
 Training
     teacher forcing, label-smoothed cross-entropy, AdamW, warmup + cosine LR, fp16 mixed precision,
     length-bucketed batches with a token budget (fits a 6 GB GPU), checkpoints every --eval_every steps.
     Data: data/train_norm.csv via the cache built by src/char_data.py (segments of <= --max_len chars).
 Evaluation
-    greedy decoding. During training: a fixed random sample of --eval_lines dev lines (line CER).
+    greedy decoding (--beam N for beam search). During training: a fixed random sample of --eval_lines dev lines (line CER).
     --eval_full: the whole dev set: line CER/WER/EM, article CER, CER on dictionary-seen vs unseen words
     (seen = in the B3 baseline dictionary), logged to results/leaderboard.csv.
 
 Usage
-    python src/char_data.py --max_len 320                         # once: build the train cache (~5 min)
+    python src/char_data.py --max_len 512                         # optional: build the train cache first
     python src/train_bilstm.py --run bilstm_v1 --epochs 3          # train (resumes if the run exists)
     python src/train_bilstm.py --run bilstm_v1 --eval_full         # score best.pt on the whole dev set
     python src/train_bilstm.py --run smoke --limit 20000 --max_steps 200 --eval_every 100   # smoke test
@@ -109,6 +111,49 @@ class Seq2SeqBiLSTM(nn.Module):
                 break
         return torch.cat(outs, dim=1)
 
+    @torch.no_grad()
+    def beam(self, src, src_len, max_out, k=3, len_pen=1.0):
+        """Batched beam search. Final hypotheses are ranked by logprob / length**len_pen.
+        Returns (B, T) token ids (EOS-terminated, PAD after), same format as greedy()."""
+        enc_out, keys, mask, (h, c) = self.encode(src, src_len)
+        B, dev = src.size(0), src.device
+        enc_out, keys, mask = (t.repeat_interleave(k, 0) for t in (enc_out, keys, mask))
+        h, c = h.repeat_interleave(k, 1), c.repeat_interleave(k, 1)
+        NEG = -1e9
+        scores = torch.full((B, k), NEG, device=dev)
+        scores[:, 0] = 0.0                                       # only beam 0 is live at t=0
+        scores = scores.view(-1)
+        done = torch.zeros(B * k, dtype=torch.bool, device=dev)
+        lengths = torch.zeros(B * k, device=dev)
+        toks = torch.empty(B * k, 0, dtype=torch.long, device=dev)
+        y = torch.full((B * k, 1), BOS, dtype=torch.long, device=dev)
+        base = (torch.arange(B, device=dev) * k).unsqueeze(1)
+        for _ in range(max_out):
+            dec_out, (h, c) = self.decoder(self.tgt_emb(y), (h, c))
+            logp = torch.log_softmax(self.attend(dec_out, enc_out, keys, mask).squeeze(1).float(), -1)
+            V = logp.size(-1)
+            # a finished beam may only extend with PAD at no cost (keeps its score, frees no slot)
+            logp[done] = NEG
+            logp[done, PAD] = 0.0
+            cand = (scores.unsqueeze(1) + logp).view(B, k * V)
+            top, idx = cand.topk(k, dim=1)
+            flat = (base + idx // V).view(-1)
+            tok = (idx % V).view(-1)
+            h, c = h[:, flat], c[:, flat]
+            toks = torch.cat([toks[flat], tok.unsqueeze(1)], dim=1)
+            prev_done = done[flat]
+            lengths = lengths[flat] + (~prev_done).float()
+            done = prev_done | tok.eq(EOS)
+            scores = top.view(-1)
+            y = tok.unsqueeze(1)
+            if bool(done.all()):
+                break
+        norm = (scores / lengths.clamp(min=1).pow(len_pen)).view(B, k)
+        norm = norm.masked_fill(~done.view(B, k), NEG)           # prefer finished hypotheses
+        norm = torch.where(done.view(B, k).any(1, keepdim=True), norm, scores.view(B, k))
+        best = norm.argmax(1) + base.squeeze(1)
+        return toks[best]
+
 
 # ---------------------------------------------------------------------------
 # Batching
@@ -137,9 +182,11 @@ def make_batch(cache: PairCache, idx, device):
 # Inference on raw (normalized) source lines
 # ---------------------------------------------------------------------------
 @torch.no_grad()
-def transliterate_lines(model, lines, vs, vt, device, max_len, max_tokens=24000):
-    """Normalized Franco lines -> Arabic lines. Long lines are cut with segment_source and re-joined."""
+def transliterate_lines(model, lines, vs, vt, device, max_len, max_tokens=24000, beam=1, len_pen=1.0):
+    """Normalized Franco lines -> Arabic lines. Long lines are cut with segment_source and re-joined.
+    beam=1 is greedy decoding; beam>1 uses beam search (the batch shrinks by the beam size)."""
     model.eval()
+    max_tokens = max(1, max_tokens // beam)
     pieces, owner = [], []
     for li, line in enumerate(lines):
         for p in segment_source(line, max_len):
@@ -161,7 +208,9 @@ def transliterate_lines(model, lines, vs, vt, device, max_len, max_tokens=24000)
             src[r, :len(ids)] = ids
             sl[r] = max(1, len(ids))
         with torch.autocast("cuda", dtype=torch.float16, enabled=device.type == "cuda"):
-            y = model.greedy(torch.from_numpy(src).to(device), torch.from_numpy(sl), int(S * 1.3) + 10)
+            s_t, l_t, max_out = torch.from_numpy(src).to(device), torch.from_numpy(sl), int(S * 1.3) + 10
+            y = (model.greedy(s_t, l_t, max_out) if beam <= 1
+                 else model.beam(s_t, l_t, max_out, k=beam, len_pen=len_pen))
         y = y.cpu().numpy()
         for r, i in enumerate(batch):
             outs[i] = vt.decode(y[r])
@@ -190,12 +239,46 @@ def lr_at(step, args, total):
     return args.lr * (args.min_lr_ratio + (1 - args.min_lr_ratio) * 0.5 * (1 + math.cos(math.pi * p)))
 
 
+ARCH_KEYS = {"bilstm": ["emb", "enc_hidden", "dec_hidden", "layers"],
+             "transformer": ["d_model", "heads", "enc_layers", "dec_layers", "ff"]}
+
+
 def build_model(args, vs, vt):
+    arch = getattr(args, "arch", "bilstm")           # checkpoints from before --arch existed are BiLSTMs
+    if arch == "transformer":
+        from transformer_model import Seq2SeqTransformer
+        return Seq2SeqTransformer(len(vs), len(vt), args.d_model, args.heads, args.enc_layers, args.dec_layers,
+                                  args.ff, args.dropout)
     return Seq2SeqBiLSTM(len(vs), len(vt), args.emb, args.enc_hidden, args.dec_hidden, args.layers, args.dropout)
+
+
+def keep_awake(on: bool):
+    """Windows: ask the OS not to sleep while training runs (no power settings are changed;
+    normal sleep returns when the process ends). Closing the lid can still sleep the laptop."""
+    if sys.platform == "win32":
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | (ES_SYSTEM_REQUIRED if on else 0))
+
+
+def hard_exit(code: int = 0):
+    """Windows: end the process without DLL teardown. After a multi-layer cuDNN LSTM has run in train mode,
+    the normal exit aborts inside DLL unload (0xC0000409 in ucrtbase.dll; torch 2.15+cu132, cuDNN 9.26),
+    even with os._exit, which turns every finished run into a 'crash'. Call only once all files are closed."""
+    sys.stdout.flush(); sys.stderr.flush()
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+        k32 = ctypes.WinDLL("kernel32")
+        k32.GetCurrentProcess.restype = wintypes.HANDLE
+        k32.TerminateProcess.argtypes = [wintypes.HANDLE, wintypes.UINT]
+        k32.TerminateProcess(k32.GetCurrentProcess(), code)
+    sys.exit(code)
 
 
 def train(args):
     from metrics import evaluate
+    keep_awake(True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if device.type != "cuda":
         print("WARNING: no CUDA GPU found, training on CPU will be very slow")
@@ -211,7 +294,7 @@ def train(args):
 
     model = build_model(args, vs, vt).to(device)
     n_params = sum(p.numel() for p in model.parameters())
-    print(f"model parameters: {n_params / 1e6:.2f}M")
+    print(f"model: {args.arch}, parameters: {n_params / 1e6:.2f}M")
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     scaler = torch.amp.GradScaler("cuda", enabled=device.type == "cuda")
 
@@ -224,13 +307,19 @@ def train(args):
     lengths =np.maximum(cache.src_len, cache.tgt_len)
     epoch_batches = len(token_batches(lengths[keep], args.max_tokens, np.random.default_rng(0)))
     total = args.max_steps or epoch_batches * args.epochs
-    step, epoch, batch_in_epoch, best = 0, 0, 0, float("inf")
+    step, epoch, batch_in_epoch, best, elapsed_prev = 0, 0, 0, float("inf"), 0.0
     last_ckpt = os.path.join(model_dir, "last.pt")
     if os.path.exists(last_ckpt) and not args.restart:
         ck = torch.load(last_ckpt, map_location=device, weights_only=False)
         model.load_state_dict(ck["model"]); opt.load_state_dict(ck["opt"]); scaler.load_state_dict(ck["scaler"])
         step, epoch, batch_in_epoch, best = ck["step"], ck["epoch"], ck["batch_in_epoch"], ck["best"]
-        print(f"resumed from step {step} (epoch {epoch}, batch {batch_in_epoch}, best dev CER {best:.4f})")
+        elapsed_prev = ck.get("elapsed_h", 0.0)
+        if "rng" in ck:                          # dropout RNG, so a resumed run continues the same stream
+            torch.set_rng_state(ck["rng"]["torch"].cpu())
+            if device.type == "cuda" and ck["rng"].get("cuda") is not None:
+                torch.cuda.set_rng_state(ck["rng"]["cuda"].cpu())
+        print(f"resumed from step {step} (epoch {epoch}, batch {batch_in_epoch}, best dev CER {best:.4f}, "
+              f"{elapsed_prev:.2f} h already trained)")
     print(f"{epoch_batches:,} batches per epoch, {total:,} steps planned")
 
     dev = load_dev(args.eval_lines, seed=1)
@@ -238,14 +327,21 @@ def train(args):
     logf = open(os.path.join(log_dir, "log.jsonl"), "a", encoding="utf-8")
 
     def save(name):
+        """Atomic: write to a temp file, then rename over the old checkpoint, so a crash mid-save
+        never leaves a corrupt last.pt / best.pt behind."""
+        final = os.path.join(model_dir, name)
+        tmp = final + ".tmp"
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "scaler": scaler.state_dict(),
                     "step": step, "epoch": epoch, "batch_in_epoch": batch_in_epoch, "best": best,
-                    "args": vars(args)},
-                   os.path.join(model_dir, name))
+                    "elapsed_h": (time.time() - t_start) / 3600,
+                    "rng": {"torch": torch.get_rng_state(),
+                            "cuda": torch.cuda.get_rng_state() if device.type == "cuda" else None},
+                    "args": vars(args)}, tmp)
+        os.replace(tmp, final)
 
-    t_start, t_log = time.time(), time.time()
+    t_start, t_log = time.time() - elapsed_prev * 3600, time.time()
     tok_count, loss_sum, n_sum = 0, 0.0, 0
-    stop = False
+    stop = step >= total                         # resumed a finished run: don't train extra steps
     while not stop:
         batches = token_batches(lengths[keep], args.max_tokens, np.random.default_rng(args.seed + epoch))
         for bi, b in enumerate(batches):
@@ -294,6 +390,8 @@ def train(args):
                 save("last.pt")
                 if improved:
                     save("best.pt")
+            elif args.save_every and step % args.save_every == 0:
+                save("last.pt")                  # crash insurance between dev checks
 
             if step >= total or (args.max_hours and time.time() - t_start > args.max_hours * 3600):
                 stop = True
@@ -318,11 +416,26 @@ def eval_full(args):
     ck_path = os.path.join(ROOT, "models", args.run, args.ckpt)
     ck = torch.load(ck_path, map_location=device, weights_only=False)
     margs = argparse.Namespace(**ck["args"])
+    arch = ck["args"].get("arch", "bilstm")
     model = build_model(margs, vs, vt).to(device)
     model.load_state_dict(ck["model"])
+    if args.eval_sample:     # quick: the same fixed dev sample used during training; nothing is logged
+        dev = load_dev(args.eval_lines, seed=1)
+        from metrics import evaluate as _ev
+        for b in args.beam_list or [args.beam]:
+            t0 = time.time()
+            preds = transliterate_lines(model, dev.Franco_norm.tolist(), vs, vt, device, margs.max_len,
+                                        beam=b, len_pen=args.len_pen)
+            r = _ev(preds, dev.Egyptian.tolist())
+            print(json.dumps({"run": args.run, "ckpt": args.ckpt, "step": ck["step"], "beam": b,
+                              "len_pen": args.len_pen, "lines": len(dev), "cer": round(r["cer"], 5),
+                              "wer": round(r["wer"], 5), "em": round(r["em"], 3),
+                              "seconds": round(time.time() - t0)}), flush=True)
+        return
     dev = load_dev()
     t0 = time.time()
-    preds = transliterate_lines(model, dev.Franco_norm.tolist(), vs, vt, device, margs.max_len)
+    preds = transliterate_lines(model, dev.Franco_norm.tolist(), vs, vt, device, margs.max_len,
+                                beam=args.beam, len_pen=args.len_pen)
     refs = dev.Egyptian.tolist()
     print(f"decoded {len(preds):,} dev lines in {time.time() - t0:.0f}s")
     res = evaluate(preds, refs)
@@ -346,12 +459,13 @@ def eval_full(args):
         res["cer_seen_words"] = err["seen_d"] / max(1, err["seen_n"])
         res["cer_unseen_words"] = err["unseen_d"] / max(1, err["unseen_n"])
     print(json.dumps({k: round(v, 5) if isinstance(v, float) else v for k, v in res.items()}, indent=2))
-    name = args.system_name or f"BiLSTM_{args.run}"
-    notes = (f"line-level dev, greedy; article_cer={res['article_cer']:.5f}; "
+    name = args.system_name or f"{'Transformer' if arch == 'transformer' else 'BiLSTM'}_{args.run}"
+    dec = "greedy" if args.beam <= 1 else f"beam {args.beam}, len_pen {args.len_pen}"
+    notes = (f"line-level dev, {dec}; article_cer={res['article_cer']:.5f}; "
              f"cer_seen={res.get('cer_seen_words', float('nan')):.4f}; "
              f"cer_unseen={res.get('cer_unseen_words', float('nan')):.4f}; step={ck['step']}")
-    cfg = {k: ck["args"][k] for k in ["emb", "enc_hidden", "dec_hidden", "layers", "dropout", "max_len",
-                                      "max_tokens", "lr", "label_smoothing"]}
+    cfg = {"arch": arch, **{k: ck["args"][k] for k in ARCH_KEYS[arch] + ["dropout", "max_len", "max_tokens", "lr",
+                                                                       "label_smoothing"]}}
     log_result(name, json.dumps(cfg), res, dev.ID.tolist(), preds, refs, notes=notes)
     print(f"logged {name} to results/leaderboard.csv")
 
@@ -360,13 +474,22 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", default="bilstm_v1")
     # model
+    ap.add_argument("--arch", choices=["bilstm", "transformer"], default="bilstm")
+    # BiLSTM
     ap.add_argument("--emb", type=int, default=128)
     ap.add_argument("--enc_hidden", type=int, default=256, help="per direction")
     ap.add_argument("--dec_hidden", type=int, default=512)
     ap.add_argument("--layers", type=int, default=2)
+    # Transformer (--arch transformer)
+    ap.add_argument("--d_model", type=int, default=256)
+    ap.add_argument("--heads", type=int, default=4)
+    ap.add_argument("--enc_layers", type=int, default=4)
+    ap.add_argument("--dec_layers", type=int, default=4)
+    ap.add_argument("--ff", type=int, default=1024)
+    # both
     ap.add_argument("--dropout", type=float, default=0.2)
     # data
-    ap.add_argument("--max_len", type=int, default=320, help="max source characters per training segment")
+    ap.add_argument("--max_len", type=int, default=512, help="max source characters per training segment")
     ap.add_argument("--limit", type=int, default=None, help="use only the first N train lines")
     ap.add_argument("--max_tokens", type=int, default=16000, help="padded tokens per batch")
     # optimisation
@@ -385,14 +508,24 @@ def main():
     ap.add_argument("--log_every", type=int, default=200)
     ap.add_argument("--eval_every", type=int, default=5000)
     ap.add_argument("--eval_lines", type=int, default=2000)
+    ap.add_argument("--save_every", type=int, default=1000,
+                    help="also save last.pt every N steps between dev checks (0 = only at dev checks)")
     ap.add_argument("--eval_full", action="store_true")
+    ap.add_argument("--eval_sample", action="store_true",
+                    help="score --ckpt on the fixed --eval_lines dev sample (no leaderboard entry)")
+    ap.add_argument("--beam", type=int, default=1, help="1 = greedy; >1 = beam search (eval only)")
+    ap.add_argument("--beam_list", type=int, nargs="*", default=None, help="--eval_sample: try several beams")
+    ap.add_argument("--len_pen", type=float, default=1.0,
+                    help="beam length normalisation exponent (1.0 best on the dev sample: beam 3 CER 0.0707 "
+                         "vs 0.0718 at 0.0 and 0.0711 at 0.6, bilstm_v1)")
     ap.add_argument("--ckpt", default="best.pt")
     ap.add_argument("--system_name", default="")
     args = ap.parse_args()
-    if args.eval_full:
+    if args.eval_full or args.eval_sample:
         eval_full(args)
     else:
         train(args)
+    hard_exit(0)
 
 
 if __name__ == "__main__":

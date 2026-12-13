@@ -1,0 +1,6 @@
+run,overrides,steps_done,steps,finished,best_step,dev_sample_cer,dev_sample_wer,dev_sample_em,final_cer,final_train_loss,hours
+s_base,{},40000,40000,True,40000,0.07914,0.16397,20.15,0.07914,1.2027,1.75
+s_wide,"{""emb"": 256, ""enc_hidden"": 384, ""dec_hidden"": 768}",40000,40000,True,40000,0.07476,0.15235,22.1,0.07476,1.1856,2.66
+s_deep,"{""layers"": 3}",40000,40000,True,40000,0.07575,0.15697,20.6,0.07575,1.1955,3.26
+s_drop1,"{""dropout"": 0.1}",40000,40000,True,40000,0.07782,0.15926,21.25,0.07782,1.1911,2.35
+s_lr2,"{""lr"": 0.002}",40000,40000,True,35000,0.07901,0.16225,19.6,0.07933,1.1969,2.48

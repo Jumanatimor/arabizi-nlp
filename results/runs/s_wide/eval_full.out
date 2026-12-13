@@ -1,0 +1,11 @@
+decoded 97,394 dev lines in 819s
+{
+  "cer": 0.07416,
+  "wer": 0.15406,
+  "em": 22.25188,
+  "n": 97394,
+  "article_cer": 0.06554,
+  "cer_seen_words": 0.03425,
+  "cer_unseen_words": 0.12385
+}
+logged BiLSTM_s_wide to results/leaderboard.csv
