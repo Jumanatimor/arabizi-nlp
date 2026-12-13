@@ -171,3 +171,30 @@ B3 is the best baseline and is saved as `models/baseline_best.pkl`. It is used b
 The predictions are in `results/predictions/B{0..3}.csv`, the rows in `results/leaderboard.csv` and the log in
 `results/baseline_full.log`. The full run takes about 20 minutes: about 17 minutes of training and 30–50 s to score
 each system.
+
+
+## Part E: Data v2 (13 Dec 2026), aligner fix and training filter
+Parts A-D describe data v1. The cleaning rules, split and vocabularies are the same in v2; only the pairing of lines in
+articles with unequal line counts changed.
+
+**Bug.** `align_lines` scored a link as `dice * max(di, dj)`, so a 2-1 or 1-2 merge earned double weight and beat correct
+1-1 links. Headings were glued to the wrong paragraph. On dev v1, these re-aligned lines were 11% of the lines but 39%
+of all `bilstm_v1` errors (CER 20.2%, against 5.1% on lines paired by position).
+**Fix.** Score = `(dice - 0.5) * (di + dj) / 2 - 0.05 * (di + dj - 2)`, skip = 0. The constants were chosen on synthetic
+data made from dev articles.
+
+| check | v1 | v2 |
+|---|---|---|
+| correct links, 600 articles with 1-3 Franco lines deleted at random: precision / recall | 52.7% / 36.5% | 96.0% / 91.9% |
+| Franco text kept in the 1,156 unequal dev articles | 69.4% | 95.7% |
+| `bilstm_v1` CER on 150 of those articles, no retraining | 21.1% | 9.3% |
+| line pairs (train / dev / test_internal) | 4,889,577 / 97,394 / 97,929 | 5,299,915 / 105,999 / 106,297 |
+
+857 articles that had no usable line in v1 are skipped by `split.py`, so the committed ID files did not change.
+Running the aligner on articles with equal line counts was tested and rejected: only 5 of 8,844 dev articles were shifted.
+
+**Training filter** (`src/filter_train.py`). Some Arabic lines are a rewrite, not a transliteration. Pairs with consonant
+skeleton similarity below 0.7 are removed from train only: 4.51% of lines, 5,060,878 left. Whether this improves the
+models is **not yet tested** (A/B runs `ab_all` and `ab_filtered`).
+On dev v1 lines paired by position, 4.0% were below 0.7 and held 20.5% of the errors of `bilstm_v1`
+(CER 5.11% with them, 4.21% without).

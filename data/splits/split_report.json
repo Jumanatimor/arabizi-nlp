@@ -6,24 +6,24 @@
     "test_internal": 10000
   },
   "lines": {
-    "train": 4889577,
-    "dev": 97394,
-    "test_internal": 97929
+    "train": 5299915,
+    "dev": 105999,
+    "test_internal": 106297
   },
   "leakage_exact_franco_line_in_train": {
     "dev": {
-      "lines": 97394,
-      "lines_seen_in_train": 889,
+      "lines": 105999,
+      "lines_seen_in_train": 968,
       "pct": 0.91,
-      "lines_5plus_words_seen_in_train": 216,
-      "pct_5plus_words": 0.24
+      "lines_5plus_words_seen_in_train": 226,
+      "pct_5plus_words": 0.23
     },
     "test_internal": {
-      "lines": 97929,
-      "lines_seen_in_train": 818,
-      "pct": 0.84,
-      "lines_5plus_words_seen_in_train": 231,
-      "pct_5plus_words": 0.26
+      "lines": 106297,
+      "lines_seen_in_train": 865,
+      "pct": 0.81,
+      "lines_5plus_words_seen_in_train": 240,
+      "pct_5plus_words": 0.25
     }
   }
 }

@@ -174,7 +174,8 @@ def make_batch(cache: PairCache, idx, device):
         tin[k, 1:len(t) + 1] = t
         tout[k, :len(t)] = t
         tout[k, len(t)] = EOS
-    to = lambda a: torch.from_numpy(a).pin_memory().to(device, non_blocking=True)  # noqa: E731
+    pin = device.type == "cuda"                  # pinned memory needs a GPU (CPU is for smoke tests)
+    to = lambda a: (torch.from_numpy(a).pin_memory() if pin else torch.from_numpy(a)).to(device, non_blocking=True)  # noqa: E731
     return to(src), torch.from_numpy(sl), to(tin), to(tout)
 
 
@@ -284,10 +285,10 @@ def train(args):
         print("WARNING: no CUDA GPU found, training on CPU will be very slow")
     torch.manual_seed(args.seed); np.random.seed(args.seed); random.seed(args.seed)
     vs, vt = load_vocabs()
-    path = cache_path(args.max_len) + (f"_n{args.limit}" if args.limit else "")
+    path = cache_path(args.max_len, args.train_split) + (f"_n{args.limit}" if args.limit else "")
     if not os.path.exists(os.path.join(path, "meta.json")):
         print(f"building train cache {path} ...")
-        build_cache(args.max_len, "train", args.limit)
+        build_cache(args.max_len, args.train_split, args.limit)
     cache = PairCache(path)
     keep = np.nonzero((cache.src_len > 0) & (cache.tgt_len > 0) & (cache.tgt_len <= int(1.5 * args.max_len)))[0]
     print(f"train segments: {len(cache):,} ({len(keep):,} kept), cache meta: {cache.meta}")
@@ -381,9 +382,11 @@ def train(args):
                 res = evaluate(preds, dev_ref)
                 improved = res["cer"] < best
                 best = min(best, res["cer"])
-                rec = {"step": step, "epoch": epoch, "dev_sample_cer": res["cer"], "dev_sample_wer": res["wer"],
+                res["cer_clean"], _ = clean_cer(dev_src, preds, dev_ref)
+                rec = {"step": step, "epoch": epoch, "dev_sample_cer": res["cer"],
+                       "dev_sample_cer_clean": res["cer_clean"], "dev_sample_wer": res["wer"],
                        "dev_sample_em": res["em"], "best": best}
-                print(f"  dev ({len(dev_ref)} lines): CER {res['cer']:.4f} WER {res['wer']:.4f} "
+                print(f"  dev ({len(dev_ref)} lines): CER {res['cer']:.4f} (clean lines {res['cer_clean']:.4f}) WER {res['wer']:.4f} "
                       f"EM {res['em']:.2f}%{'  *best*' if improved else ''}", flush=True)
                 print(f"    src: {dev_src[0][:120]}\n    hyp: {preds[0][:120]}\n    ref: {dev_ref[0][:120]}")
                 logf.write(json.dumps(rec) + "\n"); logf.flush()
@@ -402,6 +405,15 @@ def train(args):
     save("last.pt")
     logf.close()
     print(f"finished at step {step}, best dev-sample CER {best:.4f}. Models in {model_dir}")
+
+
+def clean_cer(src, preds, refs):
+    """CER on the lines whose reference really is a transliteration of the source (src/filter_train.py).
+    The line choice depends on the data only, so it is the same for every model. Returns (cer, share of lines)."""
+    from filter_train import MIN_SIM, pair_similarity
+    from metrics import cer
+    k = [i for i, (f, e) in enumerate(zip(src, refs)) if pair_similarity(f, e) >= MIN_SIM]
+    return cer([preds[i] for i in k], [refs[i] for i in k]), len(k) / max(1, len(refs))
 
 
 # ---------------------------------------------------------------------------
@@ -427,8 +439,10 @@ def eval_full(args):
             preds = transliterate_lines(model, dev.Franco_norm.tolist(), vs, vt, device, margs.max_len,
                                         beam=b, len_pen=args.len_pen)
             r = _ev(preds, dev.Egyptian.tolist())
+            cc, _ = clean_cer(dev.Franco_norm.tolist(), preds, dev.Egyptian.tolist())
             print(json.dumps({"run": args.run, "ckpt": args.ckpt, "step": ck["step"], "beam": b,
                               "len_pen": args.len_pen, "lines": len(dev), "cer": round(r["cer"], 5),
+                              "cer_clean": round(cc, 5),
                               "wer": round(r["wer"], 5), "em": round(r["em"], 3),
                               "seconds": round(time.time() - t0)}), flush=True)
         return
@@ -439,6 +453,7 @@ def eval_full(args):
     refs = dev.Egyptian.tolist()
     print(f"decoded {len(preds):,} dev lines in {time.time() - t0:.0f}s")
     res = evaluate(preds, refs)
+    res["cer_clean"], res["clean_share"] = clean_cer(dev.Franco_norm.tolist(), preds, refs)
     # article CER: dev lines grouped by article, joined with "\n" (same as data/dev_articles.csv)
     arts_p, arts_r = {}, {}
     for rid, p, r in zip(dev.ID, preds, refs):
@@ -461,7 +476,7 @@ def eval_full(args):
     print(json.dumps({k: round(v, 5) if isinstance(v, float) else v for k, v in res.items()}, indent=2))
     name = args.system_name or f"{'Transformer' if arch == 'transformer' else 'BiLSTM'}_{args.run}"
     dec = "greedy" if args.beam <= 1 else f"beam {args.beam}, len_pen {args.len_pen}"
-    notes = (f"line-level dev, {dec}; article_cer={res['article_cer']:.5f}; "
+    notes = (f"line-level dev v2, {dec}; cer_clean={res['cer_clean']:.5f}; article_cer={res['article_cer']:.5f}; "
              f"cer_seen={res.get('cer_seen_words', float('nan')):.4f}; "
              f"cer_unseen={res.get('cer_unseen_words', float('nan')):.4f}; step={ck['step']}")
     cfg = {"arch": arch, **{k: ck["args"][k] for k in ARCH_KEYS[arch] + ["dropout", "max_len", "max_tokens", "lr",
@@ -490,6 +505,8 @@ def main():
     ap.add_argument("--dropout", type=float, default=0.2)
     # data
     ap.add_argument("--max_len", type=int, default=512, help="max source characters per training segment")
+    ap.add_argument("--train_split", default="train",
+                    help="train on data/<name>_norm.csv; train_filtered = without bad pairs (src/filter_train.py)")
     ap.add_argument("--limit", type=int, default=None, help="use only the first N train lines")
     ap.add_argument("--max_tokens", type=int, default=16000, help="padded tokens per batch")
     # optimisation

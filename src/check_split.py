@@ -26,6 +26,7 @@ FILES = [
     "data/train.csv", "data/dev.csv", "data/test_internal.csv",
     "data/dev_articles.csv", "data/test_internal_articles.csv",
     "data/train_norm.csv", "data/dev_norm.csv", "data/test_internal_norm.csv",
+    "data/train_filtered_norm.csv",
     "data/vocab_src.json", "data/vocab_tgt.json",
 ]
 

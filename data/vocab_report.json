@@ -17,12 +17,12 @@
   },
   "src_vocab_size": 1326,
   "tgt_vocab_size": 1759,
-  "src_distinct_chars_in_train": 2992,
-  "tgt_distinct_chars_in_train": 3700,
+  "src_distinct_chars_in_train": 3069,
+  "tgt_distinct_chars_in_train": 3789,
   "train_src_char_coverage": 0.999998,
   "train_tgt_char_coverage": 0.999997,
-  "dev_src_unk_rate": 5.438490198791129e-06,
-  "dev_tgt_unk_rate": 5.548715599732642e-06,
+  "dev_src_unk_rate": 5.146099572512606e-06,
+  "dev_tgt_unk_rate": 5.245165736800474e-06,
   "dev_src_unk_chars": 114,
   "dev_tgt_unk_chars": 98
 }

@@ -31,7 +31,7 @@ def _dice_cached(a, b, ca, cb):
     return 2 * common / (na + nb)
 
 
-def align_lines(fl, el, skip_penalty=0.15, band=6):
+def align_lines(fl, el, skip_penalty=0.0, band=6, min_link=0.5, merge_penalty=0.05):
     """Same contract as preprocessing.align.align_lines: list of (franco, arabic, similarity)."""
     n, m = len(fl), len(el)
     fs = [franco_skeleton(x) for x in fl]
@@ -68,7 +68,9 @@ def align_lines(fl, el, skip_penalty=0.15, band=6):
                 if di == 0 or dj == 0:
                     score = -skip_penalty
                 else:
-                    score = dice_span(i, ni, j, nj) * max(di, dj)
+                    # weight by lines covered on BOTH sides: max(di, dj) counted merges double, so 2-1/1-2
+                    # merges beat correct 1-1 links. Links below min_link score worse than skipping.
+                    score = (dice_span(i, ni, j, nj) - min_link) * (di + dj) / 2 - merge_penalty * (di + dj - 2)
                 if best[i][j] + score > best[ni][nj]:
                     best[ni][nj] = best[i][j] + score
                     back[ni][nj] = (i, j)

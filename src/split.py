@@ -18,7 +18,7 @@ Output:
 
 The committed ID files in data/splits/ are the source of truth. If they exist, they are READ (not regenerated),
 so every teammate gets the same split even if their clean_lines.csv differs slightly. An article in
-clean_lines.csv that is not in any ID file is an error (it means the cleaning differs). Pass --reshuffle to
+clean_lines.csv that is not in any ID file is skipped (an error if there are more than MAX_UNKNOWN). Pass --reshuffle to
 draw a new split from the seed and overwrite the ID files (do not do this once the team has started).
 
 Usage:  python src/split.py                       # use the committed data/splits/*_ids.txt
@@ -40,6 +40,9 @@ COLS = ["ID", "line_no", "aligned", "Franco", "Egyptian", "Franco_raw", "Egyptia
 
 def h(s):
     return hashlib.md5(s.strip().lower().encode("utf-8")).digest()[:8]
+
+
+MAX_UNKNOWN = 1000
 
 
 def main():
@@ -71,9 +74,13 @@ def main():
                         split_of[line.strip()] = name
         unknown = ids - set(split_of)
         if unknown:
-            raise SystemExit(f"{len(unknown)} articles in {args.clean} are not in any committed ID file "
-                             f"(e.g. {sorted(unknown, key=int)[:5]}). Your cleaning differs from the team's; "
-                             "re-run src/build_clean.py with the committed code.")
+            # 857 articles had no usable line before the aligner fix. They are skipped, so the committed ID files
+            # stay valid. Many more than that means the cleaning really differs from the team's.
+            if len(unknown) > MAX_UNKNOWN:
+                raise SystemExit(f"{len(unknown)} articles in {args.clean} are not in any committed ID file "
+                                 f"(e.g. {sorted(unknown, key=int)[:5]}). Your cleaning differs from the team's; "
+                                 "re-run src/build_clean.py with the committed code.")
+            print(f"skipping {len(unknown)} articles that are not in any committed ID file")
         missing = set(split_of) - ids
         if missing:
             print(f"warning: {len(missing)} committed article IDs have no line in {args.clean}")
@@ -104,7 +111,9 @@ def main():
     held_lines = {"dev": defaultdict(list), "test_internal": defaultdict(list)}
     for df in pd.read_csv(args.clean, dtype=str, keep_default_na=False, chunksize=args.chunksize):
         for row in df[COLS].itertuples(index=False):
-            s = split_of[row.ID]
+            s = split_of.get(row.ID)
+            if s is None:                       # not in any committed ID file (see above)
+                continue
             w[s].writerow(row)
             n_lines[s] += 1
             if s == "train":
