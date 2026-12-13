@@ -367,8 +367,15 @@ class Transliterator:
 
     @staticmethod
     def load(path):
+        class _Unpickler(pickle.Unpickler):
+            # models saved by `python src/baseline.py` record their classes as __main__.X;
+            # resolve them from this module so they load from anywhere
+            def find_class(self, module, name):
+                if module == "__main__" and name in ("Transliterator", "CharModel"):
+                    return globals()[name]
+                return super().find_class(module, name)
         with open(path, "rb") as fh:
-            return pickle.load(fh)
+            return _Unpickler(fh).load()
 
 
 # ---------------------------------------------------------------------------

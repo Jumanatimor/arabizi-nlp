@@ -16,7 +16,14 @@ Output:
                        Franco_raw, Egyptian_raw (= the untouched dataset.csv cells)
     data/splits/split_report.json  sizes + leakage estimate
 
-Usage:  python src/split.py --n_dev 10000 --n_test 10000 --seed 42
+The committed ID files in data/splits/ are the source of truth. If they exist, they are READ (not regenerated),
+so every teammate gets the same split even if their clean_lines.csv differs slightly. An article in
+clean_lines.csv that is not in any ID file is an error (it means the cleaning differs). Pass --reshuffle to
+draw a new split from the seed and overwrite the ID files (do not do this once the team has started).
+
+Usage:  python src/split.py                       # use the committed data/splits/*_ids.txt
+        python src/split.py --reshuffle --n_dev 10000 --n_test 10000 --seed 42
+Check:  python src/check_split.py                 # compare your files with the committed fingerprints
 """
 import argparse
 import csv
@@ -44,6 +51,8 @@ def main():
     ap.add_argument("--n_test", type=int, default=10_000)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--chunksize", type=int, default=300_000)
+    ap.add_argument("--reshuffle", action="store_true",
+                    help="draw a new split from --seed and overwrite data/splits/*_ids.txt")
     args = ap.parse_args()
     sp_dir = os.path.join(args.outdir, "splits")
     os.makedirs(sp_dir, exist_ok=True)
@@ -52,19 +61,37 @@ def main():
     ids = set()
     for df in pd.read_csv(args.clean, dtype=str, keep_default_na=False, usecols=["ID"], chunksize=2_000_000):
         ids.update(df["ID"].unique())
-    ids = sorted(ids, key=int)
-    rng = random.Random(args.seed)
-    rng.shuffle(ids)
+    id_files = {name: os.path.join(sp_dir, f"{name}_ids.txt") for name in ["train", "dev", "test_internal"]}
     split_of = {}
-    for i in ids[:args.n_dev]:
-        split_of[i] = "dev"
-    for i in ids[args.n_dev:args.n_dev + args.n_test]:
-        split_of[i] = "test_internal"
-    for i in ids[args.n_dev + args.n_test:]:
-        split_of[i] = "train"
-    for name in ["train", "dev", "test_internal"]:
-        with open(os.path.join(sp_dir, f"{name}_ids.txt"), "w", encoding="utf-8") as fh:
-            fh.write("\n".join(sorted((i for i, s in split_of.items() if s == name), key=int)) + "\n")
+    if not args.reshuffle and all(os.path.exists(p) for p in id_files.values()):
+        for name, p in id_files.items():
+            with open(p, encoding="utf-8") as fh:
+                for line in fh:
+                    if line.strip():
+                        split_of[line.strip()] = name
+        unknown = ids - set(split_of)
+        if unknown:
+            raise SystemExit(f"{len(unknown)} articles in {args.clean} are not in any committed ID file "
+                             f"(e.g. {sorted(unknown, key=int)[:5]}). Your cleaning differs from the team's; "
+                             "re-run src/build_clean.py with the committed code.")
+        missing = set(split_of) - ids
+        if missing:
+            print(f"warning: {len(missing)} committed article IDs have no line in {args.clean}")
+        print(f"using committed split from {sp_dir}")
+    else:
+        ids_sorted = sorted(ids, key=int)
+        rng = random.Random(args.seed)
+        rng.shuffle(ids_sorted)
+        for i in ids_sorted[:args.n_dev]:
+            split_of[i] = "dev"
+        for i in ids_sorted[args.n_dev:args.n_dev + args.n_test]:
+            split_of[i] = "test_internal"
+        for i in ids_sorted[args.n_dev + args.n_test:]:
+            split_of[i] = "train"
+        for name, p in id_files.items():
+            with open(p, "w", encoding="utf-8") as fh:
+                fh.write("\n".join(sorted((i for i, s in split_of.items() if s == name), key=int)) + "\n")
+        print(f"new split drawn with seed {args.seed}; ID files written to {sp_dir}")
 
     # 2. line files (streamed) + collect dev/test lines for article files and leakage
     fh = {s: open(os.path.join(args.outdir, f"{s}.csv"), "w", encoding="utf-8", newline="")

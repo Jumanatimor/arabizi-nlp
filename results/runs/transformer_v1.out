@@ -1,0 +1,1170 @@
+﻿train segments: 5,361,687 (5,361,460 kept), cache meta: {'lines': 4889577, 'lines_kept_whole': 4578163, 'lines_segmented': 310321, 'lines_dropped': 1093, 'segments': 5361687, 'src_chars_total': 1044960891, 'src_chars_dropped': 10904595, 'max_len': 512, 'src_chars_dropped_pct': 1.044}
+model: transformer, parameters: 8.62M
+66,821 batches per epoch, 200,463 steps planned
+step 200/200,463 ep 0 loss 6.1281 lr 2.50e-05 80,554 tok/s mem 2.1GB eta 10.7h
+step 400/200,463 ep 0 loss 3.9610 lr 5.00e-05 96,525 tok/s mem 2.1GB eta 8.9h
+step 600/200,463 ep 0 loss 3.5343 lr 7.50e-05 98,886 tok/s mem 2.1GB eta 8.7h
+step 800/200,463 ep 0 loss 3.4514 lr 1.00e-04 100,058 tok/s mem 2.1GB eta 8.6h
+step 1,000/200,463 ep 0 loss 3.4006 lr 1.25e-04 100,837 tok/s mem 2.1GB eta 8.5h
+step 1,200/200,463 ep 0 loss 3.2970 lr 1.50e-04 99,730 tok/s mem 2.1GB eta 8.6h
+step 1,400/200,463 ep 0 loss 3.0859 lr 1.75e-04 101,515 tok/s mem 2.1GB eta 8.5h
+step 1,600/200,463 ep 0 loss 2.9028 lr 2.00e-04 100,941 tok/s mem 2.1GB eta 8.4h
+step 1,800/200,463 ep 0 loss 2.7869 lr 2.25e-04 98,066 tok/s mem 2.1GB eta 8.7h
+step 2,000/200,463 ep 0 loss 2.7094 lr 2.50e-04 94,425 tok/s mem 2.1GB eta 9.0h
+step 2,200/200,463 ep 0 loss 2.5955 lr 2.75e-04 95,429 tok/s mem 2.1GB eta 8.9h
+step 2,400/200,463 ep 0 loss 2.5397 lr 3.00e-04 99,662 tok/s mem 2.1GB eta 8.6h
+step 2,600/200,463 ep 0 loss 2.4074 lr 3.25e-04 99,832 tok/s mem 2.1GB eta 8.5h
+step 2,800/200,463 ep 0 loss 2.2672 lr 3.50e-04 93,500 tok/s mem 2.1GB eta 9.1h
+step 3,000/200,463 ep 0 loss 2.0747 lr 3.75e-04 93,308 tok/s mem 2.1GB eta 9.1h
+step 3,200/200,463 ep 0 loss 1.8828 lr 4.00e-04 94,883 tok/s mem 2.1GB eta 8.9h
+step 3,400/200,463 ep 0 loss 1.6831 lr 4.25e-04 96,886 tok/s mem 2.1GB eta 8.7h
+step 3,600/200,463 ep 0 loss 1.5937 lr 4.50e-04 97,983 tok/s mem 2.1GB eta 8.6h
+step 3,800/200,463 ep 0 loss 1.5432 lr 4.75e-04 98,234 tok/s mem 2.1GB eta 8.5h
+step 4,000/200,463 ep 0 loss 1.4886 lr 5.00e-04 95,555 tok/s mem 2.1GB eta 8.8h
+step 4,200/200,463 ep 0 loss 1.4734 lr 5.00e-04 97,191 tok/s mem 2.1GB eta 8.6h
+step 4,400/200,463 ep 0 loss 1.4506 lr 5.00e-04 101,635 tok/s mem 2.1GB eta 8.3h
+step 4,600/200,463 ep 0 loss 1.4415 lr 5.00e-04 100,415 tok/s mem 2.1GB eta 8.4h
+step 4,800/200,463 ep 0 loss 1.4316 lr 5.00e-04 99,407 tok/s mem 2.1GB eta 8.4h
+step 5,000/200,463 ep 0 loss 1.4025 lr 5.00e-04 103,330 tok/s mem 2.1GB eta 8.2h
+  dev (2000 lines): CER 0.1264 WER 0.3134 EM 5.35%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å╪º┘â ╪º┘ä╪╡┘ü╪º┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪╡╪»┘ê╪» ╪¿╪º┘ä╪╕╪¿╪╖╪⌐╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» 
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 5,200/200,463 ep 0 loss 1.3982 lr 5.00e-04 20,074 tok/s mem 2.1GB eta 42.0h
+step 5,400/200,463 ep 0 loss 1.3970 lr 5.00e-04 101,758 tok/s mem 2.1GB eta 8.2h
+step 5,600/200,463 ep 0 loss 1.3921 lr 5.00e-04 100,536 tok/s mem 2.1GB eta 8.3h
+step 5,800/200,463 ep 0 loss 1.3745 lr 5.00e-04 102,106 tok/s mem 2.1GB eta 8.2h
+step 6,000/200,463 ep 0 loss 1.3678 lr 5.00e-04 102,459 tok/s mem 2.1GB eta 8.1h
+step 6,200/200,463 ep 0 loss 1.3728 lr 5.00e-04 100,964 tok/s mem 2.1GB eta 8.2h
+step 6,400/200,463 ep 0 loss 1.3543 lr 5.00e-04 103,698 tok/s mem 2.1GB eta 8.1h
+step 6,600/200,463 ep 0 loss 1.3563 lr 5.00e-04 102,607 tok/s mem 2.1GB eta 8.1h
+step 6,800/200,463 ep 0 loss 1.3524 lr 5.00e-04 103,045 tok/s mem 2.1GB eta 8.1h
+step 7,000/200,463 ep 0 loss 1.3476 lr 5.00e-04 101,954 tok/s mem 2.1GB eta 8.2h
+step 7,200/200,463 ep 0 loss 1.3563 lr 5.00e-04 99,213 tok/s mem 2.1GB eta 8.3h
+step 7,400/200,463 ep 0 loss 1.3422 lr 5.00e-04 102,119 tok/s mem 2.1GB eta 8.1h
+step 7,600/200,463 ep 0 loss 1.3354 lr 5.00e-04 101,619 tok/s mem 2.1GB eta 8.1h
+step 7,800/200,463 ep 0 loss 1.3426 lr 5.00e-04 104,459 tok/s mem 2.1GB eta 7.9h
+step 8,000/200,463 ep 0 loss 1.3363 lr 5.00e-04 103,343 tok/s mem 2.1GB eta 8.0h
+step 8,200/200,463 ep 0 loss 1.3283 lr 4.99e-04 99,791 tok/s mem 2.1GB eta 8.3h
+step 8,400/200,463 ep 0 loss 1.3159 lr 4.99e-04 104,998 tok/s mem 2.1GB eta 7.9h
+step 8,600/200,463 ep 0 loss 1.3288 lr 4.99e-04 105,495 tok/s mem 2.1GB eta 7.8h
+step 8,800/200,463 ep 0 loss 1.3149 lr 4.99e-04 105,474 tok/s mem 2.1GB eta 7.8h
+step 9,000/200,463 ep 0 loss 1.3116 lr 4.99e-04 104,803 tok/s mem 2.1GB eta 7.9h
+step 9,200/200,463 ep 0 loss 1.3093 lr 4.99e-04 103,353 tok/s mem 2.1GB eta 8.0h
+step 9,400/200,463 ep 0 loss 1.3084 lr 4.99e-04 102,733 tok/s mem 2.1GB eta 8.0h
+step 9,600/200,463 ep 0 loss 1.3089 lr 4.99e-04 105,093 tok/s mem 2.1GB eta 7.8h
+step 9,800/200,463 ep 0 loss 1.3142 lr 4.99e-04 105,413 tok/s mem 2.1GB eta 7.8h
+step 10,000/200,463 ep 0 loss 1.3044 lr 4.99e-04 105,082 tok/s mem 2.1GB eta 7.8h
+  dev (2000 lines): CER 0.1103 WER 0.2478 EM 9.80%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å╪º┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪⌐╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 10,200/200,463 ep 0 loss 1.3127 lr 4.99e-04 20,077 tok/s mem 2.1GB eta 40.4h
+step 10,400/200,463 ep 0 loss 1.2931 lr 4.99e-04 105,966 tok/s mem 2.1GB eta 7.7h
+step 10,600/200,463 ep 0 loss 1.2997 lr 4.99e-04 106,369 tok/s mem 2.1GB eta 7.7h
+step 10,800/200,463 ep 0 loss 1.2997 lr 4.99e-04 105,665 tok/s mem 2.1GB eta 7.8h
+step 11,000/200,463 ep 0 loss 1.2979 lr 4.99e-04 104,995 tok/s mem 2.1GB eta 7.8h
+step 11,200/200,463 ep 0 loss 1.2963 lr 4.98e-04 104,624 tok/s mem 2.1GB eta 7.8h
+step 11,400/200,463 ep 0 loss 1.2925 lr 4.98e-04 105,875 tok/s mem 2.1GB eta 7.7h
+step 11,600/200,463 ep 0 loss 1.2914 lr 4.98e-04 105,476 tok/s mem 2.1GB eta 7.7h
+step 11,800/200,463 ep 0 loss 1.2877 lr 4.98e-04 103,608 tok/s mem 2.1GB eta 7.9h
+step 12,000/200,463 ep 0 loss 1.2835 lr 4.98e-04 103,455 tok/s mem 2.1GB eta 7.8h
+step 12,200/200,463 ep 0 loss 1.2983 lr 4.98e-04 103,070 tok/s mem 2.1GB eta 7.8h
+step 12,400/200,463 ep 0 loss 1.2921 lr 4.98e-04 105,123 tok/s mem 2.1GB eta 7.7h
+step 12,600/200,463 ep 0 loss 1.2951 lr 4.98e-04 104,634 tok/s mem 2.1GB eta 7.6h
+step 12,800/200,463 ep 0 loss 1.2849 lr 4.98e-04 107,375 tok/s mem 2.1GB eta 7.5h
+step 13,000/200,463 ep 0 loss 1.2827 lr 4.98e-04 105,151 tok/s mem 2.1GB eta 7.6h
+step 13,200/200,463 ep 0 loss 1.2780 lr 4.97e-04 96,316 tok/s mem 2.1GB eta 8.4h
+step 13,400/200,463 ep 0 loss 1.2888 lr 4.97e-04 95,277 tok/s mem 2.1GB eta 8.4h
+step 13,600/200,463 ep 0 loss 1.2850 lr 4.97e-04 96,276 tok/s mem 2.1GB eta 8.3h
+step 13,800/200,463 ep 0 loss 1.2788 lr 4.97e-04 98,062 tok/s mem 2.1GB eta 8.2h
+step 14,000/200,463 ep 0 loss 1.2853 lr 4.97e-04 96,467 tok/s mem 2.1GB eta 8.3h
+step 14,200/200,463 ep 0 loss 1.2810 lr 4.97e-04 101,169 tok/s mem 2.1GB eta 7.9h
+step 14,400/200,463 ep 0 loss 1.2804 lr 4.97e-04 103,689 tok/s mem 2.1GB eta 7.7h
+step 14,600/200,463 ep 0 loss 1.2687 lr 4.97e-04 103,590 tok/s mem 2.1GB eta 7.7h
+step 14,800/200,463 ep 0 loss 1.2744 lr 4.96e-04 99,147 tok/s mem 2.1GB eta 8.0h
+step 15,000/200,463 ep 0 loss 1.2741 lr 4.96e-04 106,011 tok/s mem 2.1GB eta 7.5h
+  dev (2000 lines): CER 0.1002 WER 0.2267 EM 12.25%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å╪º┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪⌐╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» 
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 15,200/200,463 ep 0 loss 1.2690 lr 4.96e-04 21,392 tok/s mem 2.1GB eta 37.3h
+step 15,400/200,463 ep 0 loss 1.2691 lr 4.96e-04 107,299 tok/s mem 2.1GB eta 7.4h
+step 15,600/200,463 ep 0 loss 1.2631 lr 4.96e-04 105,991 tok/s mem 2.1GB eta 7.5h
+step 15,800/200,463 ep 0 loss 1.2635 lr 4.96e-04 108,703 tok/s mem 2.1GB eta 7.3h
+step 16,000/200,463 ep 0 loss 1.2669 lr 4.96e-04 106,436 tok/s mem 2.1GB eta 7.4h
+step 16,200/200,463 ep 0 loss 1.2623 lr 4.95e-04 107,186 tok/s mem 2.1GB eta 7.4h
+step 16,400/200,463 ep 0 loss 1.2695 lr 4.95e-04 108,952 tok/s mem 2.1GB eta 7.3h
+step 16,600/200,463 ep 0 loss 1.2629 lr 4.95e-04 107,852 tok/s mem 2.1GB eta 7.3h
+step 16,800/200,463 ep 0 loss 1.2676 lr 4.95e-04 107,021 tok/s mem 2.1GB eta 7.4h
+step 17,000/200,463 ep 0 loss 1.2609 lr 4.95e-04 108,153 tok/s mem 2.1GB eta 7.3h
+step 17,200/200,463 ep 0 loss 1.2611 lr 4.95e-04 107,262 tok/s mem 2.1GB eta 7.4h
+step 17,400/200,463 ep 0 loss 1.2631 lr 4.95e-04 108,400 tok/s mem 2.1GB eta 7.3h
+step 17,600/200,463 ep 0 loss 1.2753 lr 4.94e-04 106,773 tok/s mem 2.1GB eta 7.3h
+step 17,800/200,463 ep 0 loss 1.2608 lr 4.94e-04 108,661 tok/s mem 2.1GB eta 7.2h
+step 18,000/200,463 ep 0 loss 1.2590 lr 4.94e-04 107,568 tok/s mem 2.1GB eta 7.3h
+step 18,200/200,463 ep 0 loss 1.2583 lr 4.94e-04 105,975 tok/s mem 2.1GB eta 7.4h
+step 18,400/200,463 ep 0 loss 1.2603 lr 4.94e-04 106,689 tok/s mem 2.1GB eta 7.3h
+step 18,600/200,463 ep 0 loss 1.2643 lr 4.94e-04 108,055 tok/s mem 2.1GB eta 7.2h
+step 18,800/200,463 ep 0 loss 1.2571 lr 4.93e-04 107,807 tok/s mem 2.1GB eta 7.2h
+step 19,000/200,463 ep 0 loss 1.2568 lr 4.93e-04 108,295 tok/s mem 2.1GB eta 7.2h
+step 19,200/200,463 ep 0 loss 1.2592 lr 4.93e-04 107,312 tok/s mem 2.1GB eta 7.3h
+step 19,400/200,463 ep 0 loss 1.2564 lr 4.93e-04 108,682 tok/s mem 2.1GB eta 7.2h
+step 19,600/200,463 ep 0 loss 1.2570 lr 4.93e-04 108,867 tok/s mem 2.1GB eta 7.2h
+step 19,800/200,463 ep 0 loss 1.2618 lr 4.92e-04 108,111 tok/s mem 2.1GB eta 7.2h
+step 20,000/200,463 ep 0 loss 1.2519 lr 4.92e-04 107,268 tok/s mem 2.1GB eta 7.2h
+  dev (2000 lines): CER 0.0956 WER 0.2135 EM 13.40%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å╪º┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 20,200/200,463 ep 0 loss 1.2528 lr 4.92e-04 21,378 tok/s mem 2.1GB eta 36.3h
+step 20,400/200,463 ep 0 loss 1.2535 lr 4.92e-04 109,920 tok/s mem 2.1GB eta 7.0h
+step 20,600/200,463 ep 0 loss 1.2632 lr 4.92e-04 109,026 tok/s mem 2.1GB eta 7.0h
+step 20,800/200,463 ep 0 loss 1.2496 lr 4.91e-04 108,992 tok/s mem 2.1GB eta 7.1h
+step 21,000/200,463 ep 0 loss 1.2543 lr 4.91e-04 109,400 tok/s mem 2.1GB eta 7.1h
+step 21,200/200,463 ep 0 loss 1.2556 lr 4.91e-04 107,595 tok/s mem 2.1GB eta 7.1h
+step 21,400/200,463 ep 0 loss 1.2505 lr 4.91e-04 109,556 tok/s mem 2.1GB eta 7.0h
+step 21,600/200,463 ep 0 loss 1.2501 lr 4.91e-04 109,311 tok/s mem 2.1GB eta 7.1h
+step 21,800/200,463 ep 0 loss 1.2517 lr 4.90e-04 108,828 tok/s mem 2.1GB eta 7.1h
+step 22,000/200,463 ep 0 loss 1.2521 lr 4.90e-04 108,336 tok/s mem 2.1GB eta 7.1h
+step 22,200/200,463 ep 0 loss 1.2512 lr 4.90e-04 107,265 tok/s mem 2.1GB eta 7.1h
+step 22,400/200,463 ep 0 loss 1.2505 lr 4.90e-04 108,434 tok/s mem 2.1GB eta 7.0h
+step 22,600/200,463 ep 0 loss 1.2485 lr 4.90e-04 106,991 tok/s mem 2.1GB eta 7.1h
+step 22,800/200,463 ep 0 loss 1.2457 lr 4.89e-04 108,341 tok/s mem 2.1GB eta 7.1h
+step 23,000/200,463 ep 0 loss 1.2493 lr 4.89e-04 106,350 tok/s mem 2.1GB eta 7.2h
+step 23,200/200,463 ep 0 loss 1.2527 lr 4.89e-04 102,877 tok/s mem 2.1GB eta 7.4h
+step 23,400/200,463 ep 0 loss 1.2441 lr 4.89e-04 106,294 tok/s mem 2.1GB eta 7.2h
+step 23,600/200,463 ep 0 loss 1.2486 lr 4.88e-04 102,821 tok/s mem 2.1GB eta 7.4h
+step 23,800/200,463 ep 0 loss 1.2467 lr 4.88e-04 105,246 tok/s mem 2.1GB eta 7.2h
+step 24,000/200,463 ep 0 loss 1.2454 lr 4.88e-04 106,995 tok/s mem 2.1GB eta 7.1h
+step 24,200/200,463 ep 0 loss 1.2455 lr 4.88e-04 105,988 tok/s mem 2.1GB eta 7.2h
+step 24,400/200,463 ep 0 loss 1.2477 lr 4.87e-04 107,328 tok/s mem 2.1GB eta 7.1h
+step 24,600/200,463 ep 0 loss 1.2488 lr 4.87e-04 107,560 tok/s mem 2.1GB eta 7.0h
+step 24,800/200,463 ep 0 loss 1.2493 lr 4.87e-04 107,640 tok/s mem 2.1GB eta 7.0h
+step 25,000/200,463 ep 0 loss 1.2463 lr 4.87e-04 108,641 tok/s mem 2.1GB eta 6.9h
+  dev (2000 lines): CER 0.1090 WER 0.2236 EM 14.65%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 25,200/200,463 ep 0 loss 1.2470 lr 4.86e-04 19,010 tok/s mem 2.1GB eta 39.6h
+step 25,400/200,463 ep 0 loss 1.2473 lr 4.86e-04 109,701 tok/s mem 2.1GB eta 6.8h
+step 25,600/200,463 ep 0 loss 1.2466 lr 4.86e-04 110,029 tok/s mem 2.1GB eta 6.8h
+step 25,800/200,463 ep 0 loss 1.2424 lr 4.86e-04 108,183 tok/s mem 2.1GB eta 7.0h
+step 26,000/200,463 ep 0 loss 1.2428 lr 4.85e-04 108,603 tok/s mem 2.1GB eta 6.9h
+step 26,200/200,463 ep 0 loss 1.2440 lr 4.85e-04 107,876 tok/s mem 2.1GB eta 6.9h
+step 26,400/200,463 ep 0 loss 1.2417 lr 4.85e-04 109,212 tok/s mem 2.1GB eta 6.9h
+step 26,600/200,463 ep 0 loss 1.2446 lr 4.85e-04 108,485 tok/s mem 2.1GB eta 6.9h
+step 26,800/200,463 ep 0 loss 1.2446 lr 4.84e-04 110,190 tok/s mem 2.1GB eta 6.8h
+step 27,000/200,463 ep 0 loss 1.2413 lr 4.84e-04 108,465 tok/s mem 2.1GB eta 6.9h
+step 27,200/200,463 ep 0 loss 1.2445 lr 4.84e-04 107,037 tok/s mem 2.1GB eta 6.9h
+step 27,400/200,463 ep 0 loss 1.2401 lr 4.84e-04 108,511 tok/s mem 2.1GB eta 6.9h
+step 27,600/200,463 ep 0 loss 1.2376 lr 4.83e-04 108,898 tok/s mem 2.1GB eta 6.9h
+step 27,800/200,463 ep 0 loss 1.2451 lr 4.83e-04 108,326 tok/s mem 2.1GB eta 6.9h
+step 28,000/200,463 ep 0 loss 1.2447 lr 4.83e-04 107,093 tok/s mem 2.1GB eta 6.9h
+step 28,200/200,463 ep 0 loss 1.2391 lr 4.82e-04 106,615 tok/s mem 2.1GB eta 6.9h
+step 28,400/200,463 ep 0 loss 1.2410 lr 4.82e-04 108,034 tok/s mem 2.1GB eta 6.9h
+step 28,600/200,463 ep 0 loss 1.2386 lr 4.82e-04 107,875 tok/s mem 2.1GB eta 6.8h
+step 28,800/200,463 ep 0 loss 1.2417 lr 4.82e-04 108,657 tok/s mem 2.1GB eta 6.8h
+step 29,000/200,463 ep 0 loss 1.2410 lr 4.81e-04 108,240 tok/s mem 2.1GB eta 6.8h
+step 29,200/200,463 ep 0 loss 1.2414 lr 4.81e-04 107,051 tok/s mem 2.1GB eta 6.9h
+step 29,400/200,463 ep 0 loss 1.2387 lr 4.81e-04 109,652 tok/s mem 2.1GB eta 6.7h
+step 29,600/200,463 ep 0 loss 1.2401 lr 4.80e-04 108,249 tok/s mem 2.1GB eta 6.8h
+step 29,800/200,463 ep 0 loss 1.2356 lr 4.80e-04 108,965 tok/s mem 2.1GB eta 6.7h
+step 30,000/200,463 ep 0 loss 1.2368 lr 4.80e-04 105,484 tok/s mem 2.1GB eta 6.9h
+  dev (2000 lines): CER 0.0918 WER 0.2022 EM 14.55%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪⌐╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» 
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 30,200/200,463 ep 0 loss 1.2366 lr 4.79e-04 20,620 tok/s mem 2.1GB eta 35.6h
+step 30,400/200,463 ep 0 loss 1.2498 lr 4.79e-04 107,879 tok/s mem 2.1GB eta 6.6h
+step 30,600/200,463 ep 0 loss 1.2403 lr 4.79e-04 109,977 tok/s mem 2.1GB eta 6.6h
+step 30,800/200,463 ep 0 loss 1.2402 lr 4.79e-04 109,045 tok/s mem 2.1GB eta 6.6h
+step 31,000/200,463 ep 0 loss 1.2357 lr 4.78e-04 109,814 tok/s mem 2.1GB eta 6.6h
+step 31,200/200,463 ep 0 loss 1.2374 lr 4.78e-04 107,264 tok/s mem 2.1GB eta 6.8h
+step 31,400/200,463 ep 0 loss 1.2379 lr 4.78e-04 109,072 tok/s mem 2.1GB eta 6.6h
+step 31,600/200,463 ep 0 loss 1.2413 lr 4.77e-04 109,193 tok/s mem 2.1GB eta 6.6h
+step 31,800/200,463 ep 0 loss 1.2348 lr 4.77e-04 108,794 tok/s mem 2.1GB eta 6.7h
+step 32,000/200,463 ep 0 loss 1.2420 lr 4.77e-04 108,143 tok/s mem 2.1GB eta 6.7h
+step 32,200/200,463 ep 0 loss 1.2348 lr 4.76e-04 106,956 tok/s mem 2.1GB eta 6.8h
+step 32,400/200,463 ep 0 loss 1.2403 lr 4.76e-04 107,926 tok/s mem 2.1GB eta 6.6h
+step 32,600/200,463 ep 0 loss 1.2366 lr 4.76e-04 108,555 tok/s mem 2.1GB eta 6.6h
+step 32,800/200,463 ep 0 loss 1.2372 lr 4.75e-04 102,084 tok/s mem 2.1GB eta 7.1h
+step 33,000/200,463 ep 0 loss 1.2324 lr 4.75e-04 107,310 tok/s mem 2.1GB eta 6.7h
+step 33,200/200,463 ep 0 loss 1.2398 lr 4.75e-04 107,097 tok/s mem 2.1GB eta 6.7h
+step 33,400/200,463 ep 0 loss 1.2384 lr 4.74e-04 107,166 tok/s mem 2.1GB eta 6.7h
+step 33,600/200,463 ep 0 loss 1.2290 lr 4.74e-04 108,857 tok/s mem 2.1GB eta 6.6h
+step 33,800/200,463 ep 0 loss 1.2290 lr 4.74e-04 108,856 tok/s mem 2.1GB eta 6.6h
+step 34,000/200,463 ep 0 loss 1.2307 lr 4.73e-04 108,974 tok/s mem 2.1GB eta 6.6h
+step 34,200/200,463 ep 0 loss 1.2339 lr 4.73e-04 106,879 tok/s mem 2.1GB eta 6.7h
+step 34,400/200,463 ep 0 loss 1.2317 lr 4.72e-04 108,694 tok/s mem 2.1GB eta 6.6h
+step 34,600/200,463 ep 0 loss 1.2330 lr 4.72e-04 108,461 tok/s mem 2.1GB eta 6.6h
+step 34,800/200,463 ep 0 loss 1.2330 lr 4.72e-04 108,231 tok/s mem 2.1GB eta 6.6h
+step 35,000/200,463 ep 0 loss 1.2311 lr 4.71e-04 108,450 tok/s mem 2.1GB eta 6.6h
+  dev (2000 lines): CER 0.0886 WER 0.1947 EM 15.70%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 35,200/200,463 ep 0 loss 1.2282 lr 4.71e-04 21,749 tok/s mem 2.1GB eta 32.8h
+step 35,400/200,463 ep 0 loss 1.2300 lr 4.71e-04 110,014 tok/s mem 2.1GB eta 6.4h
+step 35,600/200,463 ep 0 loss 1.2402 lr 4.70e-04 109,015 tok/s mem 2.1GB eta 6.5h
+step 35,800/200,463 ep 0 loss 1.2302 lr 4.70e-04 109,350 tok/s mem 2.1GB eta 6.4h
+step 36,000/200,463 ep 0 loss 1.2372 lr 4.70e-04 108,499 tok/s mem 2.1GB eta 6.4h
+step 36,200/200,463 ep 0 loss 1.2338 lr 4.69e-04 109,054 tok/s mem 2.1GB eta 6.4h
+step 36,400/200,463 ep 0 loss 1.2282 lr 4.69e-04 110,714 tok/s mem 2.1GB eta 6.4h
+step 36,600/200,463 ep 0 loss 1.2321 lr 4.68e-04 108,909 tok/s mem 2.1GB eta 6.5h
+step 36,800/200,463 ep 0 loss 1.2308 lr 4.68e-04 110,441 tok/s mem 2.1GB eta 6.4h
+step 37,000/200,463 ep 0 loss 1.2290 lr 4.68e-04 109,613 tok/s mem 2.1GB eta 6.4h
+step 37,200/200,463 ep 0 loss 1.2302 lr 4.67e-04 107,357 tok/s mem 2.1GB eta 6.5h
+step 37,400/200,463 ep 0 loss 1.2310 lr 4.67e-04 109,762 tok/s mem 2.1GB eta 6.4h
+step 37,600/200,463 ep 0 loss 1.2304 lr 4.67e-04 109,659 tok/s mem 2.1GB eta 6.4h
+step 37,800/200,463 ep 0 loss 1.2361 lr 4.66e-04 108,672 tok/s mem 2.1GB eta 6.4h
+step 38,000/200,463 ep 0 loss 1.2309 lr 4.66e-04 109,130 tok/s mem 2.1GB eta 6.4h
+step 38,200/200,463 ep 0 loss 1.2279 lr 4.65e-04 108,811 tok/s mem 2.1GB eta 6.4h
+step 38,400/200,463 ep 0 loss 1.2245 lr 4.65e-04 109,193 tok/s mem 2.1GB eta 6.4h
+step 38,600/200,463 ep 0 loss 1.2296 lr 4.65e-04 108,791 tok/s mem 2.1GB eta 6.4h
+step 38,800/200,463 ep 0 loss 1.2353 lr 4.64e-04 108,286 tok/s mem 2.1GB eta 6.4h
+step 39,000/200,463 ep 0 loss 1.2258 lr 4.64e-04 109,899 tok/s mem 2.1GB eta 6.3h
+step 39,200/200,463 ep 0 loss 1.2306 lr 4.63e-04 108,024 tok/s mem 2.1GB eta 6.4h
+step 39,400/200,463 ep 0 loss 1.2279 lr 4.63e-04 109,374 tok/s mem 2.1GB eta 6.3h
+step 39,600/200,463 ep 0 loss 1.2294 lr 4.63e-04 108,928 tok/s mem 2.1GB eta 6.4h
+step 39,800/200,463 ep 0 loss 1.2284 lr 4.62e-04 108,877 tok/s mem 2.1GB eta 6.4h
+step 40,000/200,463 ep 0 loss 1.2299 lr 4.62e-04 110,243 tok/s mem 2.1GB eta 6.2h
+  dev (2000 lines): CER 0.0879 WER 0.1914 EM 16.60%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 40,200/200,463 ep 0 loss 1.2303 lr 4.61e-04 21,966 tok/s mem 2.1GB eta 31.4h
+step 40,400/200,463 ep 0 loss 1.2253 lr 4.61e-04 110,888 tok/s mem 2.1GB eta 6.2h
+step 40,600/200,463 ep 0 loss 1.2287 lr 4.60e-04 109,989 tok/s mem 2.1GB eta 6.2h
+step 40,800/200,463 ep 0 loss 1.2317 lr 4.60e-04 110,106 tok/s mem 2.1GB eta 6.2h
+step 41,000/200,463 ep 0 loss 1.2293 lr 4.60e-04 109,977 tok/s mem 2.1GB eta 6.2h
+step 41,200/200,463 ep 0 loss 1.2218 lr 4.59e-04 108,254 tok/s mem 2.1GB eta 6.4h
+step 41,400/200,463 ep 0 loss 1.2280 lr 4.59e-04 109,556 tok/s mem 2.1GB eta 6.2h
+step 41,600/200,463 ep 0 loss 1.2284 lr 4.58e-04 109,585 tok/s mem 2.1GB eta 6.2h
+step 41,800/200,463 ep 0 loss 1.2261 lr 4.58e-04 109,132 tok/s mem 2.1GB eta 6.2h
+step 42,000/200,463 ep 0 loss 1.2285 lr 4.57e-04 109,539 tok/s mem 2.1GB eta 6.2h
+step 42,200/200,463 ep 0 loss 1.2252 lr 4.57e-04 108,379 tok/s mem 2.1GB eta 6.3h
+step 42,400/200,463 ep 0 loss 1.2276 lr 4.57e-04 108,937 tok/s mem 2.1GB eta 6.2h
+step 42,600/200,463 ep 0 loss 1.2285 lr 4.56e-04 109,468 tok/s mem 2.1GB eta 6.2h
+step 42,800/200,463 ep 0 loss 1.2224 lr 4.56e-04 109,739 tok/s mem 2.1GB eta 6.2h
+step 43,000/200,463 ep 0 loss 1.2263 lr 4.55e-04 110,461 tok/s mem 2.1GB eta 6.1h
+step 43,200/200,463 ep 0 loss 1.2235 lr 4.55e-04 108,399 tok/s mem 2.1GB eta 6.3h
+step 43,400/200,463 ep 0 loss 1.2216 lr 4.54e-04 110,011 tok/s mem 2.1GB eta 6.2h
+step 43,600/200,463 ep 0 loss 1.2274 lr 4.54e-04 109,820 tok/s mem 2.1GB eta 6.1h
+step 43,800/200,463 ep 0 loss 1.2287 lr 4.54e-04 109,359 tok/s mem 2.1GB eta 6.1h
+step 44,000/200,463 ep 0 loss 1.2251 lr 4.53e-04 109,181 tok/s mem 2.1GB eta 6.2h
+step 44,200/200,463 ep 0 loss 1.2286 lr 4.53e-04 106,700 tok/s mem 2.1GB eta 6.3h
+step 44,400/200,463 ep 0 loss 1.2285 lr 4.52e-04 107,895 tok/s mem 2.1GB eta 6.2h
+step 44,600/200,463 ep 0 loss 1.2248 lr 4.52e-04 109,024 tok/s mem 2.1GB eta 6.1h
+step 44,800/200,463 ep 0 loss 1.2237 lr 4.51e-04 109,687 tok/s mem 2.1GB eta 6.1h
+step 45,000/200,463 ep 0 loss 1.2221 lr 4.51e-04 110,222 tok/s mem 2.1GB eta 6.1h
+  dev (2000 lines): CER 0.0858 WER 0.1877 EM 16.60%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪⌐╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» 
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 45,200/200,463 ep 0 loss 1.2233 lr 4.50e-04 22,392 tok/s mem 2.1GB eta 29.8h
+step 45,400/200,463 ep 0 loss 1.2257 lr 4.50e-04 109,506 tok/s mem 2.1GB eta 6.1h
+step 45,600/200,463 ep 0 loss 1.2232 lr 4.49e-04 109,840 tok/s mem 2.1GB eta 6.1h
+step 45,800/200,463 ep 0 loss 1.2267 lr 4.49e-04 109,321 tok/s mem 2.1GB eta 6.1h
+step 46,000/200,463 ep 0 loss 1.2247 lr 4.48e-04 110,136 tok/s mem 2.1GB eta 6.0h
+step 46,200/200,463 ep 0 loss 1.2246 lr 4.48e-04 108,479 tok/s mem 2.1GB eta 6.1h
+step 46,400/200,463 ep 0 loss 1.2232 lr 4.47e-04 109,998 tok/s mem 2.1GB eta 6.0h
+step 46,600/200,463 ep 0 loss 1.2232 lr 4.47e-04 108,673 tok/s mem 2.1GB eta 6.1h
+step 46,800/200,463 ep 0 loss 1.2207 lr 4.47e-04 108,461 tok/s mem 2.1GB eta 6.1h
+step 47,000/200,463 ep 0 loss 1.2319 lr 4.46e-04 107,402 tok/s mem 2.1GB eta 6.1h
+step 47,200/200,463 ep 0 loss 1.2212 lr 4.46e-04 108,964 tok/s mem 2.1GB eta 6.1h
+step 47,400/200,463 ep 0 loss 1.2230 lr 4.45e-04 109,768 tok/s mem 2.1GB eta 6.0h
+step 47,600/200,463 ep 0 loss 1.2253 lr 4.45e-04 108,988 tok/s mem 2.1GB eta 6.0h
+step 47,800/200,463 ep 0 loss 1.2204 lr 4.44e-04 109,142 tok/s mem 2.1GB eta 6.0h
+step 48,000/200,463 ep 0 loss 1.2223 lr 4.44e-04 110,519 tok/s mem 2.1GB eta 6.0h
+step 48,200/200,463 ep 0 loss 1.2222 lr 4.43e-04 85,239 tok/s mem 2.1GB eta 7.7h
+step 48,400/200,463 ep 0 loss 1.2209 lr 4.43e-04 89,399 tok/s mem 2.1GB eta 7.3h
+step 48,600/200,463 ep 0 loss 1.2207 lr 4.42e-04 88,914 tok/s mem 2.1GB eta 7.4h
+step 48,800/200,463 ep 0 loss 1.2237 lr 4.42e-04 87,949 tok/s mem 2.1GB eta 7.4h
+step 49,000/200,463 ep 0 loss 1.2262 lr 4.41e-04 88,024 tok/s mem 2.1GB eta 7.4h
+step 49,200/200,463 ep 0 loss 1.2205 lr 4.41e-04 87,616 tok/s mem 2.1GB eta 7.4h
+step 49,400/200,463 ep 0 loss 1.2205 lr 4.40e-04 9,515 tok/s mem 2.1GB eta 68.4h
+step 49,600/200,463 ep 0 loss 1.2216 lr 4.40e-04 82,185 tok/s mem 2.1GB eta 7.9h
+step 49,800/200,463 ep 0 loss 1.2223 lr 4.39e-04 82,238 tok/s mem 2.1GB eta 7.8h
+step 50,000/200,463 ep 0 loss 1.2211 lr 4.39e-04 84,538 tok/s mem 2.1GB eta 7.7h
+  dev (2000 lines): CER 0.0850 WER 0.1842 EM 17.40%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 50,200/200,463 ep 0 loss 1.2220 lr 4.38e-04 20,239 tok/s mem 2.1GB eta 31.8h
+step 50,400/200,463 ep 0 loss 1.2224 lr 4.38e-04 83,564 tok/s mem 2.1GB eta 7.7h
+step 50,600/200,463 ep 0 loss 1.2200 lr 4.37e-04 83,750 tok/s mem 2.1GB eta 7.7h
+step 50,800/200,463 ep 0 loss 1.2255 lr 4.37e-04 83,733 tok/s mem 2.1GB eta 7.6h
+step 51,000/200,463 ep 0 loss 1.2216 lr 4.36e-04 84,152 tok/s mem 2.1GB eta 7.6h
+step 51,200/200,463 ep 0 loss 1.2227 lr 4.36e-04 83,798 tok/s mem 2.1GB eta 7.6h
+step 51,400/200,463 ep 0 loss 1.2244 lr 4.35e-04 84,726 tok/s mem 2.1GB eta 7.6h
+step 51,600/200,463 ep 0 loss 1.2221 lr 4.34e-04 84,511 tok/s mem 2.1GB eta 7.5h
+step 51,800/200,463 ep 0 loss 1.2185 lr 4.34e-04 80,428 tok/s mem 2.1GB eta 8.0h
+step 52,000/200,463 ep 0 loss 1.2202 lr 4.33e-04 25,909 tok/s mem 2.1GB eta 24.7h
+step 52,200/200,463 ep 0 loss 1.2200 lr 4.33e-04 45,888 tok/s mem 2.1GB eta 13.9h
+step 52,400/200,463 ep 0 loss 1.2175 lr 4.32e-04 84,546 tok/s mem 2.1GB eta 7.5h
+step 52,600/200,463 ep 0 loss 1.2172 lr 4.32e-04 30,376 tok/s mem 2.1GB eta 21.0h
+step 52,800/200,463 ep 0 loss 1.2210 lr 4.31e-04 26,203 tok/s mem 2.1GB eta 24.4h
+step 53,000/200,463 ep 0 loss 1.2187 lr 4.31e-04 33,018 tok/s mem 2.1GB eta 19.3h
+step 53,200/200,463 ep 0 loss 1.2188 lr 4.30e-04 87,263 tok/s mem 2.1GB eta 7.3h
+step 53,400/200,463 ep 0 loss 1.2185 lr 4.30e-04 42,607 tok/s mem 2.1GB eta 14.8h
+step 53,600/200,463 ep 0 loss 1.2207 lr 4.29e-04 31,082 tok/s mem 2.1GB eta 20.3h
+step 53,800/200,463 ep 0 loss 1.2181 lr 4.29e-04 30,721 tok/s mem 2.1GB eta 20.6h
+step 54,000/200,463 ep 0 loss 1.2216 lr 4.28e-04 42,002 tok/s mem 2.1GB eta 14.9h
+step 54,200/200,463 ep 0 loss 1.2212 lr 4.28e-04 85,831 tok/s mem 2.1GB eta 7.3h
+step 54,400/200,463 ep 0 loss 1.2195 lr 4.27e-04 44,709 tok/s mem 2.1GB eta 14.0h
+step 54,600/200,463 ep 0 loss 1.2151 lr 4.26e-04 55,150 tok/s mem 2.1GB eta 11.4h
+step 54,800/200,463 ep 0 loss 1.2178 lr 4.26e-04 113,233 tok/s mem 2.1GB eta 5.6h
+step 55,000/200,463 ep 0 loss 1.2157 lr 4.25e-04 113,943 tok/s mem 2.1GB eta 5.5h
+  dev (2000 lines): CER 0.0843 WER 0.1828 EM 17.15%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 55,200/200,463 ep 0 loss 1.2182 lr 4.25e-04 38,319 tok/s mem 2.1GB eta 16.3h
+step 55,400/200,463 ep 0 loss 1.2157 lr 4.24e-04 114,204 tok/s mem 2.1GB eta 5.5h
+step 55,600/200,463 ep 0 loss 1.2220 lr 4.24e-04 113,574 tok/s mem 2.1GB eta 5.5h
+step 55,800/200,463 ep 0 loss 1.2231 lr 4.23e-04 112,898 tok/s mem 2.1GB eta 5.5h
+step 56,000/200,463 ep 0 loss 1.2179 lr 4.23e-04 113,843 tok/s mem 2.1GB eta 5.4h
+step 56,200/200,463 ep 0 loss 1.2200 lr 4.22e-04 112,177 tok/s mem 2.1GB eta 5.5h
+step 56,400/200,463 ep 0 loss 1.2200 lr 4.21e-04 113,679 tok/s mem 2.1GB eta 5.5h
+step 56,600/200,463 ep 0 loss 1.2170 lr 4.21e-04 113,772 tok/s mem 2.1GB eta 5.4h
+step 56,800/200,463 ep 0 loss 1.2173 lr 4.20e-04 113,447 tok/s mem 2.1GB eta 5.4h
+step 57,000/200,463 ep 0 loss 1.2157 lr 4.20e-04 113,573 tok/s mem 2.1GB eta 5.4h
+step 57,200/200,463 ep 0 loss 1.2136 lr 4.19e-04 112,988 tok/s mem 2.1GB eta 5.5h
+step 57,400/200,463 ep 0 loss 1.2178 lr 4.19e-04 113,321 tok/s mem 2.1GB eta 5.4h
+step 57,600/200,463 ep 0 loss 1.2178 lr 4.18e-04 113,423 tok/s mem 2.1GB eta 5.4h
+step 57,800/200,463 ep 0 loss 1.2184 lr 4.17e-04 113,284 tok/s mem 2.1GB eta 5.4h
+step 58,000/200,463 ep 0 loss 1.2200 lr 4.17e-04 113,192 tok/s mem 2.1GB eta 5.4h
+step 58,200/200,463 ep 0 loss 1.2150 lr 4.16e-04 109,310 tok/s mem 2.1GB eta 5.6h
+step 58,400/200,463 ep 0 loss 1.2203 lr 4.16e-04 112,012 tok/s mem 2.1GB eta 5.4h
+step 58,600/200,463 ep 0 loss 1.2171 lr 4.15e-04 113,636 tok/s mem 2.1GB eta 5.4h
+step 58,800/200,463 ep 0 loss 1.2163 lr 4.15e-04 112,868 tok/s mem 2.1GB eta 5.4h
+step 59,000/200,463 ep 0 loss 1.2181 lr 4.14e-04 113,404 tok/s mem 2.1GB eta 5.3h
+step 59,200/200,463 ep 0 loss 1.2188 lr 4.13e-04 111,826 tok/s mem 2.1GB eta 5.4h
+step 59,400/200,463 ep 0 loss 1.2131 lr 4.13e-04 113,739 tok/s mem 2.1GB eta 5.4h
+step 59,600/200,463 ep 0 loss 1.2173 lr 4.12e-04 113,590 tok/s mem 2.1GB eta 5.3h
+step 59,800/200,463 ep 0 loss 1.2168 lr 4.12e-04 113,094 tok/s mem 2.1GB eta 5.4h
+step 60,000/200,463 ep 0 loss 1.2173 lr 4.11e-04 112,862 tok/s mem 2.1GB eta 5.3h
+  dev (2000 lines): CER 0.0819 WER 0.1776 EM 17.90%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 60,200/200,463 ep 0 loss 1.2156 lr 4.10e-04 39,128 tok/s mem 2.1GB eta 15.4h
+step 60,400/200,463 ep 0 loss 1.2157 lr 4.10e-04 113,410 tok/s mem 2.1GB eta 5.3h
+step 60,600/200,463 ep 0 loss 1.2189 lr 4.09e-04 113,739 tok/s mem 2.1GB eta 5.3h
+step 60,800/200,463 ep 0 loss 1.2155 lr 4.09e-04 113,531 tok/s mem 2.1GB eta 5.3h
+step 61,000/200,463 ep 0 loss 1.2209 lr 4.08e-04 112,927 tok/s mem 2.1GB eta 5.3h
+step 61,200/200,463 ep 0 loss 1.2209 lr 4.07e-04 113,031 tok/s mem 2.1GB eta 5.3h
+step 61,400/200,463 ep 0 loss 1.2183 lr 4.07e-04 113,857 tok/s mem 2.1GB eta 5.2h
+step 61,600/200,463 ep 0 loss 1.2163 lr 4.06e-04 113,399 tok/s mem 2.1GB eta 5.3h
+step 61,800/200,463 ep 0 loss 1.2147 lr 4.06e-04 113,927 tok/s mem 2.1GB eta 5.2h
+step 62,000/200,463 ep 0 loss 1.2164 lr 4.05e-04 113,690 tok/s mem 2.1GB eta 5.2h
+step 62,200/200,463 ep 0 loss 1.2177 lr 4.04e-04 112,228 tok/s mem 2.1GB eta 5.3h
+step 62,400/200,463 ep 0 loss 1.2188 lr 4.04e-04 113,452 tok/s mem 2.1GB eta 5.2h
+step 62,600/200,463 ep 0 loss 1.2161 lr 4.03e-04 114,044 tok/s mem 2.1GB eta 5.2h
+step 62,800/200,463 ep 0 loss 1.2141 lr 4.03e-04 114,555 tok/s mem 2.1GB eta 5.2h
+step 63,000/200,463 ep 0 loss 1.2200 lr 4.02e-04 113,570 tok/s mem 2.1GB eta 5.2h
+step 63,200/200,463 ep 0 loss 1.2182 lr 4.01e-04 112,323 tok/s mem 2.1GB eta 5.2h
+step 63,400/200,463 ep 0 loss 1.2137 lr 4.01e-04 113,822 tok/s mem 2.1GB eta 5.2h
+step 63,600/200,463 ep 0 loss 1.2134 lr 4.00e-04 114,004 tok/s mem 2.1GB eta 5.1h
+step 63,800/200,463 ep 0 loss 1.2151 lr 3.99e-04 113,521 tok/s mem 2.1GB eta 5.2h
+step 64,000/200,463 ep 0 loss 1.2189 lr 3.99e-04 114,066 tok/s mem 2.1GB eta 5.1h
+step 64,200/200,463 ep 0 loss 1.2194 lr 3.98e-04 113,132 tok/s mem 2.1GB eta 5.1h
+step 64,400/200,463 ep 0 loss 1.2144 lr 3.98e-04 114,185 tok/s mem 2.1GB eta 5.1h
+step 64,600/200,463 ep 0 loss 1.2129 lr 3.97e-04 113,802 tok/s mem 2.1GB eta 5.1h
+step 64,800/200,463 ep 0 loss 1.2163 lr 3.96e-04 114,201 tok/s mem 2.1GB eta 5.1h
+step 65,000/200,463 ep 0 loss 1.2117 lr 3.96e-04 114,594 tok/s mem 2.1GB eta 5.1h
+  dev (2000 lines): CER 0.0824 WER 0.1783 EM 18.10%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 65,200/200,463 ep 0 loss 1.2180 lr 3.95e-04 38,423 tok/s mem 2.1GB eta 15.1h
+step 65,400/200,463 ep 0 loss 1.2137 lr 3.94e-04 114,161 tok/s mem 2.1GB eta 5.1h
+step 65,600/200,463 ep 0 loss 1.2170 lr 3.94e-04 114,109 tok/s mem 2.1GB eta 5.1h
+step 65,800/200,463 ep 0 loss 1.2113 lr 3.93e-04 114,373 tok/s mem 2.1GB eta 5.1h
+step 66,000/200,463 ep 0 loss 1.2160 lr 3.93e-04 114,572 tok/s mem 2.1GB eta 5.0h
+step 66,200/200,463 ep 0 loss 1.2126 lr 3.92e-04 113,308 tok/s mem 2.1GB eta 5.1h
+step 66,400/200,463 ep 0 loss 1.2125 lr 3.91e-04 114,710 tok/s mem 2.1GB eta 5.0h
+step 66,600/200,463 ep 0 loss 1.2170 lr 3.91e-04 113,527 tok/s mem 2.1GB eta 5.1h
+step 66,800/200,463 ep 0 loss 1.2157 lr 3.90e-04 114,407 tok/s mem 2.1GB eta 5.0h
+step 67,000/200,463 ep 1 loss 1.2110 lr 3.89e-04 101,011 tok/s mem 2.1GB eta 5.7h
+step 67,200/200,463 ep 1 loss 1.2090 lr 3.89e-04 114,049 tok/s mem 2.1GB eta 5.0h
+step 67,400/200,463 ep 1 loss 1.2124 lr 3.88e-04 114,269 tok/s mem 2.1GB eta 5.0h
+step 67,600/200,463 ep 1 loss 1.2101 lr 3.87e-04 114,583 tok/s mem 2.1GB eta 5.0h
+step 67,800/200,463 ep 1 loss 1.2116 lr 3.87e-04 114,045 tok/s mem 2.1GB eta 5.0h
+step 68,000/200,463 ep 1 loss 1.2122 lr 3.86e-04 114,274 tok/s mem 2.1GB eta 5.0h
+step 68,200/200,463 ep 1 loss 1.2133 lr 3.85e-04 114,236 tok/s mem 2.1GB eta 5.0h
+step 68,400/200,463 ep 1 loss 1.2143 lr 3.85e-04 114,050 tok/s mem 2.1GB eta 5.0h
+step 68,600/200,463 ep 1 loss 1.2164 lr 3.84e-04 114,623 tok/s mem 2.1GB eta 4.9h
+step 68,800/200,463 ep 1 loss 1.2071 lr 3.84e-04 114,503 tok/s mem 2.1GB eta 5.0h
+step 69,000/200,463 ep 1 loss 1.2126 lr 3.83e-04 114,559 tok/s mem 2.1GB eta 4.9h
+step 69,200/200,463 ep 1 loss 1.2107 lr 3.82e-04 113,545 tok/s mem 2.1GB eta 5.0h
+step 69,400/200,463 ep 1 loss 1.2093 lr 3.82e-04 114,194 tok/s mem 2.1GB eta 5.0h
+step 69,600/200,463 ep 1 loss 1.2107 lr 3.81e-04 114,178 tok/s mem 2.1GB eta 4.9h
+step 69,800/200,463 ep 1 loss 1.2143 lr 3.80e-04 114,447 tok/s mem 2.1GB eta 4.9h
+step 70,000/200,463 ep 1 loss 1.2121 lr 3.80e-04 115,022 tok/s mem 2.1GB eta 4.9h
+  dev (2000 lines): CER 0.0810 WER 0.1747 EM 18.10%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 70,200/200,463 ep 1 loss 1.2126 lr 3.79e-04 38,581 tok/s mem 2.1GB eta 14.6h
+step 70,400/200,463 ep 1 loss 1.2117 lr 3.78e-04 114,391 tok/s mem 2.1GB eta 4.9h
+step 70,600/200,463 ep 1 loss 1.2190 lr 3.78e-04 114,824 tok/s mem 2.1GB eta 4.8h
+step 70,800/200,463 ep 1 loss 1.2168 lr 3.77e-04 114,557 tok/s mem 2.1GB eta 4.9h
+step 71,000/200,463 ep 1 loss 1.2104 lr 3.76e-04 114,565 tok/s mem 2.1GB eta 4.9h
+step 71,200/200,463 ep 1 loss 1.2174 lr 3.76e-04 112,995 tok/s mem 2.1GB eta 4.9h
+step 71,400/200,463 ep 1 loss 1.2131 lr 3.75e-04 114,627 tok/s mem 2.1GB eta 4.8h
+step 71,600/200,463 ep 1 loss 1.2127 lr 3.74e-04 114,157 tok/s mem 2.1GB eta 4.9h
+step 71,800/200,463 ep 1 loss 1.2107 lr 3.74e-04 114,454 tok/s mem 2.1GB eta 4.8h
+step 72,000/200,463 ep 1 loss 1.2109 lr 3.73e-04 114,606 tok/s mem 2.1GB eta 4.8h
+step 72,200/200,463 ep 1 loss 1.2109 lr 3.72e-04 113,531 tok/s mem 2.1GB eta 4.8h
+step 72,400/200,463 ep 1 loss 1.2107 lr 3.72e-04 114,358 tok/s mem 2.1GB eta 4.8h
+step 72,600/200,463 ep 1 loss 1.2108 lr 3.71e-04 113,973 tok/s mem 2.1GB eta 4.8h
+step 72,800/200,463 ep 1 loss 1.2079 lr 3.70e-04 114,722 tok/s mem 2.1GB eta 4.8h
+step 73,000/200,463 ep 1 loss 1.2104 lr 3.70e-04 115,073 tok/s mem 2.1GB eta 4.8h
+step 73,200/200,463 ep 1 loss 1.2168 lr 3.69e-04 113,234 tok/s mem 2.1GB eta 4.8h
+step 73,400/200,463 ep 1 loss 1.2146 lr 3.68e-04 114,373 tok/s mem 2.1GB eta 4.8h
+step 73,600/200,463 ep 1 loss 1.2104 lr 3.67e-04 114,787 tok/s mem 2.1GB eta 4.7h
+step 73,800/200,463 ep 1 loss 1.2089 lr 3.67e-04 115,333 tok/s mem 2.1GB eta 4.7h
+step 74,000/200,463 ep 1 loss 1.2093 lr 3.66e-04 114,891 tok/s mem 2.1GB eta 4.8h
+step 74,200/200,463 ep 1 loss 1.2115 lr 3.65e-04 113,285 tok/s mem 2.1GB eta 4.8h
+step 74,400/200,463 ep 1 loss 1.2089 lr 3.65e-04 114,008 tok/s mem 2.1GB eta 4.8h
+step 74,600/200,463 ep 1 loss 1.2075 lr 3.64e-04 114,910 tok/s mem 2.1GB eta 4.7h
+step 74,800/200,463 ep 1 loss 1.2143 lr 3.63e-04 113,915 tok/s mem 2.1GB eta 4.7h
+step 75,000/200,463 ep 1 loss 1.2074 lr 3.63e-04 114,231 tok/s mem 2.1GB eta 4.7h
+  dev (2000 lines): CER 0.0816 WER 0.1746 EM 18.05%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 75,200/200,463 ep 1 loss 1.2126 lr 3.62e-04 38,201 tok/s mem 2.1GB eta 14.1h
+step 75,400/200,463 ep 1 loss 1.2128 lr 3.61e-04 114,462 tok/s mem 2.1GB eta 4.7h
+step 75,600/200,463 ep 1 loss 1.2070 lr 3.61e-04 114,254 tok/s mem 2.1GB eta 4.7h
+step 75,800/200,463 ep 1 loss 1.2075 lr 3.60e-04 114,597 tok/s mem 2.1GB eta 4.7h
+step 76,000/200,463 ep 1 loss 1.2108 lr 3.59e-04 114,801 tok/s mem 2.1GB eta 4.7h
+step 76,200/200,463 ep 1 loss 1.2118 lr 3.59e-04 113,883 tok/s mem 2.1GB eta 4.7h
+step 76,400/200,463 ep 1 loss 1.2107 lr 3.58e-04 113,910 tok/s mem 2.1GB eta 4.7h
+step 76,600/200,463 ep 1 loss 1.2138 lr 3.57e-04 113,857 tok/s mem 2.1GB eta 4.7h
+step 76,800/200,463 ep 1 loss 1.2124 lr 3.56e-04 114,910 tok/s mem 2.1GB eta 4.6h
+step 77,000/200,463 ep 1 loss 1.2072 lr 3.56e-04 115,732 tok/s mem 2.1GB eta 4.6h
+step 77,200/200,463 ep 1 loss 1.2106 lr 3.55e-04 113,533 tok/s mem 2.1GB eta 4.7h
+step 77,400/200,463 ep 1 loss 1.2093 lr 3.54e-04 115,150 tok/s mem 2.1GB eta 4.6h
+step 77,600/200,463 ep 1 loss 1.2117 lr 3.54e-04 113,911 tok/s mem 2.1GB eta 4.6h
+step 77,800/200,463 ep 1 loss 1.2134 lr 3.53e-04 114,942 tok/s mem 2.1GB eta 4.6h
+step 78,000/200,463 ep 1 loss 1.2076 lr 3.52e-04 115,127 tok/s mem 2.1GB eta 4.6h
+step 78,200/200,463 ep 1 loss 1.2093 lr 3.52e-04 113,573 tok/s mem 2.1GB eta 4.6h
+step 78,400/200,463 ep 1 loss 1.2051 lr 3.51e-04 115,394 tok/s mem 2.1GB eta 4.6h
+step 78,600/200,463 ep 1 loss 1.2052 lr 3.50e-04 114,919 tok/s mem 2.1GB eta 4.6h
+step 78,800/200,463 ep 1 loss 1.2128 lr 3.49e-04 115,090 tok/s mem 2.1GB eta 4.5h
+step 79,000/200,463 ep 1 loss 1.2073 lr 3.49e-04 114,673 tok/s mem 2.1GB eta 4.6h
+step 79,200/200,463 ep 1 loss 1.2078 lr 3.48e-04 113,675 tok/s mem 2.1GB eta 4.6h
+step 79,400/200,463 ep 1 loss 1.2098 lr 3.47e-04 115,471 tok/s mem 2.1GB eta 4.5h
+step 79,600/200,463 ep 1 loss 1.2146 lr 3.47e-04 115,088 tok/s mem 2.1GB eta 4.5h
+step 79,800/200,463 ep 1 loss 1.2086 lr 3.46e-04 114,415 tok/s mem 2.1GB eta 4.5h
+step 80,000/200,463 ep 1 loss 1.2100 lr 3.45e-04 115,440 tok/s mem 2.1GB eta 4.5h
+  dev (2000 lines): CER 0.0821 WER 0.1758 EM 18.15%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 80,200/200,463 ep 1 loss 1.2055 lr 3.44e-04 37,925 tok/s mem 2.1GB eta 13.7h
+step 80,400/200,463 ep 1 loss 1.2092 lr 3.44e-04 114,213 tok/s mem 2.1GB eta 4.5h
+step 80,600/200,463 ep 1 loss 1.2082 lr 3.43e-04 114,433 tok/s mem 2.1GB eta 4.5h
+step 80,800/200,463 ep 1 loss 1.2094 lr 3.42e-04 114,414 tok/s mem 2.1GB eta 4.5h
+step 81,000/200,463 ep 1 loss 1.2060 lr 3.42e-04 114,900 tok/s mem 2.1GB eta 4.5h
+step 81,200/200,463 ep 1 loss 1.2105 lr 3.41e-04 112,914 tok/s mem 2.1GB eta 4.5h
+step 81,400/200,463 ep 1 loss 1.2036 lr 3.40e-04 115,414 tok/s mem 2.1GB eta 4.5h
+step 81,600/200,463 ep 1 loss 1.2093 lr 3.39e-04 114,601 tok/s mem 2.1GB eta 4.5h
+step 81,800/200,463 ep 1 loss 1.2108 lr 3.39e-04 114,281 tok/s mem 2.1GB eta 4.5h
+step 82,000/200,463 ep 1 loss 1.2066 lr 3.38e-04 114,624 tok/s mem 2.1GB eta 4.5h
+step 82,200/200,463 ep 1 loss 1.2078 lr 3.37e-04 114,662 tok/s mem 2.1GB eta 4.4h
+step 82,400/200,463 ep 1 loss 1.2041 lr 3.37e-04 114,613 tok/s mem 2.1GB eta 4.5h
+step 82,600/200,463 ep 1 loss 1.2057 lr 3.36e-04 114,628 tok/s mem 2.1GB eta 4.4h
+step 82,800/200,463 ep 1 loss 1.2070 lr 3.35e-04 115,147 tok/s mem 2.1GB eta 4.4h
+step 83,000/200,463 ep 1 loss 1.2066 lr 3.34e-04 114,083 tok/s mem 2.1GB eta 4.4h
+step 83,200/200,463 ep 1 loss 1.2075 lr 3.34e-04 113,685 tok/s mem 2.1GB eta 4.5h
+step 83,400/200,463 ep 1 loss 1.2065 lr 3.33e-04 115,219 tok/s mem 2.1GB eta 4.4h
+step 83,600/200,463 ep 1 loss 1.2057 lr 3.32e-04 114,351 tok/s mem 2.1GB eta 4.4h
+step 83,800/200,463 ep 1 loss 1.2086 lr 3.31e-04 113,953 tok/s mem 2.1GB eta 4.4h
+step 84,000/200,463 ep 1 loss 1.2095 lr 3.31e-04 113,806 tok/s mem 2.1GB eta 4.4h
+step 84,200/200,463 ep 1 loss 1.2088 lr 3.30e-04 114,078 tok/s mem 2.1GB eta 4.4h
+step 84,400/200,463 ep 1 loss 1.2065 lr 3.29e-04 114,361 tok/s mem 2.1GB eta 4.4h
+step 84,600/200,463 ep 1 loss 1.2084 lr 3.29e-04 114,873 tok/s mem 2.1GB eta 4.3h
+step 84,800/200,463 ep 1 loss 1.2058 lr 3.28e-04 114,871 tok/s mem 2.1GB eta 4.4h
+step 85,000/200,463 ep 1 loss 1.2081 lr 3.27e-04 114,857 tok/s mem 2.1GB eta 4.3h
+  dev (2000 lines): CER 0.0803 WER 0.1720 EM 19.40%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 85,200/200,463 ep 1 loss 1.2125 lr 3.26e-04 36,359 tok/s mem 2.1GB eta 13.5h
+step 85,400/200,463 ep 1 loss 1.2110 lr 3.26e-04 113,813 tok/s mem 2.1GB eta 4.3h
+step 85,600/200,463 ep 1 loss 1.2039 lr 3.25e-04 114,624 tok/s mem 2.1GB eta 4.3h
+step 85,800/200,463 ep 1 loss 1.2097 lr 3.24e-04 114,723 tok/s mem 2.1GB eta 4.3h
+step 86,000/200,463 ep 1 loss 1.2077 lr 3.23e-04 114,555 tok/s mem 2.1GB eta 4.3h
+step 86,200/200,463 ep 1 loss 1.2079 lr 3.23e-04 114,147 tok/s mem 2.1GB eta 4.3h
+step 86,400/200,463 ep 1 loss 1.2046 lr 3.22e-04 114,831 tok/s mem 2.1GB eta 4.3h
+step 86,600/200,463 ep 1 loss 1.2057 lr 3.21e-04 114,422 tok/s mem 2.1GB eta 4.3h
+step 86,800/200,463 ep 1 loss 1.2085 lr 3.21e-04 114,643 tok/s mem 2.1GB eta 4.2h
+step 87,000/200,463 ep 1 loss 1.2066 lr 3.20e-04 115,455 tok/s mem 2.1GB eta 4.2h
+step 87,200/200,463 ep 1 loss 1.2080 lr 3.19e-04 113,977 tok/s mem 2.1GB eta 4.3h
+step 87,400/200,463 ep 1 loss 1.2067 lr 3.18e-04 115,890 tok/s mem 2.1GB eta 4.2h
+step 87,600/200,463 ep 1 loss 1.2045 lr 3.18e-04 114,781 tok/s mem 2.1GB eta 4.2h
+step 87,800/200,463 ep 1 loss 1.2067 lr 3.17e-04 114,138 tok/s mem 2.1GB eta 4.2h
+step 88,000/200,463 ep 1 loss 1.2059 lr 3.16e-04 114,600 tok/s mem 2.1GB eta 4.2h
+step 88,200/200,463 ep 1 loss 1.2079 lr 3.15e-04 113,707 tok/s mem 2.1GB eta 4.3h
+step 88,400/200,463 ep 1 loss 1.2086 lr 3.15e-04 114,847 tok/s mem 2.1GB eta 4.2h
+step 88,600/200,463 ep 1 loss 1.2052 lr 3.14e-04 114,404 tok/s mem 2.1GB eta 4.2h
+step 88,800/200,463 ep 1 loss 1.2069 lr 3.13e-04 114,558 tok/s mem 2.1GB eta 4.2h
+step 89,000/200,463 ep 1 loss 1.2065 lr 3.12e-04 115,556 tok/s mem 2.1GB eta 4.1h
+step 89,200/200,463 ep 1 loss 1.2068 lr 3.12e-04 113,363 tok/s mem 2.1GB eta 4.2h
+step 89,400/200,463 ep 1 loss 1.2066 lr 3.11e-04 114,755 tok/s mem 2.1GB eta 4.1h
+step 89,600/200,463 ep 1 loss 1.2048 lr 3.10e-04 114,678 tok/s mem 2.1GB eta 4.1h
+step 89,800/200,463 ep 1 loss 1.2039 lr 3.09e-04 115,844 tok/s mem 2.1GB eta 4.1h
+step 90,000/200,463 ep 1 loss 1.2028 lr 3.09e-04 115,020 tok/s mem 2.1GB eta 4.2h
+  dev (2000 lines): CER 0.0804 WER 0.1717 EM 18.85%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 90,200/200,463 ep 1 loss 1.2065 lr 3.08e-04 37,347 tok/s mem 2.1GB eta 12.7h
+step 90,400/200,463 ep 1 loss 1.2073 lr 3.07e-04 114,283 tok/s mem 2.1GB eta 4.1h
+step 90,600/200,463 ep 1 loss 1.2059 lr 3.06e-04 115,148 tok/s mem 2.1GB eta 4.1h
+step 90,800/200,463 ep 1 loss 1.2105 lr 3.06e-04 114,592 tok/s mem 2.1GB eta 4.1h
+step 91,000/200,463 ep 1 loss 1.2070 lr 3.05e-04 114,846 tok/s mem 2.1GB eta 4.1h
+step 91,200/200,463 ep 1 loss 1.2093 lr 3.04e-04 113,703 tok/s mem 2.1GB eta 4.1h
+step 91,400/200,463 ep 1 loss 1.2036 lr 3.03e-04 114,753 tok/s mem 2.1GB eta 4.1h
+step 91,600/200,463 ep 1 loss 1.2042 lr 3.03e-04 114,031 tok/s mem 2.1GB eta 4.1h
+step 91,800/200,463 ep 1 loss 1.2044 lr 3.02e-04 114,903 tok/s mem 2.1GB eta 4.1h
+step 92,000/200,463 ep 1 loss 1.2066 lr 3.01e-04 114,646 tok/s mem 2.1GB eta 4.1h
+step 92,200/200,463 ep 1 loss 1.2059 lr 3.00e-04 113,495 tok/s mem 2.1GB eta 4.1h
+step 92,400/200,463 ep 1 loss 1.2026 lr 3.00e-04 115,412 tok/s mem 2.1GB eta 4.0h
+step 92,600/200,463 ep 1 loss 1.2036 lr 2.99e-04 115,415 tok/s mem 2.1GB eta 4.0h
+step 92,800/200,463 ep 1 loss 1.2051 lr 2.98e-04 114,487 tok/s mem 2.1GB eta 4.0h
+step 93,000/200,463 ep 1 loss 1.2074 lr 2.97e-04 114,482 tok/s mem 2.1GB eta 4.0h
+step 93,200/200,463 ep 1 loss 1.2069 lr 2.97e-04 113,876 tok/s mem 2.1GB eta 4.0h
+step 93,400/200,463 ep 1 loss 1.2031 lr 2.96e-04 114,947 tok/s mem 2.1GB eta 4.0h
+step 93,600/200,463 ep 1 loss 1.2068 lr 2.95e-04 114,329 tok/s mem 2.1GB eta 4.0h
+step 93,800/200,463 ep 1 loss 1.2041 lr 2.94e-04 114,650 tok/s mem 2.1GB eta 4.0h
+step 94,000/200,463 ep 1 loss 1.2052 lr 2.94e-04 114,540 tok/s mem 2.1GB eta 4.0h
+step 94,200/200,463 ep 1 loss 1.2037 lr 2.93e-04 113,247 tok/s mem 2.1GB eta 4.0h
+step 94,400/200,463 ep 1 loss 1.2036 lr 2.92e-04 114,974 tok/s mem 2.1GB eta 4.0h
+step 94,600/200,463 ep 1 loss 1.2073 lr 2.91e-04 114,847 tok/s mem 2.1GB eta 3.9h
+step 94,800/200,463 ep 1 loss 1.2042 lr 2.91e-04 114,074 tok/s mem 2.1GB eta 4.0h
+step 95,000/200,463 ep 1 loss 1.2054 lr 2.90e-04 114,478 tok/s mem 2.1GB eta 3.9h
+  dev (2000 lines): CER 0.0792 WER 0.1682 EM 19.35%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 95,200/200,463 ep 1 loss 1.2032 lr 2.89e-04 37,494 tok/s mem 2.1GB eta 12.1h
+step 95,400/200,463 ep 1 loss 1.2046 lr 2.88e-04 115,293 tok/s mem 2.1GB eta 3.9h
+step 95,600/200,463 ep 1 loss 1.2022 lr 2.88e-04 114,714 tok/s mem 2.1GB eta 3.9h
+step 95,800/200,463 ep 1 loss 1.2052 lr 2.87e-04 114,852 tok/s mem 2.1GB eta 3.9h
+step 96,000/200,463 ep 1 loss 1.2050 lr 2.86e-04 114,511 tok/s mem 2.1GB eta 3.9h
+step 96,200/200,463 ep 1 loss 1.2046 lr 2.85e-04 114,185 tok/s mem 2.1GB eta 3.9h
+step 96,400/200,463 ep 1 loss 1.2027 lr 2.85e-04 114,727 tok/s mem 2.1GB eta 3.9h
+step 96,600/200,463 ep 1 loss 1.2051 lr 2.84e-04 115,276 tok/s mem 2.1GB eta 3.8h
+step 96,800/200,463 ep 1 loss 1.2055 lr 2.83e-04 113,902 tok/s mem 2.1GB eta 3.9h
+step 97,000/200,463 ep 1 loss 1.2082 lr 2.82e-04 114,063 tok/s mem 2.1GB eta 3.9h
+step 97,200/200,463 ep 1 loss 1.2028 lr 2.82e-04 114,445 tok/s mem 2.1GB eta 3.9h
+step 97,400/200,463 ep 1 loss 1.2002 lr 2.81e-04 114,997 tok/s mem 2.1GB eta 3.9h
+step 97,600/200,463 ep 1 loss 1.2013 lr 2.80e-04 115,855 tok/s mem 2.1GB eta 3.8h
+step 97,800/200,463 ep 1 loss 1.2042 lr 2.79e-04 114,885 tok/s mem 2.1GB eta 3.8h
+step 98,000/200,463 ep 1 loss 1.2045 lr 2.79e-04 114,533 tok/s mem 2.1GB eta 3.8h
+step 98,200/200,463 ep 1 loss 1.2021 lr 2.78e-04 114,315 tok/s mem 2.1GB eta 3.9h
+step 98,400/200,463 ep 1 loss 1.2071 lr 2.77e-04 115,336 tok/s mem 2.1GB eta 3.8h
+step 98,600/200,463 ep 1 loss 1.2056 lr 2.76e-04 114,896 tok/s mem 2.1GB eta 3.8h
+step 98,800/200,463 ep 1 loss 1.2102 lr 2.76e-04 114,995 tok/s mem 2.1GB eta 3.8h
+step 99,000/200,463 ep 1 loss 1.2042 lr 2.75e-04 114,529 tok/s mem 2.1GB eta 3.8h
+step 99,200/200,463 ep 1 loss 1.2056 lr 2.74e-04 113,332 tok/s mem 2.1GB eta 3.8h
+step 99,400/200,463 ep 1 loss 1.2044 lr 2.73e-04 114,554 tok/s mem 2.1GB eta 3.8h
+step 99,600/200,463 ep 1 loss 1.2071 lr 2.72e-04 114,346 tok/s mem 2.1GB eta 3.8h
+step 99,800/200,463 ep 1 loss 1.2049 lr 2.72e-04 114,538 tok/s mem 2.1GB eta 3.8h
+step 100,000/200,463 ep 1 loss 1.2041 lr 2.71e-04 114,953 tok/s mem 2.1GB eta 3.7h
+  dev (2000 lines): CER 0.0795 WER 0.1686 EM 19.35%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 100,200/200,463 ep 1 loss 1.2022 lr 2.70e-04 37,881 tok/s mem 2.1GB eta 11.3h
+step 100,400/200,463 ep 1 loss 1.2024 lr 2.69e-04 114,307 tok/s mem 2.1GB eta 3.8h
+step 100,600/200,463 ep 1 loss 1.2038 lr 2.69e-04 114,726 tok/s mem 2.1GB eta 3.7h
+step 100,800/200,463 ep 1 loss 1.2022 lr 2.68e-04 114,963 tok/s mem 2.1GB eta 3.7h
+step 101,000/200,463 ep 1 loss 1.1995 lr 2.67e-04 114,573 tok/s mem 2.1GB eta 3.8h
+step 101,200/200,463 ep 1 loss 1.2064 lr 2.66e-04 114,086 tok/s mem 2.1GB eta 3.7h
+step 101,400/200,463 ep 1 loss 1.2016 lr 2.66e-04 115,305 tok/s mem 2.1GB eta 3.7h
+step 101,600/200,463 ep 1 loss 1.2049 lr 2.65e-04 115,322 tok/s mem 2.1GB eta 3.7h
+step 101,800/200,463 ep 1 loss 1.2039 lr 2.64e-04 115,207 tok/s mem 2.1GB eta 3.7h
+step 102,000/200,463 ep 1 loss 1.2028 lr 2.63e-04 114,623 tok/s mem 2.1GB eta 3.7h
+step 102,200/200,463 ep 1 loss 1.2026 lr 2.63e-04 112,949 tok/s mem 2.1GB eta 3.7h
+step 102,400/200,463 ep 1 loss 1.2009 lr 2.62e-04 115,218 tok/s mem 2.1GB eta 3.7h
+step 102,600/200,463 ep 1 loss 1.2036 lr 2.61e-04 114,827 tok/s mem 2.1GB eta 3.7h
+step 102,800/200,463 ep 1 loss 1.2066 lr 2.60e-04 113,997 tok/s mem 2.1GB eta 3.7h
+step 103,000/200,463 ep 1 loss 1.2023 lr 2.60e-04 114,263 tok/s mem 2.1GB eta 3.7h
+step 103,200/200,463 ep 1 loss 1.2049 lr 2.59e-04 114,189 tok/s mem 2.1GB eta 3.7h
+step 103,400/200,463 ep 1 loss 1.2038 lr 2.58e-04 114,842 tok/s mem 2.1GB eta 3.6h
+step 103,600/200,463 ep 1 loss 1.2005 lr 2.57e-04 114,079 tok/s mem 2.1GB eta 3.7h
+step 103,800/200,463 ep 1 loss 1.1997 lr 2.57e-04 115,148 tok/s mem 2.1GB eta 3.6h
+step 104,000/200,463 ep 1 loss 1.2017 lr 2.56e-04 114,930 tok/s mem 2.1GB eta 3.6h
+step 104,200/200,463 ep 1 loss 1.2025 lr 2.55e-04 113,420 tok/s mem 2.1GB eta 3.6h
+step 104,400/200,463 ep 1 loss 1.2036 lr 2.54e-04 115,043 tok/s mem 2.1GB eta 3.6h
+step 104,600/200,463 ep 1 loss 1.2008 lr 2.54e-04 114,549 tok/s mem 2.1GB eta 3.6h
+step 104,800/200,463 ep 1 loss 1.2013 lr 2.53e-04 115,394 tok/s mem 2.1GB eta 3.6h
+step 105,000/200,463 ep 1 loss 1.2052 lr 2.52e-04 114,109 tok/s mem 2.1GB eta 3.6h
+  dev (2000 lines): CER 0.0798 WER 0.1702 EM 19.70%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 105,200/200,463 ep 1 loss 1.2029 lr 2.51e-04 37,753 tok/s mem 2.1GB eta 10.8h
+step 105,400/200,463 ep 1 loss 1.2058 lr 2.50e-04 115,132 tok/s mem 2.1GB eta 3.5h
+step 105,600/200,463 ep 1 loss 1.2020 lr 2.50e-04 115,003 tok/s mem 2.1GB eta 3.6h
+step 105,800/200,463 ep 1 loss 1.2072 lr 2.49e-04 114,668 tok/s mem 2.1GB eta 3.5h
+step 106,000/200,463 ep 1 loss 1.2043 lr 2.48e-04 114,257 tok/s mem 2.1GB eta 3.5h
+step 106,200/200,463 ep 1 loss 1.1957 lr 2.47e-04 114,795 tok/s mem 2.1GB eta 3.6h
+step 106,400/200,463 ep 1 loss 1.2031 lr 2.47e-04 114,507 tok/s mem 2.1GB eta 3.5h
+step 106,600/200,463 ep 1 loss 1.2016 lr 2.46e-04 115,114 tok/s mem 2.1GB eta 3.5h
+step 106,800/200,463 ep 1 loss 1.2027 lr 2.45e-04 114,530 tok/s mem 2.1GB eta 3.5h
+step 107,000/200,463 ep 1 loss 1.1979 lr 2.44e-04 115,057 tok/s mem 2.1GB eta 3.5h
+step 107,200/200,463 ep 1 loss 1.2048 lr 2.44e-04 113,664 tok/s mem 2.1GB eta 3.5h
+step 107,400/200,463 ep 1 loss 1.1996 lr 2.43e-04 114,945 tok/s mem 2.1GB eta 3.5h
+step 107,600/200,463 ep 1 loss 1.2028 lr 2.42e-04 115,239 tok/s mem 2.1GB eta 3.4h
+step 107,800/200,463 ep 1 loss 1.2021 lr 2.41e-04 115,426 tok/s mem 2.1GB eta 3.4h
+step 108,000/200,463 ep 1 loss 1.2040 lr 2.41e-04 114,245 tok/s mem 2.1GB eta 3.5h
+step 108,200/200,463 ep 1 loss 1.2027 lr 2.40e-04 113,362 tok/s mem 2.1GB eta 3.5h
+step 108,400/200,463 ep 1 loss 1.2014 lr 2.39e-04 115,294 tok/s mem 2.1GB eta 3.4h
+step 108,600/200,463 ep 1 loss 1.2053 lr 2.38e-04 113,998 tok/s mem 2.1GB eta 3.5h
+step 108,800/200,463 ep 1 loss 1.1987 lr 2.38e-04 115,319 tok/s mem 2.1GB eta 3.4h
+step 109,000/200,463 ep 1 loss 1.2023 lr 2.37e-04 115,016 tok/s mem 2.1GB eta 3.4h
+step 109,200/200,463 ep 1 loss 1.2065 lr 2.36e-04 113,438 tok/s mem 2.1GB eta 3.4h
+step 109,400/200,463 ep 1 loss 1.1990 lr 2.35e-04 115,100 tok/s mem 2.1GB eta 3.4h
+step 109,600/200,463 ep 1 loss 1.2000 lr 2.35e-04 114,997 tok/s mem 2.1GB eta 3.4h
+step 109,800/200,463 ep 1 loss 1.2013 lr 2.34e-04 113,920 tok/s mem 2.1GB eta 3.4h
+step 110,000/200,463 ep 1 loss 1.2025 lr 2.33e-04 114,825 tok/s mem 2.1GB eta 3.4h
+  dev (2000 lines): CER 0.0781 WER 0.1652 EM 20.00%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 110,200/200,463 ep 1 loss 1.2019 lr 2.32e-04 37,603 tok/s mem 2.1GB eta 10.3h
+step 110,400/200,463 ep 1 loss 1.2056 lr 2.32e-04 114,678 tok/s mem 2.1GB eta 3.4h
+step 110,600/200,463 ep 1 loss 1.2010 lr 2.31e-04 115,470 tok/s mem 2.1GB eta 3.3h
+step 110,800/200,463 ep 1 loss 1.2003 lr 2.30e-04 115,609 tok/s mem 2.1GB eta 3.3h
+step 111,000/200,463 ep 1 loss 1.2004 lr 2.29e-04 114,986 tok/s mem 2.1GB eta 3.3h
+step 111,200/200,463 ep 1 loss 1.1999 lr 2.29e-04 113,352 tok/s mem 2.1GB eta 3.4h
+step 111,400/200,463 ep 1 loss 1.2017 lr 2.28e-04 114,725 tok/s mem 2.1GB eta 3.3h
+step 111,600/200,463 ep 1 loss 1.2015 lr 2.27e-04 114,589 tok/s mem 2.1GB eta 3.3h
+step 111,800/200,463 ep 1 loss 1.2004 lr 2.26e-04 114,846 tok/s mem 2.1GB eta 3.3h
+step 112,000/200,463 ep 1 loss 1.1961 lr 2.26e-04 115,152 tok/s mem 2.1GB eta 3.3h
+step 112,200/200,463 ep 1 loss 1.2010 lr 2.25e-04 113,986 tok/s mem 2.1GB eta 3.3h
+step 112,400/200,463 ep 1 loss 1.2042 lr 2.24e-04 114,362 tok/s mem 2.1GB eta 3.3h
+step 112,600/200,463 ep 1 loss 1.1995 lr 2.23e-04 114,152 tok/s mem 2.1GB eta 3.3h
+step 112,800/200,463 ep 1 loss 1.1999 lr 2.23e-04 115,179 tok/s mem 2.1GB eta 3.3h
+step 113,000/200,463 ep 1 loss 1.2000 lr 2.22e-04 113,695 tok/s mem 2.1GB eta 3.3h
+step 113,200/200,463 ep 1 loss 1.2018 lr 2.21e-04 113,635 tok/s mem 2.1GB eta 3.3h
+step 113,400/200,463 ep 1 loss 1.2021 lr 2.20e-04 113,564 tok/s mem 2.1GB eta 3.3h
+step 113,600/200,463 ep 1 loss 1.2029 lr 2.20e-04 115,908 tok/s mem 2.1GB eta 3.2h
+step 113,800/200,463 ep 1 loss 1.1957 lr 2.19e-04 114,911 tok/s mem 2.1GB eta 3.2h
+step 114,000/200,463 ep 1 loss 1.2012 lr 2.18e-04 114,537 tok/s mem 2.1GB eta 3.2h
+step 114,200/200,463 ep 1 loss 1.1998 lr 2.17e-04 113,653 tok/s mem 2.1GB eta 3.3h
+step 114,400/200,463 ep 1 loss 1.2054 lr 2.17e-04 114,234 tok/s mem 2.1GB eta 3.2h
+step 114,600/200,463 ep 1 loss 1.2024 lr 2.16e-04 113,839 tok/s mem 2.1GB eta 3.2h
+step 114,800/200,463 ep 1 loss 1.2005 lr 2.15e-04 114,104 tok/s mem 2.1GB eta 3.2h
+step 115,000/200,463 ep 1 loss 1.1987 lr 2.14e-04 115,204 tok/s mem 2.1GB eta 3.2h
+  dev (2000 lines): CER 0.0786 WER 0.1656 EM 19.80%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 115,200/200,463 ep 1 loss 1.1990 lr 2.14e-04 37,122 tok/s mem 2.1GB eta 9.8h
+step 115,400/200,463 ep 1 loss 1.1991 lr 2.13e-04 114,422 tok/s mem 2.1GB eta 3.2h
+step 115,600/200,463 ep 1 loss 1.2037 lr 2.12e-04 114,589 tok/s mem 2.1GB eta 3.1h
+step 115,800/200,463 ep 1 loss 1.1998 lr 2.11e-04 115,567 tok/s mem 2.1GB eta 3.2h
+step 116,000/200,463 ep 1 loss 1.2028 lr 2.11e-04 114,136 tok/s mem 2.1GB eta 3.2h
+step 116,200/200,463 ep 1 loss 1.1994 lr 2.10e-04 114,312 tok/s mem 2.1GB eta 3.2h
+step 116,400/200,463 ep 1 loss 1.1969 lr 2.09e-04 114,763 tok/s mem 2.1GB eta 3.2h
+step 116,600/200,463 ep 1 loss 1.1981 lr 2.08e-04 114,296 tok/s mem 2.1GB eta 3.2h
+step 116,800/200,463 ep 1 loss 1.1959 lr 2.08e-04 115,119 tok/s mem 2.1GB eta 3.1h
+step 117,000/200,463 ep 1 loss 1.1987 lr 2.07e-04 114,774 tok/s mem 2.1GB eta 3.1h
+step 117,200/200,463 ep 1 loss 1.1993 lr 2.06e-04 113,811 tok/s mem 2.1GB eta 3.2h
+step 117,400/200,463 ep 1 loss 1.1995 lr 2.05e-04 115,139 tok/s mem 2.1GB eta 3.1h
+step 117,600/200,463 ep 1 loss 1.1975 lr 2.05e-04 113,832 tok/s mem 2.1GB eta 3.1h
+step 117,800/200,463 ep 1 loss 1.2004 lr 2.04e-04 114,356 tok/s mem 2.1GB eta 3.1h
+step 118,000/200,463 ep 1 loss 1.2013 lr 2.03e-04 114,096 tok/s mem 2.1GB eta 3.1h
+step 118,200/200,463 ep 1 loss 1.2015 lr 2.03e-04 114,074 tok/s mem 2.1GB eta 3.1h
+step 118,400/200,463 ep 1 loss 1.1978 lr 2.02e-04 115,094 tok/s mem 2.1GB eta 3.1h
+step 118,600/200,463 ep 1 loss 1.2008 lr 2.01e-04 114,204 tok/s mem 2.1GB eta 3.1h
+step 118,800/200,463 ep 1 loss 1.2002 lr 2.00e-04 113,934 tok/s mem 2.1GB eta 3.1h
+step 119,000/200,463 ep 1 loss 1.2022 lr 2.00e-04 114,244 tok/s mem 2.1GB eta 3.1h
+step 119,200/200,463 ep 1 loss 1.1961 lr 1.99e-04 114,428 tok/s mem 2.1GB eta 3.1h
+step 119,400/200,463 ep 1 loss 1.1993 lr 1.98e-04 113,800 tok/s mem 2.1GB eta 3.1h
+step 119,600/200,463 ep 1 loss 1.1967 lr 1.97e-04 115,202 tok/s mem 2.1GB eta 3.0h
+step 119,800/200,463 ep 1 loss 1.1983 lr 1.97e-04 114,173 tok/s mem 2.1GB eta 3.0h
+step 120,000/200,463 ep 1 loss 1.1975 lr 1.96e-04 115,382 tok/s mem 2.1GB eta 3.0h
+  dev (2000 lines): CER 0.0774 WER 0.1639 EM 20.10%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 120,200/200,463 ep 1 loss 1.2010 lr 1.95e-04 37,754 tok/s mem 2.1GB eta 9.1h
+step 120,400/200,463 ep 1 loss 1.1956 lr 1.94e-04 115,583 tok/s mem 2.1GB eta 3.0h
+step 120,600/200,463 ep 1 loss 1.1963 lr 1.94e-04 114,916 tok/s mem 2.1GB eta 3.0h
+step 120,800/200,463 ep 1 loss 1.1962 lr 1.93e-04 114,633 tok/s mem 2.1GB eta 3.0h
+step 121,000/200,463 ep 1 loss 1.1967 lr 1.92e-04 114,757 tok/s mem 2.1GB eta 3.0h
+step 121,200/200,463 ep 1 loss 1.1962 lr 1.92e-04 114,567 tok/s mem 2.1GB eta 3.0h
+step 121,400/200,463 ep 1 loss 1.1992 lr 1.91e-04 114,693 tok/s mem 2.1GB eta 3.0h
+step 121,600/200,463 ep 1 loss 1.1995 lr 1.90e-04 114,125 tok/s mem 2.1GB eta 2.9h
+step 121,800/200,463 ep 1 loss 1.1962 lr 1.89e-04 114,712 tok/s mem 2.1GB eta 3.0h
+step 122,000/200,463 ep 1 loss 1.1971 lr 1.89e-04 115,099 tok/s mem 2.1GB eta 2.9h
+step 122,200/200,463 ep 1 loss 1.1979 lr 1.88e-04 113,487 tok/s mem 2.1GB eta 3.0h
+step 122,400/200,463 ep 1 loss 1.1968 lr 1.87e-04 114,484 tok/s mem 2.1GB eta 2.9h
+step 122,600/200,463 ep 1 loss 1.1986 lr 1.87e-04 115,248 tok/s mem 2.1GB eta 2.9h
+step 122,800/200,463 ep 1 loss 1.1966 lr 1.86e-04 114,596 tok/s mem 2.1GB eta 2.9h
+step 123,000/200,463 ep 1 loss 1.1974 lr 1.85e-04 114,651 tok/s mem 2.1GB eta 2.9h
+step 123,200/200,463 ep 1 loss 1.1973 lr 1.84e-04 113,725 tok/s mem 2.1GB eta 2.9h
+step 123,400/200,463 ep 1 loss 1.1972 lr 1.84e-04 115,137 tok/s mem 2.1GB eta 2.9h
+step 123,600/200,463 ep 1 loss 1.1973 lr 1.83e-04 114,695 tok/s mem 2.1GB eta 2.9h
+step 123,800/200,463 ep 1 loss 1.1975 lr 1.82e-04 113,705 tok/s mem 2.1GB eta 2.9h
+step 124,000/200,463 ep 1 loss 1.2012 lr 1.81e-04 114,663 tok/s mem 2.1GB eta 2.9h
+step 124,200/200,463 ep 1 loss 1.2012 lr 1.81e-04 113,932 tok/s mem 2.1GB eta 2.9h
+step 124,400/200,463 ep 1 loss 1.2008 lr 1.80e-04 114,421 tok/s mem 2.1GB eta 2.8h
+step 124,600/200,463 ep 1 loss 1.2003 lr 1.79e-04 114,213 tok/s mem 2.1GB eta 2.8h
+step 124,800/200,463 ep 1 loss 1.1999 lr 1.79e-04 114,287 tok/s mem 2.1GB eta 2.8h
+step 125,000/200,463 ep 1 loss 1.1981 lr 1.78e-04 113,597 tok/s mem 2.1GB eta 2.9h
+  dev (2000 lines): CER 0.0760 WER 0.1608 EM 20.35%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 125,200/200,463 ep 1 loss 1.1947 lr 1.77e-04 39,229 tok/s mem 2.1GB eta 8.3h
+step 125,400/200,463 ep 1 loss 1.1988 lr 1.77e-04 114,588 tok/s mem 2.1GB eta 2.8h
+step 125,600/200,463 ep 1 loss 1.1962 lr 1.76e-04 113,863 tok/s mem 2.1GB eta 2.8h
+step 125,800/200,463 ep 1 loss 1.2007 lr 1.75e-04 114,988 tok/s mem 2.1GB eta 2.8h
+step 126,000/200,463 ep 1 loss 1.1965 lr 1.74e-04 115,361 tok/s mem 2.1GB eta 2.8h
+step 126,200/200,463 ep 1 loss 1.1981 lr 1.74e-04 113,266 tok/s mem 2.1GB eta 2.8h
+step 126,400/200,463 ep 1 loss 1.1994 lr 1.73e-04 113,249 tok/s mem 2.1GB eta 2.8h
+step 126,600/200,463 ep 1 loss 1.1955 lr 1.72e-04 114,916 tok/s mem 2.1GB eta 2.8h
+step 126,800/200,463 ep 1 loss 1.1958 lr 1.72e-04 116,277 tok/s mem 2.1GB eta 2.7h
+step 127,000/200,463 ep 1 loss 1.1948 lr 1.71e-04 114,732 tok/s mem 2.1GB eta 2.8h
+step 127,200/200,463 ep 1 loss 1.2021 lr 1.70e-04 113,439 tok/s mem 2.1GB eta 2.8h
+step 127,400/200,463 ep 1 loss 1.1954 lr 1.69e-04 114,439 tok/s mem 2.1GB eta 2.8h
+step 127,600/200,463 ep 1 loss 1.1977 lr 1.69e-04 114,782 tok/s mem 2.1GB eta 2.7h
+step 127,800/200,463 ep 1 loss 1.1989 lr 1.68e-04 114,058 tok/s mem 2.1GB eta 2.7h
+step 128,000/200,463 ep 1 loss 1.1995 lr 1.67e-04 115,512 tok/s mem 2.1GB eta 2.7h
+step 128,200/200,463 ep 1 loss 1.1980 lr 1.67e-04 113,931 tok/s mem 2.1GB eta 2.7h
+step 128,400/200,463 ep 1 loss 1.1938 lr 1.66e-04 114,788 tok/s mem 2.1GB eta 2.7h
+step 128,600/200,463 ep 1 loss 1.1966 lr 1.65e-04 114,869 tok/s mem 2.1GB eta 2.7h
+step 128,800/200,463 ep 1 loss 1.1970 lr 1.65e-04 114,320 tok/s mem 2.1GB eta 2.7h
+step 129,000/200,463 ep 1 loss 1.1969 lr 1.64e-04 114,377 tok/s mem 2.1GB eta 2.7h
+step 129,200/200,463 ep 1 loss 1.1936 lr 1.63e-04 113,388 tok/s mem 2.1GB eta 2.7h
+step 129,400/200,463 ep 1 loss 1.1984 lr 1.63e-04 114,186 tok/s mem 2.1GB eta 2.7h
+step 129,600/200,463 ep 1 loss 1.2020 lr 1.62e-04 114,542 tok/s mem 2.1GB eta 2.6h
+step 129,800/200,463 ep 1 loss 1.2026 lr 1.61e-04 114,008 tok/s mem 2.1GB eta 2.6h
+step 130,000/200,463 ep 1 loss 1.1960 lr 1.60e-04 114,495 tok/s mem 2.1GB eta 2.7h
+  dev (2000 lines): CER 0.0762 WER 0.1607 EM 20.45%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 130,200/200,463 ep 1 loss 1.1935 lr 1.60e-04 39,197 tok/s mem 2.1GB eta 7.7h
+step 130,400/200,463 ep 1 loss 1.1941 lr 1.59e-04 115,130 tok/s mem 2.1GB eta 2.6h
+step 130,600/200,463 ep 1 loss 1.1992 lr 1.58e-04 114,588 tok/s mem 2.1GB eta 2.6h
+step 130,800/200,463 ep 1 loss 1.1940 lr 1.58e-04 114,688 tok/s mem 2.1GB eta 2.6h
+step 131,000/200,463 ep 1 loss 1.1986 lr 1.57e-04 114,590 tok/s mem 2.1GB eta 2.6h
+step 131,200/200,463 ep 1 loss 1.1949 lr 1.56e-04 114,563 tok/s mem 2.1GB eta 2.6h
+step 131,400/200,463 ep 1 loss 1.1951 lr 1.56e-04 114,964 tok/s mem 2.1GB eta 2.6h
+step 131,600/200,463 ep 1 loss 1.1983 lr 1.55e-04 114,842 tok/s mem 2.1GB eta 2.5h
+step 131,800/200,463 ep 1 loss 1.1970 lr 1.54e-04 114,565 tok/s mem 2.1GB eta 2.6h
+step 132,000/200,463 ep 1 loss 1.1935 lr 1.54e-04 115,362 tok/s mem 2.1GB eta 2.6h
+step 132,200/200,463 ep 1 loss 1.1942 lr 1.53e-04 113,855 tok/s mem 2.1GB eta 2.6h
+step 132,400/200,463 ep 1 loss 1.1942 lr 1.52e-04 114,003 tok/s mem 2.1GB eta 2.6h
+step 132,600/200,463 ep 1 loss 1.1993 lr 1.52e-04 114,031 tok/s mem 2.1GB eta 2.6h
+step 132,800/200,463 ep 1 loss 1.1953 lr 1.51e-04 114,738 tok/s mem 2.1GB eta 2.5h
+step 133,000/200,463 ep 1 loss 1.1970 lr 1.50e-04 115,048 tok/s mem 2.1GB eta 2.5h
+step 133,200/200,463 ep 1 loss 1.1955 lr 1.50e-04 113,558 tok/s mem 2.1GB eta 2.5h
+step 133,400/200,463 ep 1 loss 1.1951 lr 1.49e-04 114,744 tok/s mem 2.1GB eta 2.5h
+step 133,600/200,463 ep 1 loss 1.2007 lr 1.48e-04 114,246 tok/s mem 2.1GB eta 2.5h
+step 133,800/200,463 ep 2 loss 1.2001 lr 1.48e-04 100,142 tok/s mem 2.1GB eta 2.8h
+step 134,000/200,463 ep 2 loss 1.1987 lr 1.47e-04 114,513 tok/s mem 2.1GB eta 2.5h
+step 134,200/200,463 ep 2 loss 1.2001 lr 1.46e-04 113,021 tok/s mem 2.1GB eta 2.5h
+step 134,400/200,463 ep 2 loss 1.1933 lr 1.46e-04 115,298 tok/s mem 2.1GB eta 2.5h
+step 134,600/200,463 ep 2 loss 1.1972 lr 1.45e-04 114,545 tok/s mem 2.1GB eta 2.5h
+step 134,800/200,463 ep 2 loss 1.1965 lr 1.44e-04 114,617 tok/s mem 2.1GB eta 2.5h
+step 135,000/200,463 ep 2 loss 1.1959 lr 1.44e-04 114,444 tok/s mem 2.1GB eta 2.5h
+  dev (2000 lines): CER 0.0766 WER 0.1610 EM 20.50%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 135,200/200,463 ep 2 loss 1.1991 lr 1.43e-04 38,473 tok/s mem 2.1GB eta 7.2h
+step 135,400/200,463 ep 2 loss 1.1917 lr 1.42e-04 115,843 tok/s mem 2.1GB eta 2.4h
+step 135,600/200,463 ep 2 loss 1.1911 lr 1.42e-04 115,609 tok/s mem 2.1GB eta 2.4h
+step 135,800/200,463 ep 2 loss 1.1961 lr 1.41e-04 114,656 tok/s mem 2.1GB eta 2.4h
+step 136,000/200,463 ep 2 loss 1.1957 lr 1.40e-04 114,661 tok/s mem 2.1GB eta 2.4h
+step 136,200/200,463 ep 2 loss 1.1911 lr 1.40e-04 114,666 tok/s mem 2.1GB eta 2.4h
+step 136,400/200,463 ep 2 loss 1.1939 lr 1.39e-04 114,699 tok/s mem 2.1GB eta 2.4h
+step 136,600/200,463 ep 2 loss 1.1953 lr 1.38e-04 114,690 tok/s mem 2.1GB eta 2.4h
+step 136,800/200,463 ep 2 loss 1.1908 lr 1.38e-04 114,716 tok/s mem 2.1GB eta 2.4h
+step 137,000/200,463 ep 2 loss 1.1960 lr 1.37e-04 114,473 tok/s mem 2.1GB eta 2.4h
+step 137,200/200,463 ep 2 loss 1.1964 lr 1.37e-04 113,450 tok/s mem 2.1GB eta 2.4h
+step 137,400/200,463 ep 2 loss 1.1957 lr 1.36e-04 114,800 tok/s mem 2.1GB eta 2.4h
+step 137,600/200,463 ep 2 loss 1.1965 lr 1.35e-04 114,856 tok/s mem 2.1GB eta 2.3h
+step 137,800/200,463 ep 2 loss 1.1956 lr 1.35e-04 114,182 tok/s mem 2.1GB eta 2.4h
+step 138,000/200,463 ep 2 loss 1.1946 lr 1.34e-04 114,904 tok/s mem 2.1GB eta 2.3h
+step 138,200/200,463 ep 2 loss 1.1943 lr 1.33e-04 113,913 tok/s mem 2.1GB eta 2.3h
+step 138,400/200,463 ep 2 loss 1.1953 lr 1.33e-04 114,544 tok/s mem 2.1GB eta 2.3h
+step 138,600/200,463 ep 2 loss 1.1920 lr 1.32e-04 114,824 tok/s mem 2.1GB eta 2.3h
+step 138,800/200,463 ep 2 loss 1.1945 lr 1.31e-04 114,738 tok/s mem 2.1GB eta 2.3h
+step 139,000/200,463 ep 2 loss 1.1975 lr 1.31e-04 114,305 tok/s mem 2.1GB eta 2.3h
+step 139,200/200,463 ep 2 loss 1.1954 lr 1.30e-04 114,388 tok/s mem 2.1GB eta 2.3h
+step 139,400/200,463 ep 2 loss 1.1953 lr 1.30e-04 115,003 tok/s mem 2.1GB eta 2.3h
+step 139,600/200,463 ep 2 loss 1.1928 lr 1.29e-04 115,114 tok/s mem 2.1GB eta 2.3h
+step 139,800/200,463 ep 2 loss 1.1927 lr 1.28e-04 113,653 tok/s mem 2.1GB eta 2.3h
+step 140,000/200,463 ep 2 loss 1.1951 lr 1.28e-04 114,859 tok/s mem 2.1GB eta 2.3h
+  dev (2000 lines): CER 0.0760 WER 0.1597 EM 20.35%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 140,200/200,463 ep 2 loss 1.1906 lr 1.27e-04 37,366 tok/s mem 2.1GB eta 7.0h
+step 140,400/200,463 ep 2 loss 1.1915 lr 1.26e-04 114,531 tok/s mem 2.1GB eta 2.3h
+step 140,600/200,463 ep 2 loss 1.1935 lr 1.26e-04 114,630 tok/s mem 2.1GB eta 2.3h
+step 140,800/200,463 ep 2 loss 1.1949 lr 1.25e-04 114,491 tok/s mem 2.1GB eta 2.2h
+step 141,000/200,463 ep 2 loss 1.1952 lr 1.25e-04 114,730 tok/s mem 2.1GB eta 2.2h
+step 141,200/200,463 ep 2 loss 1.1928 lr 1.24e-04 114,162 tok/s mem 2.1GB eta 2.2h
+step 141,400/200,463 ep 2 loss 1.1961 lr 1.23e-04 115,258 tok/s mem 2.1GB eta 2.2h
+step 141,600/200,463 ep 2 loss 1.1934 lr 1.23e-04 115,098 tok/s mem 2.1GB eta 2.2h
+step 141,800/200,463 ep 2 loss 1.1930 lr 1.22e-04 114,701 tok/s mem 2.1GB eta 2.2h
+step 142,000/200,463 ep 2 loss 1.1933 lr 1.21e-04 114,070 tok/s mem 2.1GB eta 2.2h
+step 142,200/200,463 ep 2 loss 1.1938 lr 1.21e-04 113,282 tok/s mem 2.1GB eta 2.2h
+step 142,400/200,463 ep 2 loss 1.1934 lr 1.20e-04 115,308 tok/s mem 2.1GB eta 2.2h
+step 142,600/200,463 ep 2 loss 1.1951 lr 1.20e-04 113,667 tok/s mem 2.1GB eta 2.2h
+step 142,800/200,463 ep 2 loss 1.1918 lr 1.19e-04 115,206 tok/s mem 2.1GB eta 2.2h
+step 143,000/200,463 ep 2 loss 1.1943 lr 1.18e-04 114,734 tok/s mem 2.1GB eta 2.2h
+step 143,200/200,463 ep 2 loss 1.1977 lr 1.18e-04 113,441 tok/s mem 2.1GB eta 2.2h
+step 143,400/200,463 ep 2 loss 1.1972 lr 1.17e-04 114,290 tok/s mem 2.1GB eta 2.1h
+step 143,600/200,463 ep 2 loss 1.1916 lr 1.17e-04 115,515 tok/s mem 2.1GB eta 2.1h
+step 143,800/200,463 ep 2 loss 1.1936 lr 1.16e-04 115,648 tok/s mem 2.1GB eta 2.1h
+step 144,000/200,463 ep 2 loss 1.1960 lr 1.15e-04 113,984 tok/s mem 2.1GB eta 2.1h
+step 144,200/200,463 ep 2 loss 1.1947 lr 1.15e-04 113,545 tok/s mem 2.1GB eta 2.1h
+step 144,400/200,463 ep 2 loss 1.1996 lr 1.14e-04 114,357 tok/s mem 2.1GB eta 2.1h
+step 144,600/200,463 ep 2 loss 1.1945 lr 1.14e-04 114,404 tok/s mem 2.1GB eta 2.1h
+step 144,800/200,463 ep 2 loss 1.1943 lr 1.13e-04 114,774 tok/s mem 2.1GB eta 2.1h
+step 145,000/200,463 ep 2 loss 1.1981 lr 1.12e-04 113,857 tok/s mem 2.1GB eta 2.1h
+  dev (2000 lines): CER 0.0758 WER 0.1592 EM 20.30%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 145,200/200,463 ep 2 loss 1.1917 lr 1.12e-04 37,639 tok/s mem 2.1GB eta 6.3h
+step 145,400/200,463 ep 2 loss 1.1918 lr 1.11e-04 114,873 tok/s mem 2.1GB eta 2.1h
+step 145,600/200,463 ep 2 loss 1.1935 lr 1.11e-04 114,522 tok/s mem 2.1GB eta 2.0h
+step 145,800/200,463 ep 2 loss 1.1926 lr 1.10e-04 114,939 tok/s mem 2.1GB eta 2.0h
+step 146,000/200,463 ep 2 loss 1.1943 lr 1.10e-04 114,233 tok/s mem 2.1GB eta 2.1h
+step 146,200/200,463 ep 2 loss 1.1906 lr 1.09e-04 113,911 tok/s mem 2.1GB eta 2.1h
+step 146,400/200,463 ep 2 loss 1.1915 lr 1.08e-04 114,083 tok/s mem 2.1GB eta 2.0h
+step 146,600/200,463 ep 2 loss 1.1931 lr 1.08e-04 114,473 tok/s mem 2.1GB eta 2.0h
+step 146,800/200,463 ep 2 loss 1.1920 lr 1.07e-04 114,946 tok/s mem 2.1GB eta 2.0h
+step 147,000/200,463 ep 2 loss 1.1986 lr 1.07e-04 114,161 tok/s mem 2.1GB eta 2.0h
+step 147,200/200,463 ep 2 loss 1.1947 lr 1.06e-04 114,143 tok/s mem 2.1GB eta 2.0h
+step 147,400/200,463 ep 2 loss 1.1898 lr 1.05e-04 114,872 tok/s mem 2.1GB eta 2.0h
+step 147,600/200,463 ep 2 loss 1.1921 lr 1.05e-04 114,848 tok/s mem 2.1GB eta 2.0h
+step 147,800/200,463 ep 2 loss 1.1929 lr 1.04e-04 115,011 tok/s mem 2.1GB eta 2.0h
+step 148,000/200,463 ep 2 loss 1.1941 lr 1.04e-04 113,730 tok/s mem 2.1GB eta 2.0h
+step 148,200/200,463 ep 2 loss 1.1952 lr 1.03e-04 113,496 tok/s mem 2.1GB eta 2.0h
+step 148,400/200,463 ep 2 loss 1.1902 lr 1.03e-04 114,830 tok/s mem 2.1GB eta 1.9h
+step 148,600/200,463 ep 2 loss 1.1899 lr 1.02e-04 114,560 tok/s mem 2.1GB eta 2.0h
+step 148,800/200,463 ep 2 loss 1.1922 lr 1.02e-04 114,630 tok/s mem 2.1GB eta 1.9h
+step 149,000/200,463 ep 2 loss 1.1914 lr 1.01e-04 115,592 tok/s mem 2.1GB eta 1.9h
+step 149,200/200,463 ep 2 loss 1.1928 lr 1.00e-04 113,867 tok/s mem 2.1GB eta 1.9h
+step 149,400/200,463 ep 2 loss 1.1967 lr 9.99e-05 113,712 tok/s mem 2.1GB eta 1.9h
+step 149,600/200,463 ep 2 loss 1.1948 lr 9.93e-05 115,162 tok/s mem 2.1GB eta 1.9h
+step 149,800/200,463 ep 2 loss 1.1926 lr 9.88e-05 113,567 tok/s mem 2.1GB eta 1.9h
+step 150,000/200,463 ep 2 loss 1.1933 lr 9.82e-05 115,142 tok/s mem 2.1GB eta 1.9h
+  dev (2000 lines): CER 0.0758 WER 0.1590 EM 21.00%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 150,200/200,463 ep 2 loss 1.1933 lr 9.77e-05 37,779 tok/s mem 2.1GB eta 5.7h
+step 150,400/200,463 ep 2 loss 1.1913 lr 9.71e-05 114,567 tok/s mem 2.1GB eta 1.9h
+step 150,600/200,463 ep 2 loss 1.1941 lr 9.66e-05 114,299 tok/s mem 2.1GB eta 1.9h
+step 150,800/200,463 ep 2 loss 1.1919 lr 9.60e-05 114,766 tok/s mem 2.1GB eta 1.9h
+step 151,000/200,463 ep 2 loss 1.1939 lr 9.55e-05 114,644 tok/s mem 2.1GB eta 1.9h
+step 151,200/200,463 ep 2 loss 1.1936 lr 9.50e-05 113,233 tok/s mem 2.1GB eta 1.9h
+step 151,400/200,463 ep 2 loss 1.1941 lr 9.44e-05 114,867 tok/s mem 2.1GB eta 1.8h
+step 151,600/200,463 ep 2 loss 1.1933 lr 9.39e-05 114,618 tok/s mem 2.1GB eta 1.8h
+step 151,800/200,463 ep 2 loss 1.1908 lr 9.34e-05 115,315 tok/s mem 2.1GB eta 1.8h
+step 152,000/200,463 ep 2 loss 1.1936 lr 9.28e-05 114,190 tok/s mem 2.1GB eta 1.8h
+step 152,200/200,463 ep 2 loss 1.1964 lr 9.23e-05 114,298 tok/s mem 2.1GB eta 1.8h
+step 152,400/200,463 ep 2 loss 1.1943 lr 9.18e-05 114,063 tok/s mem 2.1GB eta 1.8h
+step 152,600/200,463 ep 2 loss 1.1911 lr 9.12e-05 114,007 tok/s mem 2.1GB eta 1.8h
+step 152,800/200,463 ep 2 loss 1.1922 lr 9.07e-05 115,481 tok/s mem 2.1GB eta 1.8h
+step 153,000/200,463 ep 2 loss 1.1917 lr 9.02e-05 114,524 tok/s mem 2.1GB eta 1.8h
+step 153,200/200,463 ep 2 loss 1.1934 lr 8.97e-05 113,166 tok/s mem 2.1GB eta 1.8h
+step 153,400/200,463 ep 2 loss 1.1894 lr 8.91e-05 114,450 tok/s mem 2.1GB eta 1.8h
+step 153,600/200,463 ep 2 loss 1.1957 lr 8.86e-05 113,941 tok/s mem 2.1GB eta 1.8h
+step 153,800/200,463 ep 2 loss 1.1924 lr 8.81e-05 114,754 tok/s mem 2.1GB eta 1.7h
+step 154,000/200,463 ep 2 loss 1.1938 lr 8.76e-05 114,094 tok/s mem 2.1GB eta 1.7h
+step 154,200/200,463 ep 2 loss 1.1878 lr 8.71e-05 114,383 tok/s mem 2.1GB eta 1.7h
+step 154,400/200,463 ep 2 loss 1.1894 lr 8.66e-05 114,396 tok/s mem 2.1GB eta 1.7h
+step 154,600/200,463 ep 2 loss 1.1935 lr 8.61e-05 114,157 tok/s mem 2.1GB eta 1.7h
+step 154,800/200,463 ep 2 loss 1.1938 lr 8.56e-05 114,651 tok/s mem 2.1GB eta 1.7h
+step 155,000/200,463 ep 2 loss 1.1923 lr 8.50e-05 115,151 tok/s mem 2.1GB eta 1.7h
+  dev (2000 lines): CER 0.0758 WER 0.1584 EM 20.95%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 155,200/200,463 ep 2 loss 1.1911 lr 8.45e-05 38,089 tok/s mem 2.1GB eta 5.1h
+step 155,400/200,463 ep 2 loss 1.1922 lr 8.40e-05 115,087 tok/s mem 2.1GB eta 1.7h
+step 155,600/200,463 ep 2 loss 1.1906 lr 8.35e-05 114,903 tok/s mem 2.1GB eta 1.7h
+step 155,800/200,463 ep 2 loss 1.1951 lr 8.30e-05 113,928 tok/s mem 2.1GB eta 1.7h
+step 156,000/200,463 ep 2 loss 1.1941 lr 8.25e-05 113,909 tok/s mem 2.1GB eta 1.7h
+step 156,200/200,463 ep 2 loss 1.1959 lr 8.21e-05 113,909 tok/s mem 2.1GB eta 1.7h
+step 156,400/200,463 ep 2 loss 1.1938 lr 8.16e-05 114,395 tok/s mem 2.1GB eta 1.7h
+step 156,600/200,463 ep 2 loss 1.1908 lr 8.11e-05 115,141 tok/s mem 2.1GB eta 1.6h
+step 156,800/200,463 ep 2 loss 1.1884 lr 8.06e-05 114,518 tok/s mem 2.1GB eta 1.6h
+step 157,000/200,463 ep 2 loss 1.1920 lr 8.01e-05 114,055 tok/s mem 2.1GB eta 1.6h
+step 157,200/200,463 ep 2 loss 1.1917 lr 7.96e-05 114,087 tok/s mem 2.1GB eta 1.6h
+step 157,400/200,463 ep 2 loss 1.1900 lr 7.91e-05 114,850 tok/s mem 2.1GB eta 1.6h
+step 157,600/200,463 ep 2 loss 1.1959 lr 7.86e-05 113,971 tok/s mem 2.1GB eta 1.6h
+step 157,800/200,463 ep 2 loss 1.1908 lr 7.82e-05 113,786 tok/s mem 2.1GB eta 1.6h
+step 158,000/200,463 ep 2 loss 1.1923 lr 7.77e-05 114,894 tok/s mem 2.1GB eta 1.6h
+step 158,200/200,463 ep 2 loss 1.1911 lr 7.72e-05 113,811 tok/s mem 2.1GB eta 1.6h
+step 158,400/200,463 ep 2 loss 1.1957 lr 7.67e-05 114,412 tok/s mem 2.1GB eta 1.6h
+step 158,600/200,463 ep 2 loss 1.1890 lr 7.63e-05 115,308 tok/s mem 2.1GB eta 1.6h
+step 158,800/200,463 ep 2 loss 1.1933 lr 7.58e-05 114,638 tok/s mem 2.1GB eta 1.6h
+step 159,000/200,463 ep 2 loss 1.1891 lr 7.53e-05 114,209 tok/s mem 2.1GB eta 1.6h
+step 159,200/200,463 ep 2 loss 1.1907 lr 7.49e-05 113,548 tok/s mem 2.1GB eta 1.6h
+step 159,400/200,463 ep 2 loss 1.1930 lr 7.44e-05 114,417 tok/s mem 2.1GB eta 1.5h
+step 159,600/200,463 ep 2 loss 1.1907 lr 7.39e-05 114,058 tok/s mem 2.1GB eta 1.5h
+step 159,800/200,463 ep 2 loss 1.1946 lr 7.35e-05 113,758 tok/s mem 2.1GB eta 1.5h
+step 160,000/200,463 ep 2 loss 1.1900 lr 7.30e-05 114,578 tok/s mem 2.1GB eta 1.5h
+  dev (2000 lines): CER 0.0754 WER 0.1583 EM 21.00%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 160,200/200,463 ep 2 loss 1.1921 lr 7.26e-05 40,051 tok/s mem 2.1GB eta 4.3h
+step 160,400/200,463 ep 2 loss 1.1936 lr 7.21e-05 114,506 tok/s mem 2.1GB eta 1.5h
+step 160,600/200,463 ep 2 loss 1.1957 lr 7.16e-05 114,890 tok/s mem 2.1GB eta 1.5h
+step 160,800/200,463 ep 2 loss 1.1926 lr 7.12e-05 115,708 tok/s mem 2.1GB eta 1.5h
+step 161,000/200,463 ep 2 loss 1.1893 lr 7.07e-05 116,039 tok/s mem 2.1GB eta 1.5h
+step 161,200/200,463 ep 2 loss 1.1903 lr 7.03e-05 113,440 tok/s mem 2.1GB eta 1.5h
+step 161,400/200,463 ep 2 loss 1.1925 lr 6.98e-05 115,488 tok/s mem 2.1GB eta 1.5h
+step 161,600/200,463 ep 2 loss 1.1917 lr 6.94e-05 115,058 tok/s mem 2.1GB eta 1.4h
+step 161,800/200,463 ep 2 loss 1.1917 lr 6.90e-05 114,375 tok/s mem 2.1GB eta 1.5h
+step 162,000/200,463 ep 2 loss 1.1950 lr 6.85e-05 114,396 tok/s mem 2.1GB eta 1.5h
+step 162,200/200,463 ep 2 loss 1.1941 lr 6.81e-05 114,319 tok/s mem 2.1GB eta 1.4h
+step 162,400/200,463 ep 2 loss 1.1898 lr 6.77e-05 114,887 tok/s mem 2.1GB eta 1.4h
+step 162,600/200,463 ep 2 loss 1.1942 lr 6.72e-05 114,932 tok/s mem 2.1GB eta 1.4h
+step 162,800/200,463 ep 2 loss 1.1943 lr 6.68e-05 114,792 tok/s mem 2.1GB eta 1.4h
+step 163,000/200,463 ep 2 loss 1.1934 lr 6.64e-05 114,214 tok/s mem 2.1GB eta 1.4h
+step 163,200/200,463 ep 2 loss 1.1894 lr 6.59e-05 114,714 tok/s mem 2.1GB eta 1.4h
+step 163,400/200,463 ep 2 loss 1.1897 lr 6.55e-05 115,202 tok/s mem 2.1GB eta 1.4h
+step 163,600/200,463 ep 2 loss 1.1946 lr 6.51e-05 114,091 tok/s mem 2.1GB eta 1.4h
+step 163,800/200,463 ep 2 loss 1.1914 lr 6.47e-05 114,544 tok/s mem 2.1GB eta 1.4h
+step 164,000/200,463 ep 2 loss 1.1913 lr 6.42e-05 115,322 tok/s mem 2.1GB eta 1.4h
+step 164,200/200,463 ep 2 loss 1.1941 lr 6.38e-05 113,929 tok/s mem 2.1GB eta 1.4h
+step 164,400/200,463 ep 2 loss 1.1888 lr 6.34e-05 114,376 tok/s mem 2.1GB eta 1.4h
+step 164,600/200,463 ep 2 loss 1.1901 lr 6.30e-05 113,898 tok/s mem 2.1GB eta 1.4h
+step 164,800/200,463 ep 2 loss 1.1904 lr 6.26e-05 115,070 tok/s mem 2.1GB eta 1.3h
+step 165,000/200,463 ep 2 loss 1.1899 lr 6.22e-05 115,269 tok/s mem 2.1GB eta 1.3h
+  dev (2000 lines): CER 0.0757 WER 0.1582 EM 21.20%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 165,200/200,463 ep 2 loss 1.1907 lr 6.18e-05 38,293 tok/s mem 2.1GB eta 4.0h
+step 165,400/200,463 ep 2 loss 1.1921 lr 6.14e-05 114,453 tok/s mem 2.1GB eta 1.3h
+step 165,600/200,463 ep 2 loss 1.1905 lr 6.10e-05 115,198 tok/s mem 2.1GB eta 1.3h
+step 165,800/200,463 ep 2 loss 1.1944 lr 6.06e-05 114,785 tok/s mem 2.1GB eta 1.3h
+step 166,000/200,463 ep 2 loss 1.1924 lr 6.02e-05 114,032 tok/s mem 2.1GB eta 1.3h
+step 166,200/200,463 ep 2 loss 1.1935 lr 5.98e-05 113,677 tok/s mem 2.1GB eta 1.3h
+step 166,400/200,463 ep 2 loss 1.1948 lr 5.94e-05 114,234 tok/s mem 2.1GB eta 1.3h
+step 166,600/200,463 ep 2 loss 1.1923 lr 5.90e-05 115,176 tok/s mem 2.1GB eta 1.3h
+step 166,800/200,463 ep 2 loss 1.1886 lr 5.86e-05 114,582 tok/s mem 2.1GB eta 1.3h
+step 167,000/200,463 ep 2 loss 1.1876 lr 5.82e-05 114,407 tok/s mem 2.1GB eta 1.3h
+step 167,200/200,463 ep 2 loss 1.1928 lr 5.78e-05 113,606 tok/s mem 2.1GB eta 1.3h
+step 167,400/200,463 ep 2 loss 1.1926 lr 5.74e-05 114,439 tok/s mem 2.1GB eta 1.2h
+step 167,600/200,463 ep 2 loss 1.1943 lr 5.70e-05 114,627 tok/s mem 2.1GB eta 1.2h
+step 167,800/200,463 ep 2 loss 1.1921 lr 5.67e-05 113,622 tok/s mem 2.1GB eta 1.2h
+step 168,000/200,463 ep 2 loss 1.1937 lr 5.63e-05 114,146 tok/s mem 2.1GB eta 1.2h
+step 168,200/200,463 ep 2 loss 1.1927 lr 5.59e-05 113,341 tok/s mem 2.1GB eta 1.2h
+step 168,400/200,463 ep 2 loss 1.1956 lr 5.55e-05 114,275 tok/s mem 2.1GB eta 1.2h
+step 168,600/200,463 ep 2 loss 1.1913 lr 5.52e-05 113,931 tok/s mem 2.1GB eta 1.2h
+step 168,800/200,463 ep 2 loss 1.1871 lr 5.48e-05 114,727 tok/s mem 2.1GB eta 1.2h
+step 169,000/200,463 ep 2 loss 1.1905 lr 5.44e-05 114,777 tok/s mem 2.1GB eta 1.2h
+step 169,200/200,463 ep 2 loss 1.1905 lr 5.41e-05 114,188 tok/s mem 2.1GB eta 1.2h
+step 169,400/200,463 ep 2 loss 1.1869 lr 5.37e-05 114,962 tok/s mem 2.1GB eta 1.2h
+step 169,600/200,463 ep 2 loss 1.1896 lr 5.33e-05 115,149 tok/s mem 2.1GB eta 1.2h
+step 169,800/200,463 ep 2 loss 1.1897 lr 5.30e-05 114,081 tok/s mem 2.1GB eta 1.1h
+step 170,000/200,463 ep 2 loss 1.1883 lr 5.26e-05 113,974 tok/s mem 2.1GB eta 1.2h
+  dev (2000 lines): CER 0.0752 WER 0.1574 EM 20.75%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 170,200/200,463 ep 2 loss 1.1938 lr 5.23e-05 37,693 tok/s mem 2.1GB eta 3.4h
+step 170,400/200,463 ep 2 loss 1.1937 lr 5.19e-05 115,192 tok/s mem 2.1GB eta 1.1h
+step 170,600/200,463 ep 2 loss 1.1903 lr 5.16e-05 115,007 tok/s mem 2.1GB eta 1.1h
+step 170,800/200,463 ep 2 loss 1.1911 lr 5.12e-05 114,872 tok/s mem 2.1GB eta 1.1h
+step 171,000/200,463 ep 2 loss 1.1902 lr 5.09e-05 115,063 tok/s mem 2.1GB eta 1.1h
+step 171,200/200,463 ep 2 loss 1.1889 lr 5.05e-05 114,229 tok/s mem 2.1GB eta 1.1h
+step 171,400/200,463 ep 2 loss 1.1888 lr 5.02e-05 114,160 tok/s mem 2.1GB eta 1.1h
+step 171,600/200,463 ep 2 loss 1.1901 lr 4.99e-05 114,755 tok/s mem 2.1GB eta 1.1h
+step 171,800/200,463 ep 2 loss 1.1952 lr 4.95e-05 114,684 tok/s mem 2.1GB eta 1.1h
+step 172,000/200,463 ep 2 loss 1.1912 lr 4.92e-05 114,744 tok/s mem 2.1GB eta 1.1h
+step 172,200/200,463 ep 2 loss 1.1894 lr 4.88e-05 113,343 tok/s mem 2.1GB eta 1.1h
+step 172,400/200,463 ep 2 loss 1.1921 lr 4.85e-05 115,290 tok/s mem 2.1GB eta 1.0h
+step 172,600/200,463 ep 2 loss 1.1909 lr 4.82e-05 114,822 tok/s mem 2.1GB eta 1.0h
+step 172,800/200,463 ep 2 loss 1.1907 lr 4.79e-05 113,862 tok/s mem 2.1GB eta 1.0h
+step 173,000/200,463 ep 2 loss 1.1901 lr 4.75e-05 114,446 tok/s mem 2.1GB eta 1.0h
+step 173,200/200,463 ep 2 loss 1.1894 lr 4.72e-05 113,843 tok/s mem 2.1GB eta 1.0h
+step 173,400/200,463 ep 2 loss 1.1920 lr 4.69e-05 115,300 tok/s mem 2.1GB eta 1.0h
+step 173,600/200,463 ep 2 loss 1.1886 lr 4.66e-05 115,883 tok/s mem 2.1GB eta 1.0h
+step 173,800/200,463 ep 2 loss 1.1919 lr 4.63e-05 114,476 tok/s mem 2.1GB eta 1.0h
+step 174,000/200,463 ep 2 loss 1.1921 lr 4.60e-05 113,969 tok/s mem 2.1GB eta 1.0h
+step 174,200/200,463 ep 2 loss 1.1927 lr 4.56e-05 113,970 tok/s mem 2.1GB eta 1.0h
+step 174,400/200,463 ep 2 loss 1.1882 lr 4.53e-05 114,757 tok/s mem 2.1GB eta 1.0h
+step 174,600/200,463 ep 2 loss 1.1881 lr 4.50e-05 115,445 tok/s mem 2.1GB eta 1.0h
+step 174,800/200,463 ep 2 loss 1.1900 lr 4.47e-05 114,377 tok/s mem 2.1GB eta 1.0h
+step 175,000/200,463 ep 2 loss 1.1939 lr 4.44e-05 114,090 tok/s mem 2.1GB eta 1.0h
+  dev (2000 lines): CER 0.0748 WER 0.1566 EM 21.20%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 175,200/200,463 ep 2 loss 1.1910 lr 4.41e-05 39,309 tok/s mem 2.1GB eta 2.8h
+step 175,400/200,463 ep 2 loss 1.1928 lr 4.38e-05 114,477 tok/s mem 2.1GB eta 0.9h
+step 175,600/200,463 ep 2 loss 1.1954 lr 4.35e-05 114,602 tok/s mem 2.1GB eta 0.9h
+step 175,800/200,463 ep 2 loss 1.1898 lr 4.32e-05 115,461 tok/s mem 2.1GB eta 0.9h
+step 176,000/200,463 ep 2 loss 1.1909 lr 4.29e-05 115,064 tok/s mem 2.1GB eta 0.9h
+step 176,200/200,463 ep 2 loss 1.1909 lr 4.27e-05 113,997 tok/s mem 2.1GB eta 0.9h
+step 176,400/200,463 ep 2 loss 1.1913 lr 4.24e-05 114,836 tok/s mem 2.1GB eta 0.9h
+step 176,600/200,463 ep 2 loss 1.1898 lr 4.21e-05 114,207 tok/s mem 2.1GB eta 0.9h
+step 176,800/200,463 ep 2 loss 1.1908 lr 4.18e-05 115,525 tok/s mem 2.1GB eta 0.9h
+step 177,000/200,463 ep 2 loss 1.1916 lr 4.15e-05 114,501 tok/s mem 2.1GB eta 0.9h
+step 177,200/200,463 ep 2 loss 1.1942 lr 4.12e-05 112,999 tok/s mem 2.1GB eta 0.9h
+step 177,400/200,463 ep 2 loss 1.1948 lr 4.10e-05 114,642 tok/s mem 2.1GB eta 0.9h
+step 177,600/200,463 ep 2 loss 1.1903 lr 4.07e-05 114,448 tok/s mem 2.1GB eta 0.9h
+step 177,800/200,463 ep 2 loss 1.1974 lr 4.04e-05 114,502 tok/s mem 2.1GB eta 0.8h
+step 178,000/200,463 ep 2 loss 1.1892 lr 4.02e-05 115,076 tok/s mem 2.1GB eta 0.8h
+step 178,200/200,463 ep 2 loss 1.1930 lr 3.99e-05 113,772 tok/s mem 2.1GB eta 0.8h
+step 178,400/200,463 ep 2 loss 1.1932 lr 3.96e-05 114,579 tok/s mem 2.1GB eta 0.8h
+step 178,600/200,463 ep 2 loss 1.1905 lr 3.94e-05 114,989 tok/s mem 2.1GB eta 0.8h
+step 178,800/200,463 ep 2 loss 1.1923 lr 3.91e-05 114,564 tok/s mem 2.1GB eta 0.8h
+step 179,000/200,463 ep 2 loss 1.1905 lr 3.89e-05 114,515 tok/s mem 2.1GB eta 0.8h
+step 179,200/200,463 ep 2 loss 1.1932 lr 3.86e-05 113,566 tok/s mem 2.1GB eta 0.8h
+step 179,400/200,463 ep 2 loss 1.1961 lr 3.83e-05 114,757 tok/s mem 2.1GB eta 0.8h
+step 179,600/200,463 ep 2 loss 1.1898 lr 3.81e-05 114,875 tok/s mem 2.1GB eta 0.8h
+step 179,800/200,463 ep 2 loss 1.1884 lr 3.78e-05 115,138 tok/s mem 2.1GB eta 0.8h
+step 180,000/200,463 ep 2 loss 1.1879 lr 3.76e-05 115,035 tok/s mem 2.1GB eta 0.8h
+  dev (2000 lines): CER 0.0752 WER 0.1573 EM 21.40%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 180,200/200,463 ep 2 loss 1.1871 lr 3.74e-05 37,992 tok/s mem 2.1GB eta 2.3h
+step 180,400/200,463 ep 2 loss 1.1884 lr 3.71e-05 115,095 tok/s mem 2.1GB eta 0.7h
+step 180,600/200,463 ep 2 loss 1.1887 lr 3.69e-05 115,431 tok/s mem 2.1GB eta 0.7h
+step 180,800/200,463 ep 2 loss 1.1904 lr 3.66e-05 115,033 tok/s mem 2.1GB eta 0.7h
+step 181,000/200,463 ep 2 loss 1.1931 lr 3.64e-05 114,342 tok/s mem 2.1GB eta 0.7h
+step 181,200/200,463 ep 2 loss 1.1929 lr 3.62e-05 113,433 tok/s mem 2.1GB eta 0.7h
+step 181,400/200,463 ep 2 loss 1.1879 lr 3.60e-05 114,476 tok/s mem 2.1GB eta 0.7h
+step 181,600/200,463 ep 2 loss 1.1854 lr 3.57e-05 115,798 tok/s mem 2.1GB eta 0.7h
+step 181,800/200,463 ep 2 loss 1.1892 lr 3.55e-05 114,832 tok/s mem 2.1GB eta 0.7h
+step 182,000/200,463 ep 2 loss 1.1922 lr 3.53e-05 114,031 tok/s mem 2.1GB eta 0.7h
+step 182,200/200,463 ep 2 loss 1.1891 lr 3.51e-05 112,907 tok/s mem 2.1GB eta 0.7h
+step 182,400/200,463 ep 2 loss 1.1907 lr 3.48e-05 113,912 tok/s mem 2.1GB eta 0.7h
+step 182,600/200,463 ep 2 loss 1.1962 lr 3.46e-05 114,119 tok/s mem 2.1GB eta 0.7h
+step 182,800/200,463 ep 2 loss 1.1915 lr 3.44e-05 115,839 tok/s mem 2.1GB eta 0.7h
+step 183,000/200,463 ep 2 loss 1.1943 lr 3.42e-05 114,300 tok/s mem 2.1GB eta 0.7h
+step 183,200/200,463 ep 2 loss 1.1904 lr 3.40e-05 113,658 tok/s mem 2.1GB eta 0.7h
+step 183,400/200,463 ep 2 loss 1.1911 lr 3.38e-05 114,577 tok/s mem 2.1GB eta 0.6h
+step 183,600/200,463 ep 2 loss 1.1895 lr 3.36e-05 115,279 tok/s mem 2.1GB eta 0.6h
+step 183,800/200,463 ep 2 loss 1.1895 lr 3.34e-05 114,802 tok/s mem 2.1GB eta 0.6h
+step 184,000/200,463 ep 2 loss 1.1903 lr 3.32e-05 114,313 tok/s mem 2.1GB eta 0.6h
+step 184,200/200,463 ep 2 loss 1.1866 lr 3.30e-05 114,749 tok/s mem 2.1GB eta 0.6h
+step 184,400/200,463 ep 2 loss 1.1908 lr 3.28e-05 114,673 tok/s mem 2.1GB eta 0.6h
+step 184,600/200,463 ep 2 loss 1.1921 lr 3.26e-05 114,750 tok/s mem 2.1GB eta 0.6h
+step 184,800/200,463 ep 2 loss 1.1901 lr 3.24e-05 114,996 tok/s mem 2.1GB eta 0.6h
+step 185,000/200,463 ep 2 loss 1.1867 lr 3.22e-05 115,036 tok/s mem 2.1GB eta 0.6h
+  dev (2000 lines): CER 0.0754 WER 0.1567 EM 21.15%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 185,200/200,463 ep 2 loss 1.1899 lr 3.20e-05 38,401 tok/s mem 2.1GB eta 1.7h
+step 185,400/200,463 ep 2 loss 1.1935 lr 3.19e-05 114,606 tok/s mem 2.1GB eta 0.6h
+step 185,600/200,463 ep 2 loss 1.1944 lr 3.17e-05 114,654 tok/s mem 2.1GB eta 0.6h
+step 185,800/200,463 ep 2 loss 1.1909 lr 3.15e-05 115,157 tok/s mem 2.1GB eta 0.5h
+step 186,000/200,463 ep 2 loss 1.1942 lr 3.13e-05 114,441 tok/s mem 2.1GB eta 0.5h
+step 186,200/200,463 ep 2 loss 1.1875 lr 3.12e-05 114,657 tok/s mem 2.1GB eta 0.5h
+step 186,400/200,463 ep 2 loss 1.1902 lr 3.10e-05 115,420 tok/s mem 2.1GB eta 0.5h
+step 186,600/200,463 ep 2 loss 1.1884 lr 3.08e-05 113,704 tok/s mem 2.1GB eta 0.5h
+step 186,800/200,463 ep 2 loss 1.1934 lr 3.06e-05 115,068 tok/s mem 2.1GB eta 0.5h
+step 187,000/200,463 ep 2 loss 1.1879 lr 3.05e-05 114,610 tok/s mem 2.1GB eta 0.5h
+step 187,200/200,463 ep 2 loss 1.1904 lr 3.03e-05 114,121 tok/s mem 2.1GB eta 0.5h
+step 187,400/200,463 ep 2 loss 1.1878 lr 3.02e-05 114,320 tok/s mem 2.1GB eta 0.5h
+step 187,600/200,463 ep 2 loss 1.1896 lr 3.00e-05 114,531 tok/s mem 2.1GB eta 0.5h
+step 187,800/200,463 ep 2 loss 1.1908 lr 2.99e-05 114,908 tok/s mem 2.1GB eta 0.5h
+step 188,000/200,463 ep 2 loss 1.1943 lr 2.97e-05 114,088 tok/s mem 2.1GB eta 0.5h
+step 188,200/200,463 ep 2 loss 1.1907 lr 2.96e-05 113,440 tok/s mem 2.1GB eta 0.5h
+step 188,400/200,463 ep 2 loss 1.1883 lr 2.94e-05 113,994 tok/s mem 2.1GB eta 0.5h
+step 188,600/200,463 ep 2 loss 1.1893 lr 2.93e-05 115,214 tok/s mem 2.1GB eta 0.4h
+step 188,800/200,463 ep 2 loss 1.1919 lr 2.91e-05 113,823 tok/s mem 2.1GB eta 0.4h
+step 189,000/200,463 ep 2 loss 1.1896 lr 2.90e-05 115,069 tok/s mem 2.1GB eta 0.4h
+step 189,200/200,463 ep 2 loss 1.1901 lr 2.88e-05 115,077 tok/s mem 2.1GB eta 0.4h
+step 189,400/200,463 ep 2 loss 1.1887 lr 2.87e-05 114,747 tok/s mem 2.1GB eta 0.4h
+step 189,600/200,463 ep 2 loss 1.1907 lr 2.86e-05 114,802 tok/s mem 2.1GB eta 0.4h
+step 189,800/200,463 ep 2 loss 1.1917 lr 2.84e-05 115,244 tok/s mem 2.1GB eta 0.4h
+step 190,000/200,463 ep 2 loss 1.1887 lr 2.83e-05 115,078 tok/s mem 2.1GB eta 0.4h
+  dev (2000 lines): CER 0.0745 WER 0.1554 EM 21.40%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 190,200/200,463 ep 2 loss 1.1920 lr 2.82e-05 39,212 tok/s mem 2.1GB eta 1.1h
+step 190,400/200,463 ep 2 loss 1.1877 lr 2.81e-05 115,060 tok/s mem 2.1GB eta 0.4h
+step 190,600/200,463 ep 2 loss 1.1893 lr 2.79e-05 114,711 tok/s mem 2.1GB eta 0.4h
+step 190,800/200,463 ep 2 loss 1.1915 lr 2.78e-05 114,813 tok/s mem 2.1GB eta 0.4h
+step 191,000/200,463 ep 2 loss 1.1904 lr 2.77e-05 114,828 tok/s mem 2.1GB eta 0.4h
+step 191,200/200,463 ep 2 loss 1.1862 lr 2.76e-05 113,736 tok/s mem 2.1GB eta 0.4h
+step 191,400/200,463 ep 2 loss 1.1908 lr 2.75e-05 114,820 tok/s mem 2.1GB eta 0.3h
+step 191,600/200,463 ep 2 loss 1.1871 lr 2.74e-05 115,313 tok/s mem 2.1GB eta 0.3h
+step 191,800/200,463 ep 2 loss 1.1912 lr 2.73e-05 114,800 tok/s mem 2.1GB eta 0.3h
+step 192,000/200,463 ep 2 loss 1.1925 lr 2.72e-05 114,297 tok/s mem 2.1GB eta 0.3h
+step 192,200/200,463 ep 2 loss 1.1871 lr 2.71e-05 114,229 tok/s mem 2.1GB eta 0.3h
+step 192,400/200,463 ep 2 loss 1.1899 lr 2.70e-05 114,738 tok/s mem 2.1GB eta 0.3h
+step 192,600/200,463 ep 2 loss 1.1864 lr 2.69e-05 115,545 tok/s mem 2.1GB eta 0.3h
+step 192,800/200,463 ep 2 loss 1.1855 lr 2.68e-05 114,847 tok/s mem 2.1GB eta 0.3h
+step 193,000/200,463 ep 2 loss 1.1855 lr 2.67e-05 116,054 tok/s mem 2.1GB eta 0.3h
+step 193,200/200,463 ep 2 loss 1.1930 lr 2.66e-05 114,273 tok/s mem 2.1GB eta 0.3h
+step 193,400/200,463 ep 2 loss 1.1872 lr 2.65e-05 114,552 tok/s mem 2.1GB eta 0.3h
+step 193,600/200,463 ep 2 loss 1.1885 lr 2.64e-05 115,226 tok/s mem 2.1GB eta 0.3h
+step 193,800/200,463 ep 2 loss 1.1942 lr 2.63e-05 114,116 tok/s mem 2.1GB eta 0.3h
+step 194,000/200,463 ep 2 loss 1.1868 lr 2.63e-05 115,169 tok/s mem 2.1GB eta 0.2h
+step 194,200/200,463 ep 2 loss 1.1938 lr 2.62e-05 113,190 tok/s mem 2.1GB eta 0.2h
+step 194,400/200,463 ep 2 loss 1.1888 lr 2.61e-05 113,976 tok/s mem 2.1GB eta 0.2h
+step 194,600/200,463 ep 2 loss 1.1898 lr 2.60e-05 114,174 tok/s mem 2.1GB eta 0.2h
+step 194,800/200,463 ep 2 loss 1.1875 lr 2.60e-05 115,000 tok/s mem 2.1GB eta 0.2h
+step 195,000/200,463 ep 2 loss 1.1862 lr 2.59e-05 114,715 tok/s mem 2.1GB eta 0.2h
+  dev (2000 lines): CER 0.0745 WER 0.1553 EM 21.40%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 195,200/200,463 ep 2 loss 1.1933 lr 2.58e-05 39,923 tok/s mem 2.1GB eta 0.6h
+step 195,400/200,463 ep 2 loss 1.1910 lr 2.58e-05 114,933 tok/s mem 2.1GB eta 0.2h
+step 195,600/200,463 ep 2 loss 1.1921 lr 2.57e-05 114,962 tok/s mem 2.1GB eta 0.2h
+step 195,800/200,463 ep 2 loss 1.1898 lr 2.57e-05 114,937 tok/s mem 2.1GB eta 0.2h
+step 196,000/200,463 ep 2 loss 1.1886 lr 2.56e-05 115,479 tok/s mem 2.1GB eta 0.2h
+step 196,200/200,463 ep 2 loss 1.1876 lr 2.56e-05 113,404 tok/s mem 2.1GB eta 0.2h
+step 196,400/200,463 ep 2 loss 1.1903 lr 2.55e-05 115,371 tok/s mem 2.1GB eta 0.2h
+step 196,600/200,463 ep 2 loss 1.1869 lr 2.55e-05 114,431 tok/s mem 2.1GB eta 0.1h
+step 196,800/200,463 ep 2 loss 1.1911 lr 2.54e-05 113,985 tok/s mem 2.1GB eta 0.1h
+step 197,000/200,463 ep 2 loss 1.1885 lr 2.54e-05 114,310 tok/s mem 2.1GB eta 0.1h
+step 197,200/200,463 ep 2 loss 1.1895 lr 2.53e-05 112,932 tok/s mem 2.1GB eta 0.1h
+step 197,400/200,463 ep 2 loss 1.1920 lr 2.53e-05 113,873 tok/s mem 2.1GB eta 0.1h
+step 197,600/200,463 ep 2 loss 1.1868 lr 2.52e-05 114,992 tok/s mem 2.1GB eta 0.1h
+step 197,800/200,463 ep 2 loss 1.1848 lr 2.52e-05 114,654 tok/s mem 2.1GB eta 0.1h
+step 198,000/200,463 ep 2 loss 1.1911 lr 2.52e-05 114,603 tok/s mem 2.1GB eta 0.1h
+step 198,200/200,463 ep 2 loss 1.1887 lr 2.52e-05 114,190 tok/s mem 2.1GB eta 0.1h
+step 198,400/200,463 ep 2 loss 1.1863 lr 2.51e-05 114,961 tok/s mem 2.1GB eta 0.1h
+step 198,600/200,463 ep 2 loss 1.1906 lr 2.51e-05 114,566 tok/s mem 2.1GB eta 0.1h
+step 198,800/200,463 ep 2 loss 1.1909 lr 2.51e-05 113,864 tok/s mem 2.1GB eta 0.1h
+step 199,000/200,463 ep 2 loss 1.1879 lr 2.51e-05 115,160 tok/s mem 2.1GB eta 0.1h
+step 199,200/200,463 ep 2 loss 1.1897 lr 2.50e-05 113,297 tok/s mem 2.1GB eta 0.0h
+step 199,400/200,463 ep 2 loss 1.1935 lr 2.50e-05 114,791 tok/s mem 2.1GB eta 0.0h
+step 199,600/200,463 ep 2 loss 1.1903 lr 2.50e-05 113,984 tok/s mem 2.1GB eta 0.0h
+step 199,800/200,463 ep 2 loss 1.1859 lr 2.50e-05 114,900 tok/s mem 2.1GB eta 0.0h
+step 200,000/200,463 ep 2 loss 1.1873 lr 2.50e-05 114,852 tok/s mem 2.1GB eta 0.0h
+  dev (2000 lines): CER 0.0746 WER 0.1556 EM 21.65%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪╢ ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+step 200,200/200,463 ep 2 loss 1.1889 lr 2.50e-05 40,959 tok/s mem 2.1GB eta 0.0h
+step 200,400/200,463 ep 2 loss 1.1943 lr 2.50e-05 113,927 tok/s mem 2.1GB eta 0.0h
+  dev (2000 lines): CER 0.0747 WER 0.1557 EM 21.65%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+    ref: ┘ü┘è ┘å┘ç╪▒ ╪│┘å┘è┘â ╪º┘ä╪│┘ü┘ä┘è - ╪ú┘â╪¿╪▒ ╪▒╪º┘ü╪» ┘ä┘å┘ç╪▒ ┘â┘ê┘ä┘ê┘à╪¿┘è╪º - ╪ú╪▒╪¿╪╣ ╪│╪»┘ê╪» ╪¿╪º┘ä╪░╪º╪¬╪î ╪º╪¬╪¿┘å┘ê╪º ┘à╪º ╪¿┘è┘å ┘í┘⌐┘ª┘í ┘ê┘í┘⌐┘º┘Ñ╪î ┘â╪º┘å ┘ä┘è┘ç┘à ╪¬╪ú╪½┘è╪▒ ┘à╪»┘à╪▒ ╪╣┘ä┘ë ╪╣╪»╪» ╪º
+finished at step 200463, best dev-sample CER 0.0745. Models in C:\Users\VICTUS\Desktop\Engineering\Sem 9\NLP\Project\arabizi-nlp\models\transformer_v1

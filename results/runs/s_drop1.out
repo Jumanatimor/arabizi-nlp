@@ -1,0 +1,251 @@
+train segments: 5,361,687 (5,361,460 kept), cache meta: {'lines': 4889577, 'lines_kept_whole': 4578163, 'lines_segmented': 310321, 'lines_dropped': 1093, 'segments': 5361687, 'src_chars_total': 1044960891, 'src_chars_dropped': 10904595, 'max_len': 512, 'src_chars_dropped_pct': 1.044}
+model: bilstm, parameters: 8.39M
+66,821 batches per epoch, 40,000 steps planned
+step 200/40,000 ep 0 loss 5.2916 lr 1.00e-04 72,804 tok/s mem 1.0GB eta 2.4h
+step 400/40,000 ep 0 loss 3.6808 lr 2.00e-04 72,154 tok/s mem 1.0GB eta 2.4h
+step 600/40,000 ep 0 loss 3.3377 lr 3.00e-04 73,861 tok/s mem 1.0GB eta 2.3h
+step 800/40,000 ep 0 loss 2.9346 lr 4.00e-04 63,641 tok/s mem 1.0GB eta 2.7h
+step 1,000/40,000 ep 0 loss 1.7165 lr 5.00e-04 65,609 tok/s mem 1.0GB eta 2.5h
+step 1,200/40,000 ep 0 loss 1.5462 lr 6.00e-04 74,730 tok/s mem 1.0GB eta 2.2h
+step 1,400/40,000 ep 0 loss 1.4742 lr 7.00e-04 80,253 tok/s mem 1.0GB eta 2.1h
+step 1,600/40,000 ep 0 loss 1.4431 lr 8.00e-04 68,938 tok/s mem 1.0GB eta 2.4h
+step 1,800/40,000 ep 0 loss 1.4127 lr 9.00e-04 78,685 tok/s mem 1.0GB eta 2.1h
+step 2,000/40,000 ep 0 loss 1.3900 lr 1.00e-03 75,180 tok/s mem 1.0GB eta 2.2h
+step 2,200/40,000 ep 0 loss 1.3733 lr 1.00e-03 66,408 tok/s mem 1.0GB eta 2.4h
+step 2,400/40,000 ep 0 loss 1.3488 lr 1.00e-03 78,453 tok/s mem 1.0GB eta 2.1h
+step 2,600/40,000 ep 0 loss 1.3359 lr 9.99e-04 78,365 tok/s mem 1.0GB eta 2.1h
+step 2,800/40,000 ep 0 loss 1.3347 lr 9.99e-04 64,270 tok/s mem 1.0GB eta 2.5h
+step 3,000/40,000 ep 0 loss 1.3198 lr 9.98e-04 74,368 tok/s mem 1.0GB eta 2.1h
+step 3,200/40,000 ep 0 loss 1.3139 lr 9.98e-04 70,369 tok/s mem 1.0GB eta 2.2h
+step 3,400/40,000 ep 0 loss 1.3090 lr 9.97e-04 74,634 tok/s mem 1.0GB eta 2.1h
+step 3,600/40,000 ep 0 loss 1.3040 lr 9.96e-04 77,621 tok/s mem 1.0GB eta 2.0h
+step 3,800/40,000 ep 0 loss 1.2993 lr 9.95e-04 73,195 tok/s mem 1.0GB eta 2.1h
+step 4,000/40,000 ep 0 loss 1.2905 lr 9.94e-04 82,674 tok/s mem 1.0GB eta 1.9h
+step 4,200/40,000 ep 0 loss 1.2894 lr 9.92e-04 80,846 tok/s mem 1.0GB eta 1.9h
+step 4,400/40,000 ep 0 loss 1.2790 lr 9.91e-04 79,998 tok/s mem 1.0GB eta 1.9h
+step 4,600/40,000 ep 0 loss 1.2775 lr 9.89e-04 75,871 tok/s mem 1.0GB eta 2.0h
+step 4,800/40,000 ep 0 loss 1.2788 lr 9.87e-04 78,561 tok/s mem 1.0GB eta 1.9h
+step 5,000/40,000 ep 0 loss 1.2662 lr 9.85e-04 74,264 tok/s mem 1.0GB eta 2.0h
+  dev (2000 lines): CER 0.1032 WER 0.2234 EM 12.20%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: في نهر سنيك السوفالي - أكبر رافض لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد
+    ref: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+step 5,200/40,000 ep 0 loss 1.2668 lr 9.83e-04 46,750 tok/s mem 1.0GB eta 3.2h
+step 5,400/40,000 ep 0 loss 1.2663 lr 9.81e-04 70,005 tok/s mem 1.0GB eta 2.1h
+step 5,600/40,000 ep 0 loss 1.2664 lr 9.79e-04 68,958 tok/s mem 1.0GB eta 2.1h
+step 5,800/40,000 ep 0 loss 1.2581 lr 9.77e-04 62,473 tok/s mem 1.0GB eta 2.4h
+step 6,000/40,000 ep 0 loss 1.2587 lr 9.74e-04 69,413 tok/s mem 1.0GB eta 2.1h
+step 6,200/40,000 ep 0 loss 1.2635 lr 9.72e-04 75,123 tok/s mem 1.0GB eta 1.9h
+step 6,400/40,000 ep 0 loss 1.2499 lr 9.69e-04 69,385 tok/s mem 1.0GB eta 2.1h
+step 6,600/40,000 ep 0 loss 1.2511 lr 9.66e-04 63,375 tok/s mem 1.0GB eta 2.3h
+step 6,800/40,000 ep 0 loss 1.2512 lr 9.63e-04 69,507 tok/s mem 1.0GB eta 2.0h
+step 7,000/40,000 ep 0 loss 1.2484 lr 9.60e-04 72,285 tok/s mem 1.0GB eta 2.0h
+step 7,200/40,000 ep 0 loss 1.2533 lr 9.57e-04 77,338 tok/s mem 1.0GB eta 1.8h
+step 7,400/40,000 ep 0 loss 1.2468 lr 9.53e-04 62,924 tok/s mem 1.0GB eta 2.2h
+step 7,600/40,000 ep 0 loss 1.2461 lr 9.50e-04 71,497 tok/s mem 1.0GB eta 1.9h
+step 7,800/40,000 ep 0 loss 1.2503 lr 9.46e-04 70,511 tok/s mem 1.0GB eta 2.0h
+step 8,000/40,000 ep 0 loss 1.2489 lr 9.43e-04 60,971 tok/s mem 1.0GB eta 2.2h
+step 8,200/40,000 ep 0 loss 1.2424 lr 9.39e-04 63,289 tok/s mem 1.0GB eta 2.2h
+step 8,400/40,000 ep 0 loss 1.2341 lr 9.35e-04 80,288 tok/s mem 1.0GB eta 1.7h
+step 8,600/40,000 ep 0 loss 1.2434 lr 9.31e-04 74,647 tok/s mem 1.0GB eta 1.8h
+step 8,800/40,000 ep 0 loss 1.2346 lr 9.27e-04 73,335 tok/s mem 1.0GB eta 1.8h
+step 9,000/40,000 ep 0 loss 1.2324 lr 9.23e-04 67,877 tok/s mem 1.0GB eta 2.0h
+step 9,200/40,000 ep 0 loss 1.2325 lr 9.18e-04 74,971 tok/s mem 1.0GB eta 1.8h
+step 9,400/40,000 ep 0 loss 1.2330 lr 9.14e-04 72,629 tok/s mem 1.0GB eta 1.8h
+step 9,600/40,000 ep 0 loss 1.2339 lr 9.09e-04 71,063 tok/s mem 1.0GB eta 1.8h
+step 9,800/40,000 ep 0 loss 1.2321 lr 9.05e-04 74,589 tok/s mem 1.0GB eta 1.7h
+step 10,000/40,000 ep 0 loss 1.2290 lr 9.00e-04 77,884 tok/s mem 1.0GB eta 1.7h
+  dev (2000 lines): CER 0.0930 WER 0.1955 EM 15.10%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: في نهر سنيك السفلي - أكبر رافض لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+    ref: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+step 10,200/40,000 ep 0 loss 1.2357 lr 8.95e-04 46,701 tok/s mem 1.0GB eta 2.7h
+step 10,400/40,000 ep 0 loss 1.2239 lr 8.90e-04 79,330 tok/s mem 1.0GB eta 1.6h
+step 10,600/40,000 ep 0 loss 1.2296 lr 8.85e-04 86,571 tok/s mem 1.0GB eta 1.5h
+step 10,800/40,000 ep 0 loss 1.2307 lr 8.80e-04 79,165 tok/s mem 1.0GB eta 1.6h
+step 11,000/40,000 ep 0 loss 1.2286 lr 8.74e-04 65,111 tok/s mem 1.0GB eta 1.9h
+step 11,200/40,000 ep 0 loss 1.2288 lr 8.69e-04 74,705 tok/s mem 1.0GB eta 1.7h
+step 11,400/40,000 ep 0 loss 1.2275 lr 8.64e-04 73,680 tok/s mem 1.0GB eta 1.7h
+step 11,600/40,000 ep 0 loss 1.2265 lr 8.58e-04 69,815 tok/s mem 1.0GB eta 1.7h
+step 11,800/40,000 ep 0 loss 1.2241 lr 8.52e-04 74,353 tok/s mem 1.0GB eta 1.6h
+step 12,000/40,000 ep 0 loss 1.2218 lr 8.47e-04 70,021 tok/s mem 1.0GB eta 1.7h
+step 12,200/40,000 ep 0 loss 1.2327 lr 8.41e-04 78,668 tok/s mem 1.0GB eta 1.5h
+step 12,400/40,000 ep 0 loss 1.2255 lr 8.35e-04 64,928 tok/s mem 1.0GB eta 1.8h
+step 12,600/40,000 ep 0 loss 1.2307 lr 8.29e-04 71,421 tok/s mem 1.0GB eta 1.6h
+step 12,800/40,000 ep 0 loss 1.2250 lr 8.23e-04 80,448 tok/s mem 1.0GB eta 1.5h
+step 13,000/40,000 ep 0 loss 1.2228 lr 8.17e-04 70,750 tok/s mem 1.0GB eta 1.6h
+step 13,200/40,000 ep 0 loss 1.2199 lr 8.11e-04 70,729 tok/s mem 1.0GB eta 1.6h
+step 13,400/40,000 ep 0 loss 1.2270 lr 8.04e-04 72,441 tok/s mem 1.0GB eta 1.6h
+step 13,600/40,000 ep 0 loss 1.2244 lr 7.98e-04 73,759 tok/s mem 1.0GB eta 1.5h
+step 13,800/40,000 ep 0 loss 1.2202 lr 7.91e-04 65,657 tok/s mem 1.0GB eta 1.7h
+step 14,000/40,000 ep 0 loss 1.2232 lr 7.85e-04 61,214 tok/s mem 1.0GB eta 1.8h
+step 14,200/40,000 ep 0 loss 1.2216 lr 7.78e-04 71,522 tok/s mem 1.0GB eta 1.5h
+step 14,400/40,000 ep 0 loss 1.2216 lr 7.72e-04 73,251 tok/s mem 1.0GB eta 1.5h
+step 14,600/40,000 ep 0 loss 1.2143 lr 7.65e-04 76,851 tok/s mem 1.0GB eta 1.4h
+step 14,800/40,000 ep 0 loss 1.2188 lr 7.58e-04 70,118 tok/s mem 1.0GB eta 1.5h
+step 15,000/40,000 ep 0 loss 1.2190 lr 7.51e-04 77,639 tok/s mem 1.0GB eta 1.4h
+  dev (2000 lines): CER 0.0906 WER 0.1854 EM 17.90%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: في نهر سنيك السفلي - أكبر رافض لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+    ref: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+step 15,200/40,000 ep 0 loss 1.2146 lr 7.44e-04 44,137 tok/s mem 1.0GB eta 2.4h
+step 15,400/40,000 ep 0 loss 1.2155 lr 7.37e-04 76,972 tok/s mem 1.0GB eta 1.4h
+step 15,600/40,000 ep 0 loss 1.2116 lr 7.30e-04 65,784 tok/s mem 1.0GB eta 1.6h
+step 15,800/40,000 ep 0 loss 1.2114 lr 7.23e-04 68,971 tok/s mem 1.0GB eta 1.5h
+step 16,000/40,000 ep 0 loss 1.2128 lr 7.16e-04 81,903 tok/s mem 1.0GB eta 1.3h
+step 16,200/40,000 ep 0 loss 1.2105 lr 7.09e-04 82,370 tok/s mem 1.0GB eta 1.2h
+step 16,400/40,000 ep 0 loss 1.2152 lr 7.01e-04 72,371 tok/s mem 1.0GB eta 1.4h
+step 16,600/40,000 ep 0 loss 1.2110 lr 6.94e-04 82,082 tok/s mem 1.0GB eta 1.2h
+step 16,800/40,000 ep 0 loss 1.2144 lr 6.87e-04 75,136 tok/s mem 1.0GB eta 1.3h
+step 17,000/40,000 ep 0 loss 1.2098 lr 6.79e-04 63,643 tok/s mem 1.0GB eta 1.6h
+step 17,200/40,000 ep 0 loss 1.2100 lr 6.72e-04 78,030 tok/s mem 1.0GB eta 1.3h
+step 17,400/40,000 ep 0 loss 1.2113 lr 6.64e-04 75,025 tok/s mem 1.0GB eta 1.3h
+step 17,600/40,000 ep 0 loss 1.2188 lr 6.57e-04 67,393 tok/s mem 1.0GB eta 1.4h
+step 17,800/40,000 ep 0 loss 1.2113 lr 6.49e-04 81,771 tok/s mem 1.0GB eta 1.2h
+step 18,000/40,000 ep 0 loss 1.2089 lr 6.42e-04 75,358 tok/s mem 1.0GB eta 1.3h
+step 18,200/40,000 ep 0 loss 1.2080 lr 6.34e-04 72,501 tok/s mem 1.0GB eta 1.3h
+step 18,400/40,000 ep 0 loss 1.2099 lr 6.26e-04 80,124 tok/s mem 1.0GB eta 1.2h
+step 18,600/40,000 ep 0 loss 1.2126 lr 6.19e-04 75,600 tok/s mem 1.0GB eta 1.2h
+step 18,800/40,000 ep 0 loss 1.2071 lr 6.11e-04 67,048 tok/s mem 1.0GB eta 1.4h
+step 19,000/40,000 ep 0 loss 1.2069 lr 6.03e-04 65,040 tok/s mem 1.0GB eta 1.4h
+step 19,200/40,000 ep 0 loss 1.2093 lr 5.95e-04 74,108 tok/s mem 1.0GB eta 1.2h
+step 19,400/40,000 ep 0 loss 1.2071 lr 5.88e-04 79,528 tok/s mem 1.0GB eta 1.1h
+step 19,600/40,000 ep 0 loss 1.2070 lr 5.80e-04 80,580 tok/s mem 1.0GB eta 1.1h
+step 19,800/40,000 ep 0 loss 1.2119 lr 5.72e-04 71,679 tok/s mem 1.0GB eta 1.2h
+step 20,000/40,000 ep 0 loss 1.2041 lr 5.64e-04 78,566 tok/s mem 1.0GB eta 1.1h
+  dev (2000 lines): CER 0.0849 WER 0.1759 EM 18.00%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+    ref: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+step 20,200/40,000 ep 0 loss 1.2049 lr 5.56e-04 46,221 tok/s mem 1.0GB eta 1.8h
+step 20,400/40,000 ep 0 loss 1.2048 lr 5.49e-04 73,312 tok/s mem 1.0GB eta 1.2h
+step 20,600/40,000 ep 0 loss 1.2093 lr 5.41e-04 66,051 tok/s mem 1.0GB eta 1.3h
+step 20,800/40,000 ep 0 loss 1.2018 lr 5.33e-04 67,414 tok/s mem 1.0GB eta 1.2h
+step 21,000/40,000 ep 0 loss 1.2052 lr 5.25e-04 81,373 tok/s mem 1.0GB eta 1.0h
+step 21,200/40,000 ep 0 loss 1.2068 lr 5.17e-04 79,533 tok/s mem 1.0GB eta 1.0h
+step 21,400/40,000 ep 0 loss 1.2051 lr 5.09e-04 80,947 tok/s mem 1.0GB eta 1.0h
+step 21,600/40,000 ep 0 loss 1.2033 lr 5.01e-04 78,247 tok/s mem 1.0GB eta 1.0h
+step 21,800/40,000 ep 0 loss 1.2039 lr 4.94e-04 72,847 tok/s mem 1.0GB eta 1.1h
+step 22,000/40,000 ep 0 loss 1.2043 lr 4.86e-04 75,788 tok/s mem 1.0GB eta 1.0h
+step 22,200/40,000 ep 0 loss 1.2030 lr 4.78e-04 82,384 tok/s mem 1.0GB eta 0.9h
+step 22,400/40,000 ep 0 loss 1.2023 lr 4.70e-04 85,761 tok/s mem 1.0GB eta 0.9h
+step 22,600/40,000 ep 0 loss 1.2017 lr 4.62e-04 68,447 tok/s mem 1.0GB eta 1.1h
+step 22,800/40,000 ep 0 loss 1.1990 lr 4.55e-04 75,071 tok/s mem 1.0GB eta 1.0h
+step 23,000/40,000 ep 0 loss 1.2022 lr 4.47e-04 71,361 tok/s mem 1.0GB eta 1.0h
+step 23,200/40,000 ep 0 loss 1.2014 lr 4.39e-04 69,169 tok/s mem 1.0GB eta 1.0h
+step 23,400/40,000 ep 0 loss 1.1980 lr 4.31e-04 84,464 tok/s mem 1.0GB eta 0.8h
+step 23,600/40,000 ep 0 loss 1.1994 lr 4.24e-04 77,857 tok/s mem 1.0GB eta 0.9h
+step 23,800/40,000 ep 0 loss 1.1985 lr 4.16e-04 74,810 tok/s mem 1.0GB eta 0.9h
+step 24,000/40,000 ep 0 loss 1.1990 lr 4.08e-04 77,697 tok/s mem 1.0GB eta 0.9h
+step 24,200/40,000 ep 0 loss 1.1995 lr 4.01e-04 72,034 tok/s mem 1.0GB eta 0.9h
+step 24,400/40,000 ep 0 loss 1.2011 lr 3.93e-04 70,883 tok/s mem 1.0GB eta 0.9h
+step 24,600/40,000 ep 0 loss 1.2027 lr 3.86e-04 80,763 tok/s mem 1.0GB eta 0.8h
+step 24,800/40,000 ep 0 loss 1.2030 lr 3.78e-04 77,220 tok/s mem 1.0GB eta 0.8h
+step 25,000/40,000 ep 0 loss 1.2004 lr 3.71e-04 76,597 tok/s mem 1.0GB eta 0.8h
+  dev (2000 lines): CER 0.0870 WER 0.1739 EM 19.45%
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: في نهر سنيك السفلي - أكبر رافض لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+    ref: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+step 25,200/40,000 ep 0 loss 1.1981 lr 3.63e-04 53,205 tok/s mem 1.0GB eta 1.2h
+step 25,400/40,000 ep 0 loss 1.2006 lr 3.56e-04 80,155 tok/s mem 1.0GB eta 0.8h
+step 25,600/40,000 ep 0 loss 1.2001 lr 3.49e-04 85,121 tok/s mem 1.0GB eta 0.7h
+step 25,800/40,000 ep 0 loss 1.1975 lr 3.41e-04 86,418 tok/s mem 1.0GB eta 0.7h
+step 26,000/40,000 ep 0 loss 1.1976 lr 3.34e-04 87,036 tok/s mem 1.0GB eta 0.7h
+step 26,200/40,000 ep 0 loss 1.1986 lr 3.27e-04 73,781 tok/s mem 1.0GB eta 0.8h
+step 26,400/40,000 ep 0 loss 1.1973 lr 3.20e-04 76,221 tok/s mem 1.0GB eta 0.8h
+step 26,600/40,000 ep 0 loss 1.1987 lr 3.13e-04 75,015 tok/s mem 1.0GB eta 0.8h
+step 26,800/40,000 ep 0 loss 1.1978 lr 3.06e-04 69,590 tok/s mem 1.0GB eta 0.8h
+step 27,000/40,000 ep 0 loss 1.1963 lr 2.99e-04 78,498 tok/s mem 1.0GB eta 0.7h
+step 27,200/40,000 ep 0 loss 1.1972 lr 2.92e-04 80,533 tok/s mem 1.0GB eta 0.7h
+step 27,400/40,000 ep 0 loss 1.1952 lr 2.85e-04 87,405 tok/s mem 1.0GB eta 0.6h
+step 27,600/40,000 ep 0 loss 1.1936 lr 2.79e-04 81,373 tok/s mem 1.0GB eta 0.7h
+step 27,800/40,000 ep 0 loss 1.1996 lr 2.72e-04 81,189 tok/s mem 1.0GB eta 0.6h
+step 28,000/40,000 ep 0 loss 1.1981 lr 2.65e-04 67,846 tok/s mem 1.0GB eta 0.8h
+step 28,200/40,000 ep 0 loss 1.1943 lr 2.59e-04 79,385 tok/s mem 1.0GB eta 0.6h
+step 28,400/40,000 ep 0 loss 1.1967 lr 2.52e-04 79,352 tok/s mem 1.0GB eta 0.6h
+step 28,600/40,000 ep 0 loss 1.1938 lr 2.46e-04 75,284 tok/s mem 1.0GB eta 0.6h
+step 28,800/40,000 ep 0 loss 1.1964 lr 2.40e-04 84,100 tok/s mem 1.0GB eta 0.6h
+step 29,000/40,000 ep 0 loss 1.1975 lr 2.33e-04 80,048 tok/s mem 1.0GB eta 0.6h
+step 29,200/40,000 ep 0 loss 1.1974 lr 2.27e-04 64,938 tok/s mem 1.0GB eta 0.7h
+step 29,400/40,000 ep 0 loss 1.1947 lr 2.21e-04 70,938 tok/s mem 1.0GB eta 0.6h
+step 29,600/40,000 ep 0 loss 1.1955 lr 2.15e-04 78,316 tok/s mem 1.0GB eta 0.6h
+step 29,800/40,000 ep 0 loss 1.1920 lr 2.09e-04 77,486 tok/s mem 1.0GB eta 0.6h
+step 30,000/40,000 ep 0 loss 1.1921 lr 2.03e-04 80,437 tok/s mem 1.0GB eta 0.5h
+  dev (2000 lines): CER 0.0794 WER 0.1631 EM 20.00%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: في نهر سنيك السفلي - أكبر رافض لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+    ref: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+step 30,200/40,000 ep 0 loss 1.1924 lr 1.98e-04 50,179 tok/s mem 1.0GB eta 0.8h
+step 30,400/40,000 ep 0 loss 1.1975 lr 1.92e-04 82,480 tok/s mem 1.0GB eta 0.5h
+step 30,600/40,000 ep 0 loss 1.1953 lr 1.86e-04 80,145 tok/s mem 1.0GB eta 0.5h
+step 30,800/40,000 ep 0 loss 1.1951 lr 1.81e-04 79,836 tok/s mem 1.0GB eta 0.5h
+step 31,000/40,000 ep 0 loss 1.1922 lr 1.76e-04 85,547 tok/s mem 1.0GB eta 0.5h
+step 31,200/40,000 ep 0 loss 1.1937 lr 1.70e-04 78,597 tok/s mem 1.0GB eta 0.5h
+step 31,400/40,000 ep 0 loss 1.1940 lr 1.65e-04 77,118 tok/s mem 1.0GB eta 0.5h
+step 31,600/40,000 ep 0 loss 1.1964 lr 1.60e-04 78,248 tok/s mem 1.0GB eta 0.5h
+step 31,800/40,000 ep 0 loss 1.1926 lr 1.55e-04 74,356 tok/s mem 1.0GB eta 0.5h
+step 32,000/40,000 ep 0 loss 1.1965 lr 1.50e-04 77,088 tok/s mem 1.0GB eta 0.4h
+step 32,200/40,000 ep 0 loss 1.1909 lr 1.45e-04 81,790 tok/s mem 1.0GB eta 0.4h
+step 32,400/40,000 ep 0 loss 1.1917 lr 1.41e-04 74,567 tok/s mem 1.0GB eta 0.4h
+step 32,600/40,000 ep 0 loss 1.1920 lr 1.36e-04 79,876 tok/s mem 1.0GB eta 0.4h
+step 32,800/40,000 ep 0 loss 1.1935 lr 1.32e-04 83,000 tok/s mem 1.0GB eta 0.4h
+step 33,000/40,000 ep 0 loss 1.1904 lr 1.27e-04 80,056 tok/s mem 1.0GB eta 0.4h
+step 33,200/40,000 ep 0 loss 1.1963 lr 1.23e-04 81,217 tok/s mem 1.0GB eta 0.4h
+step 33,400/40,000 ep 0 loss 1.1932 lr 1.19e-04 75,079 tok/s mem 1.0GB eta 0.4h
+step 33,600/40,000 ep 0 loss 1.1878 lr 1.15e-04 79,037 tok/s mem 1.0GB eta 0.3h
+step 33,800/40,000 ep 0 loss 1.1874 lr 1.11e-04 82,363 tok/s mem 1.0GB eta 0.3h
+step 34,000/40,000 ep 0 loss 1.1891 lr 1.07e-04 78,361 tok/s mem 1.0GB eta 0.3h
+step 34,200/40,000 ep 0 loss 1.1916 lr 1.04e-04 82,131 tok/s mem 1.0GB eta 0.3h
+step 34,400/40,000 ep 0 loss 1.1897 lr 1.00e-04 81,177 tok/s mem 1.0GB eta 0.3h
+step 34,600/40,000 ep 0 loss 1.1918 lr 9.66e-05 79,219 tok/s mem 1.0GB eta 0.3h
+step 34,800/40,000 ep 0 loss 1.1921 lr 9.32e-05 83,768 tok/s mem 1.0GB eta 0.3h
+step 35,000/40,000 ep 0 loss 1.1896 lr 9.00e-05 82,267 tok/s mem 1.0GB eta 0.3h
+  dev (2000 lines): CER 0.0785 WER 0.1607 EM 20.85%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+    ref: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+step 35,200/40,000 ep 0 loss 1.1878 lr 8.69e-05 49,929 tok/s mem 1.0GB eta 0.4h
+step 35,400/40,000 ep 0 loss 1.1884 lr 8.40e-05 74,023 tok/s mem 1.0GB eta 0.3h
+step 35,600/40,000 ep 0 loss 1.1968 lr 8.11e-05 74,502 tok/s mem 1.0GB eta 0.3h
+step 35,800/40,000 ep 0 loss 1.1891 lr 7.84e-05 81,020 tok/s mem 1.0GB eta 0.2h
+step 36,000/40,000 ep 0 loss 1.1941 lr 7.57e-05 75,319 tok/s mem 1.0GB eta 0.2h
+step 36,200/40,000 ep 0 loss 1.1906 lr 7.33e-05 75,808 tok/s mem 1.0GB eta 0.2h
+step 36,400/40,000 ep 0 loss 1.1872 lr 7.09e-05 80,257 tok/s mem 1.0GB eta 0.2h
+step 36,600/40,000 ep 0 loss 1.1921 lr 6.87e-05 66,760 tok/s mem 1.0GB eta 0.2h
+step 36,800/40,000 ep 0 loss 1.1898 lr 6.65e-05 77,229 tok/s mem 1.0GB eta 0.2h
+step 37,000/40,000 ep 0 loss 1.1881 lr 6.45e-05 83,010 tok/s mem 1.0GB eta 0.2h
+step 37,200/40,000 ep 0 loss 1.1904 lr 6.27e-05 70,702 tok/s mem 1.0GB eta 0.2h
+step 37,400/40,000 ep 0 loss 1.1908 lr 6.09e-05 73,824 tok/s mem 1.0GB eta 0.2h
+step 37,600/40,000 ep 0 loss 1.1907 lr 5.93e-05 81,349 tok/s mem 1.0GB eta 0.1h
+step 37,800/40,000 ep 0 loss 1.1929 lr 5.78e-05 76,061 tok/s mem 1.0GB eta 0.1h
+step 38,000/40,000 ep 0 loss 1.1888 lr 5.65e-05 66,901 tok/s mem 1.0GB eta 0.1h
+step 38,200/40,000 ep 0 loss 1.1885 lr 5.53e-05 75,867 tok/s mem 1.0GB eta 0.1h
+step 38,400/40,000 ep 0 loss 1.1857 lr 5.42e-05 69,727 tok/s mem 1.0GB eta 0.1h
+step 38,600/40,000 ep 0 loss 1.1900 lr 5.32e-05 73,294 tok/s mem 1.0GB eta 0.1h
+step 38,800/40,000 ep 0 loss 1.1942 lr 5.23e-05 70,656 tok/s mem 1.0GB eta 0.1h
+step 39,000/40,000 ep 0 loss 1.1868 lr 5.16e-05 79,423 tok/s mem 1.0GB eta 0.1h
+step 39,200/40,000 ep 0 loss 1.1911 lr 5.10e-05 75,773 tok/s mem 1.0GB eta 0.0h
+step 39,400/40,000 ep 0 loss 1.1892 lr 5.06e-05 74,413 tok/s mem 1.0GB eta 0.0h
+step 39,600/40,000 ep 0 loss 1.1897 lr 5.03e-05 76,402 tok/s mem 1.0GB eta 0.0h
+step 39,800/40,000 ep 0 loss 1.1893 lr 5.01e-05 69,064 tok/s mem 1.0GB eta 0.0h
+step 40,000/40,000 ep 0 loss 1.1911 lr 5.00e-05 67,339 tok/s mem 1.0GB eta 0.0h
+  dev (2000 lines): CER 0.0778 WER 0.1593 EM 21.25%  *best*
+    src: fe nahr snake elsofaly - akbar rafed lnahr colombia - arba3 sodood belzata, etbnu ma ben 1961 w1975, kan lehom ta'ther m
+    hyp: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+    ref: في نهر سنيك السفلي - أكبر رافد لنهر كولومبيا - أربع سدود بالذات، اتبنوا ما بين ١٩٦١ و١٩٧٥، كان ليهم تأثير مدمر على عدد ا
+finished at step 40000, best dev-sample CER 0.0778. Models in C:\Users\VICTUS\Desktop\Engineering\Sem 9\NLP\Project\arabizi-nlp\models\s_drop1
+train segments: 5,361,687 (5,361,460 kept), cache meta: {'lines': 4889577, 'lines_kept_whole': 4578163, 'lines_segmented': 310321, 'lines_dropped': 1093, 'segments': 5361687, 'src_chars_total': 1044960891, 'src_chars_dropped': 10904595, 'max_len': 512, 'src_chars_dropped_pct': 1.044}
+model: bilstm, parameters: 8.39M
+resumed from step 40000 (epoch 0, batch 40000, best dev CER 0.0778, 2.35 h already trained)
+66,821 batches per epoch, 40,000 steps planned
+finished at step 40001, best dev-sample CER 0.0778. Models in C:\Users\VICTUS\Desktop\Engineering\Sem 9\NLP\Project\arabizi-nlp\models\s_drop1
+train segments: 5,361,687 (5,361,460 kept), cache meta: {'lines': 4889577, 'lines_kept_whole': 4578163, 'lines_segmented': 310321, 'lines_dropped': 1093, 'segments': 5361687, 'src_chars_total': 1044960891, 'src_chars_dropped': 10904595, 'max_len': 512, 'src_chars_dropped_pct': 1.044}
+model: bilstm, parameters: 8.39M
+resumed from step 40001 (epoch 0, batch 40001, best dev CER 0.0778, 2.35 h already trained)
+66,821 batches per epoch, 40,000 steps planned
+finished at step 40002, best dev-sample CER 0.0778. Models in C:\Users\VICTUS\Desktop\Engineering\Sem 9\NLP\Project\arabizi-nlp\models\s_drop1
+train segments: 5,361,687 (5,361,460 kept), cache meta: {'lines': 4889577, 'lines_kept_whole': 4578163, 'lines_segmented': 310321, 'lines_dropped': 1093, 'segments': 5361687, 'src_chars_total': 1044960891, 'src_chars_dropped': 10904595, 'max_len': 512, 'src_chars_dropped_pct': 1.044}
+model: bilstm, parameters: 8.39M
+resumed from step 40002 (epoch 0, batch 40002, best dev CER 0.0778, 2.35 h already trained)
+66,821 batches per epoch, 40,000 steps planned
+finished at step 40003, best dev-sample CER 0.0778. Models in C:\Users\VICTUS\Desktop\Engineering\Sem 9\NLP\Project\arabizi-nlp\models\s_drop1

@@ -14,7 +14,7 @@ Decisions applied (see results/preprocessing_report.md):
     3. TA note 4: remove emoji from both sides
     4. TA notes 2+3: Arabic words in Franco / English words in the target are removed
        together with their partner word (remove_foreign_word_pairs in
-       src/preprocessing/split.py: exact match, then fuzzy within 1 letter);
+       src/preprocessing/word_pairs.py: exact match, then fuzzy within 1 letter);
        a line with no confident partner is dropped
     5. TA note 5: Western (and Persian) digits in the TARGET -> Arabic-Indic ٠-٩
 
@@ -49,12 +49,7 @@ sys.path.insert(0, os.path.join(HERE, "preprocessing"))
 from charsets import RE_ARABIC_LETTER, RE_EMOJI, RE_LATIN  # noqa: E402
 from normalize import western_to_arabic_digits  # noqa: E402
 from align_fast import align_lines  # noqa: E402  (cached, identical output to preprocessing/align.py)
-import importlib.util as _ilu  # noqa: E402
-# Load the teammate's preprocessing/split.py by path: src/split.py (our dev split) has the same module name.
-_spec = _ilu.spec_from_file_location("teammate_split", os.path.join(HERE, "preprocessing", "split.py"))
-_teammate_split = _ilu.module_from_spec(_spec)
-_spec.loader.exec_module(_teammate_split)
-remove_foreign_word_pairs = _teammate_split.remove_foreign_word_pairs  # teammate code, unchanged
+from word_pairs import remove_foreign_word_pairs  # noqa: E402  (teammate code, moved unchanged)
 
 MAX_ARABIC_SHARE = 0.30
 ALIGN_MIN_SIM, RATIO_MIN, RATIO_MAX = 0.6, 0.5, 1.3

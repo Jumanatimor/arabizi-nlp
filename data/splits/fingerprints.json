@@ -1,0 +1,58 @@
+{
+  "data/dataset.csv": {
+    "bytes": 3249650003,
+    "md5": "d3494a451d4d72e815a708460d366527"
+  },
+  "data/splits/train_ids.txt": {
+    "bytes": 3916528,
+    "md5": "5ff4e60193747e22630754602a65eb0a"
+  },
+  "data/splits/dev_ids.txt": {
+    "bytes": 78000,
+    "md5": "02e2e29b67fbb15597c85f4b881c173b"
+  },
+  "data/splits/test_internal_ids.txt": {
+    "bytes": 77931,
+    "md5": "065691b13081fd4fcc68de299109f2e5"
+  },
+  "data/train.csv": {
+    "bytes": 5499798849,
+    "md5": "01b9a925c3e8e2871b29065190832765"
+  },
+  "data/dev.csv": {
+    "bytes": 110300955,
+    "md5": "29b9e5ec991f2d2986b3b802bc50a6be"
+  },
+  "data/test_internal.csv": {
+    "bytes": 110091838,
+    "md5": "88ba40cbad086ea603d3b6a5b9288fa4"
+  },
+  "data/dev_articles.csv": {
+    "bytes": 113226109,
+    "md5": "2908bbfc8fd51d335c375e6af286895e"
+  },
+  "data/test_internal_articles.csv": {
+    "bytes": 113110814,
+    "md5": "7e57bb84d576d76e34918b7a8acf5a0f"
+  },
+  "data/train_norm.csv": {
+    "bytes": 2746578938,
+    "md5": "a16f813cae749ca7d9791d2f958d9762"
+  },
+  "data/dev_norm.csv": {
+    "bytes": 55077565,
+    "md5": "17911700ab9ed7e52c8ebf6b7990698b"
+  },
+  "data/test_internal_norm.csv": {
+    "bytes": 54972547,
+    "md5": "edc1c53fc73687e25cda451cb0488d7b"
+  },
+  "data/vocab_src.json": {
+    "bytes": 17025,
+    "md5": "b31a16d3c3b34dc50d071d9f6f5527cd"
+  },
+  "data/vocab_tgt.json": {
+    "bytes": 23077,
+    "md5": "3e7db809f3b2f9899932f11516707184"
+  }
+}
