@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import predict  # noqa: E402
 
 
-def fake(lines, runs, beam=3, ckpt="", device=None):
+def fake(lines, runs, beam=3, ckpt="", device=None, mode="average"):
     return [f"<{l}>" if l else "" for l in lines]
 
 

@@ -7,13 +7,14 @@ with a newline.
 Usage (repo root)
     python src/predict.py --text "ana 3ayza aroo7 el gam3a"
     python src/predict.py --input test.csv --output submission.csv --runs bilstm_v1 --beam 3
-    python src/predict.py --input test.csv --output submission.csv --runs t_27M wide_v2 --beam 3   # consensus
+    python src/predict.py --input test.csv --output submission.csv --runs full_27M wide_v2 --beam 3   # together
     python src/predict.py --input data/dev_articles.csv --output out.csv --runs bilstm_v1 --limit 100 --score
 
 Input   .csv with a Franco column (and normally an ID column), or .txt with one text per line.
 Output  .csv with ID and the prediction (--out_col, default "Egyptian"), UTF-8; or .txt for .txt output names.
 Models  models/<run>/best.pt, or weights.pt if best.pt is missing (--ckpt to choose).
-Several runs: for every line, the prediction closest to the other models' predictions is kept (character edit
+Several runs, --mode average (default): the models write together, averaging their probabilities at every character
+(src/ensemble.py). --mode consensus: for every line, the prediction closest to the other models' predictions is kept (character edit
 distance). Ties go to the run named first, so put the best model first. With 2 runs every line is a tie, so
 consensus needs at least 3.
 --score compares with the Egyptian column, if the input has one (for testing on dev).
@@ -58,12 +59,23 @@ def consensus(candidates: list[str]) -> str:
     return min(candidates, key=lambda a: sum(levenshtein(a, b) for b in candidates))
 
 
-def predict_lines(lines: list[str], runs: list[str], beam: int = 3, ckpt: str = "", device=None) -> list[str]:
+def predict_lines(lines: list[str], runs: list[str], beam: int = 3, ckpt: str = "", device=None,
+                  mode: str = "average") -> list[str]:
     """Normalized Franco lines -> Arabic lines (same length and order)."""
     import torch
     from train_bilstm import transliterate_lines
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     unique = list(dict.fromkeys(l for l in lines if l))                  # repeated lines are decoded once
+    if mode == "average" and len(runs) > 1 and unique:
+        from ensemble import EnsembleModel
+        t0, models = time.time(), []
+        for run in runs:
+            model, vs, vt, max_len = load_model(run, ckpt, device)
+            models.append(model)
+        out = transliterate_lines(EnsembleModel(models), unique, vs, vt, device, max_len, beam=beam)
+        print(f"{' + '.join(runs)}: {len(unique):,} lines in {time.time() - t0:.0f}s on {device.type}, beam {beam}")
+        best = dict(zip(unique, out))
+        return [best.get(l, "") for l in lines]
     per_run = []
     for run in runs:
         t0 = time.time()
@@ -88,9 +100,10 @@ def split_rows(texts: list[str], cfg: dict, keep_blank: bool = False):
     return lines, counts
 
 
-def predict_texts(texts: list[str], runs: list[str], beam: int = 3, ckpt: str = "", keep_blank: bool = False):
+def predict_texts(texts: list[str], runs: list[str], beam: int = 3, ckpt: str = "", keep_blank: bool = False,
+                  mode: str = "average"):
     lines, counts = split_rows(texts, load_config(os.path.join(ROOT, "configs", "normalize.json")), keep_blank)
-    preds, out, k = predict_lines(lines, runs, beam, ckpt), [], 0
+    preds, out, k = predict_lines(lines, runs, beam, ckpt, mode=mode), [], 0
     for n in counts:
         out.append("\n".join(preds[k:k + n]))
         k += n
@@ -149,6 +162,7 @@ def main():
     ap.add_argument("--input")
     ap.add_argument("--output")
     ap.add_argument("--runs", nargs="+", default=["bilstm_v1"], help="model folder names, best one first")
+    ap.add_argument("--mode", choices=["average", "consensus"], default="average", help="how to combine several runs")
     ap.add_argument("--ckpt", default="", help="file name inside the model folder (default best.pt, then weights.pt)")
     ap.add_argument("--beam", type=int, default=3, help="1 = greedy")
     ap.add_argument("--col", default="Franco")
@@ -161,14 +175,14 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     if args.text is not None:
-        print(predict_texts([args.text], args.runs, args.beam, args.ckpt, args.keep_blank_lines)[0])
+        print(predict_texts([args.text], args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode)[0])
         return
     if not args.input or not args.output:
         ap.error("give --text, or both --input and --output")
     if os.path.abspath(args.input) == os.path.abspath(args.output):
         ap.error("--output would overwrite --input")
     ids, texts, refs = read_input(args.input, args.col, args.id_col, args.limit)
-    preds = predict_texts(texts, args.runs, args.beam, args.ckpt, args.keep_blank_lines)
+    preds = predict_texts(texts, args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode)
     if len(preds) != len(ids):
         raise SystemExit(f"internal error: {len(ids)} rows in, {len(preds)} out")
     write_output(args.output, ids, preds, args.id_col, args.out_col)
