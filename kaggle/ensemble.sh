@@ -6,6 +6,7 @@ source "$(dirname "$0")/setup.sh" 1
 for r in "$@"; do
   f=$(find -L "$IN" -path "*/$r/best.pt" | head -1)
   [ -n "$f" ] || f=$(find -L "$IN" -path "*/$r/weights.pt" | head -1)
+  [ -n "$f" ] || [ ! -f "models/$r/weights.pt" ] || { echo "$r <- repo"; continue; }
   [ -n "$f" ] || { echo "STOP: no best.pt for $r under Input. Found:"; find -L "$IN" -name "*.pt"; exit 1; }
   mkdir -p "models/$r"; ln -sf "$f" "models/$r/"
   echo "$r <- $f"
