@@ -18,7 +18,7 @@ for s in "$@"; do
   python src/char_data.py --max_len 512 --split "$s" | tail -3 || exit 1
 done
 
-SHOW="parameters|planned|resumed|dev \(|rror|finished"
+SHOW="initialised|parameters|planned|resumed|dev \(|rror|finished"
 show() { grep --line-buffered -E "$SHOW" | sed -u "s/^/[$1] /"; }
 
 # Continue a run from an earlier session: add that notebook's output under Input.
