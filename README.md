@@ -76,7 +76,16 @@ and full dev evaluation of the systems in the first table.
    (commands under "Remaining work").
 2. **Beam search on the full dev set.** On the 2,000-line sample, beam 3 took `bilstm_v1` from 7.17% to 7.07% CER.
 3. **`test_internal`**: no system has been scored on it. Use it once, for the final system.
-4. `demo/app.py`, `src/predict.py` and `src/train.py` are empty placeholders.
+4. `src/predict.py` and `src/train.py` are empty placeholders (the demo is `demo/app.py`).
+
+## Live demo
+```bash
+python demo/app.py            # opens http://127.0.0.1:8000: type Franco, get Egyptian Arabic
+python demo/app.py --cli      # terminal-only fallback
+```
+Needs only `torch` and the committed `models/*/weights.pt` (no dataset, no extra packages, works offline). The page lets
+you switch model (BiLSTM / Transformer / wide BiLSTM), choose greedy or beam search, compare all models side by side,
+and click ready-made examples.
 
 ## Quick start: use the trained models (no dataset or training needed)
 ```bash
