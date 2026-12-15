@@ -60,7 +60,7 @@ def consensus(candidates: list[str]) -> str:
 
 
 def predict_lines(lines: list[str], runs: list[str], beam: int = 3, ckpt: str = "", device=None,
-                  mode: str = "average") -> list[str]:
+                  mode: str = "average", len_pen: float = 1.0, seg_len: int = 0) -> list[str]:
     """Normalized Franco lines -> Arabic lines (same length and order)."""
     import torch
     from train_bilstm import transliterate_lines
@@ -72,7 +72,8 @@ def predict_lines(lines: list[str], runs: list[str], beam: int = 3, ckpt: str = 
         for run in runs:
             model, vs, vt, max_len = load_model(run, ckpt, device)
             models.append(model)
-        out = transliterate_lines(EnsembleModel(models), unique, vs, vt, device, max_len, beam=beam)
+        out = transliterate_lines(EnsembleModel(models), unique, vs, vt, device, seg_len or max_len, beam=beam,
+                                  len_pen=len_pen)
         print(f"{' + '.join(runs)}: {len(unique):,} lines in {time.time() - t0:.0f}s on {device.type}, beam {beam}")
         best = dict(zip(unique, out))
         return [best.get(l, "") for l in lines]
@@ -80,7 +81,8 @@ def predict_lines(lines: list[str], runs: list[str], beam: int = 3, ckpt: str = 
     for run in runs:
         t0 = time.time()
         model, vs, vt, max_len = load_model(run, ckpt, device)
-        per_run.append(transliterate_lines(model, unique, vs, vt, device, max_len, beam=beam) if unique else [])
+        per_run.append(transliterate_lines(model, unique, vs, vt, device, seg_len or max_len, beam=beam,
+                                           len_pen=len_pen) if unique else [])
         print(f"{run}: {len(unique):,} lines in {time.time() - t0:.0f}s on {device.type}, beam {beam}", flush=True)
         del model
     best = {f: consensus(list(c)) for f, *c in zip(unique, *per_run)}
@@ -101,9 +103,9 @@ def split_rows(texts: list[str], cfg: dict, keep_blank: bool = False):
 
 
 def predict_texts(texts: list[str], runs: list[str], beam: int = 3, ckpt: str = "", keep_blank: bool = False,
-                  mode: str = "average"):
+                  mode: str = "average", len_pen: float = 1.0, seg_len: int = 0):
     lines, counts = split_rows(texts, load_config(os.path.join(ROOT, "configs", "normalize.json")), keep_blank)
-    preds, out, k = predict_lines(lines, runs, beam, ckpt, mode=mode), [], 0
+    preds, out, k = predict_lines(lines, runs, beam, ckpt, mode=mode, len_pen=len_pen, seg_len=seg_len), [], 0
     for n in counts:
         out.append("\n".join(preds[k:k + n]))
         k += n
@@ -165,6 +167,9 @@ def main():
     ap.add_argument("--mode", choices=["average", "consensus"], default="average", help="how to combine several runs")
     ap.add_argument("--ckpt", default="", help="file name inside the model folder (default best.pt, then weights.pt)")
     ap.add_argument("--beam", type=int, default=3, help="1 = greedy")
+    ap.add_argument("--len_pen", type=float, default=1.0, help="beam search length normalisation exponent")
+    ap.add_argument("--seg_len", type=int, default=0, help="cut long lines into pieces of at most this many chars "
+                                                           "(default: the model's max_len, 512)")
     ap.add_argument("--col", default="Franco")
     ap.add_argument("--id_col", default="ID")
     ap.add_argument("--out_col", default="Egyptian")
@@ -175,14 +180,15 @@ def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     if args.text is not None:
-        print(predict_texts([args.text], args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode)[0])
+        print(predict_texts([args.text], args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode,
+                            args.len_pen, args.seg_len)[0])
         return
     if not args.input or not args.output:
         ap.error("give --text, or both --input and --output")
     if os.path.abspath(args.input) == os.path.abspath(args.output):
         ap.error("--output would overwrite --input")
     ids, texts, refs = read_input(args.input, args.col, args.id_col, args.limit)
-    preds = predict_texts(texts, args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode)
+    preds = predict_texts(texts, args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode, args.len_pen, args.seg_len)
     if len(preds) != len(ids):
         raise SystemExit(f"internal error: {len(ids)} rows in, {len(preds)} out")
     write_output(args.output, ids, preds, args.id_col, args.out_col)
