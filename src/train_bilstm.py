@@ -315,7 +315,18 @@ def train(args):
     keep = np.nonzero((cache.src_len > 0) & (cache.tgt_len > 0) & (cache.tgt_len <= int(1.5 * args.max_len)))[0]
     print(f"train segments: {len(cache):,} ({len(keep):,} kept), cache meta: {cache.meta}")
 
+    init = None
+    if args.init_from and not os.path.exists(os.path.join(ROOT, "models", args.run, "last.pt")):
+        # fine-tuning: start from a trained model (its architecture is taken from the checkpoint)
+        init = torch.load(args.init_from, map_location="cpu", weights_only=False)
+        args.arch = init["args"].get("arch", "bilstm")
+        for k in ARCH_KEYS[args.arch] + ["dropout"]:
+            setattr(args, k, init["args"][k])
     model = build_model(args, vs, vt).to(device)
+    if init is not None:
+        model.load_state_dict(init["model"])     # 16-bit weights.pt is copied into the 32-bit model
+        print(f"initialised from {args.init_from} (step {init.get('step', '?')})")
+        del init
     n_params = sum(p.numel() for p in model.parameters())
     print(f"model: {args.arch}, parameters: {n_params / 1e6:.2f}M")
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
@@ -564,6 +575,7 @@ def main():
     ap.add_argument("--clip", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--restart", action="store_true", help="ignore an existing last.pt")
+    ap.add_argument("--init_from", default="", help="fine-tune: start from this checkpoint's weights (fresh optimizer)")
     # logging / eval
     ap.add_argument("--log_every", type=int, default=200)
     ap.add_argument("--eval_every", type=int, default=5000)
