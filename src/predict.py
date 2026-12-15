@@ -60,19 +60,20 @@ def consensus(candidates: list[str]) -> str:
 
 
 def predict_lines(lines: list[str], runs: list[str], beam: int = 3, ckpt: str = "", device=None,
-                  mode: str = "average", len_pen: float = 1.0, seg_len: int = 0) -> list[str]:
+                  mode: str = "average", len_pen: float = 1.0, seg_len: int = 0, weights=None,
+                  avg: str = "prob", mbr: bool = False) -> list[str]:
     """Normalized Franco lines -> Arabic lines (same length and order)."""
     import torch
     from train_bilstm import transliterate_lines
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     unique = list(dict.fromkeys(l for l in lines if l))                  # repeated lines are decoded once
-    if mode == "average" and len(runs) > 1 and unique:
+    if mode == "average" and (len(runs) > 1 or mbr) and unique:
         from ensemble import EnsembleModel
         t0, models = time.time(), []
         for run in runs:
             model, vs, vt, max_len = load_model(run, ckpt, device)
             models.append(model)
-        out = transliterate_lines(EnsembleModel(models), unique, vs, vt, device, seg_len or max_len, beam=beam,
+        out = transliterate_lines(EnsembleModel(models, weights, avg, mbr), unique, vs, vt, device, seg_len or max_len, beam=beam,
                                   len_pen=len_pen)
         print(f"{' + '.join(runs)}: {len(unique):,} lines in {time.time() - t0:.0f}s on {device.type}, beam {beam}")
         best = dict(zip(unique, out))
@@ -103,9 +104,11 @@ def split_rows(texts: list[str], cfg: dict, keep_blank: bool = False):
 
 
 def predict_texts(texts: list[str], runs: list[str], beam: int = 3, ckpt: str = "", keep_blank: bool = False,
-                  mode: str = "average", len_pen: float = 1.0, seg_len: int = 0):
+                  mode: str = "average", len_pen: float = 1.0, seg_len: int = 0, weights=None,
+                  avg: str = "prob", mbr: bool = False):
     lines, counts = split_rows(texts, load_config(os.path.join(ROOT, "configs", "normalize.json")), keep_blank)
-    preds, out, k = predict_lines(lines, runs, beam, ckpt, mode=mode, len_pen=len_pen, seg_len=seg_len), [], 0
+    preds, out, k = predict_lines(lines, runs, beam, ckpt, mode=mode, len_pen=len_pen, seg_len=seg_len,
+                                        weights=weights, avg=avg, mbr=mbr), [], 0
     for n in counts:
         out.append("\n".join(preds[k:k + n]))
         k += n
@@ -167,6 +170,12 @@ def main():
     ap.add_argument("--mode", choices=["average", "consensus"], default="average", help="how to combine several runs")
     ap.add_argument("--ckpt", default="", help="file name inside the model folder (default best.pt, then weights.pt)")
     ap.add_argument("--beam", type=int, default=3, help="1 = greedy")
+    ap.add_argument("--weights", type=float, nargs="+", default=None,
+                    help="ensemble: one weight per run, e.g. 1 1 2 (default equal)")
+    ap.add_argument("--avg", choices=["prob", "geometric"], default="prob",
+                    help="ensemble: average probabilities (default) or log-probabilities")
+    ap.add_argument("--mbr", action="store_true",
+                    help="beam search: choose the candidate closest to the other candidates (minimum Bayes risk)")
     ap.add_argument("--len_pen", type=float, default=1.0, help="beam search length normalisation exponent")
     ap.add_argument("--seg_len", type=int, default=0, help="cut long lines into pieces of at most this many chars "
                                                            "(default: the model's max_len, 512)")
@@ -181,14 +190,16 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     if args.text is not None:
         print(predict_texts([args.text], args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode,
-                            args.len_pen, args.seg_len)[0])
+                            args.len_pen, args.seg_len, args.weights, args.avg,
+                            args.mbr)[0])
         return
     if not args.input or not args.output:
         ap.error("give --text, or both --input and --output")
     if os.path.abspath(args.input) == os.path.abspath(args.output):
         ap.error("--output would overwrite --input")
     ids, texts, refs = read_input(args.input, args.col, args.id_col, args.limit)
-    preds = predict_texts(texts, args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode, args.len_pen, args.seg_len)
+    preds = predict_texts(texts, args.runs, args.beam, args.ckpt, args.keep_blank_lines, args.mode, args.len_pen, args.seg_len,
+                          args.weights, args.avg, args.mbr)
     if len(preds) != len(ids):
         raise SystemExit(f"internal error: {len(ids)} rows in, {len(preds)} out")
     write_output(args.output, ids, preds, args.id_col, args.out_col)

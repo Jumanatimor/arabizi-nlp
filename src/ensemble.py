@@ -72,11 +72,17 @@ def _stepper(model, *a):
 
 
 class EnsembleModel:
-    def __init__(self, models, weights=None):
+    def __init__(self, models, weights=None, avg: str = "prob", mbr: bool = False):
+        """avg="prob": weighted mean of the probabilities. avg="geometric": weighted mean of the log-probabilities
+        (renormalised), so a confident model counts more."""
         w = torch.tensor([float(x) for x in (weights or [1.0] * len(models))])
         if len(w) != len(models) or (w < 0).any() or w.sum() <= 0:
             raise ValueError("need one non-negative weight per model")
-        self.models, self.logw = list(models), torch.log(w / w.sum()).tolist()
+        if avg not in ("prob", "geometric"):
+            raise ValueError("avg must be prob or geometric")
+        w = w / w.sum()
+        self.models, self.avg, self.w, self.logw = list(models), avg, w.tolist(), torch.log(w).tolist()
+        self.mbr = mbr                   # beam: pick the candidate closest to the others (minimum Bayes risk)
 
     def eval(self):
         for m in self.models:
@@ -101,9 +107,11 @@ class EnsembleModel:
         y = torch.full((B * k, 1), BOS, dtype=torch.long, device=dev)
         base = (torch.arange(B, device=dev) * k).unsqueeze(1)
         for t in range(max_out):
-            # log of the weighted average probability
-            logp = torch.logsumexp(torch.stack([torch.log_softmax(s.step(y, t).float(), -1) + w
-                                                for s, w in zip(steppers, self.logw)]), 0)
+            lps = [torch.log_softmax(s.step(y, t).float(), -1) for s in steppers]
+            if self.avg == "prob":       # log of the weighted average probability
+                logp = torch.logsumexp(torch.stack([lp + w for lp, w in zip(lps, self.logw)]), 0)
+            else:                        # weighted average log-probability, renormalised
+                logp = torch.log_softmax(sum(lp * w for lp, w in zip(lps, self.w)), -1)
             V = logp.size(-1)
             logp[done] = NEG
             logp[done, PAD] = 0.0
@@ -124,7 +132,30 @@ class EnsembleModel:
         norm = (scores / lengths.clamp(min=1).pow(len_pen)).view(B, k)
         norm = norm.masked_fill(~done.view(B, k), NEG)
         norm = torch.where(done.view(B, k).any(1, keepdim=True), norm, scores.view(B, k))
+        if self.mbr and k > 1:
+            return toks[self._mbr_pick(toks.view(B, k, -1), scores.view(B, k), done.view(B, k), norm) + base.squeeze(1)]
         return toks[norm.argmax(1) + base.squeeze(1)]
+
+    @staticmethod
+    def _mbr_pick(toks, scores, done, norm):
+        """For every input, the beam candidate with the smallest expected edit distance to the other candidates,
+        each weighted by its probability (exp of its total log-probability). Falls back to the best score."""
+        from rapidfuzz.distance import Levenshtein
+        B, k, _ = toks.shape
+        t, s, d = toks.tolist(), scores.float().cpu(), done.cpu()
+        pick = norm.argmax(1).tolist()
+        for b in range(B):
+            ok = [i for i in range(k) if d[b, i]]
+            if len(ok) < 2:
+                continue
+            p = torch.softmax(s[b, ok], 0).tolist()
+            seqs = []
+            for i in ok:
+                row = t[b][i]
+                seqs.append(row[:row.index(EOS)] if EOS in row else row)
+            risk = [sum(pj * Levenshtein.distance(a, c) for pj, c in zip(p, seqs)) for a in seqs]
+            pick[b] = ok[min(range(len(ok)), key=lambda j: (risk[j], -p[j]))]
+        return torch.tensor(pick, device=toks.device)
 
 
 def main():
