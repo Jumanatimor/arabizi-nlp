@@ -110,7 +110,6 @@ PAGE = r"""<!DOCTYPE html>
        font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
   .wrap{max-width:1120px;margin:0 auto;padding:40px 24px 32px}
   header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
   h1{margin:4px 0 6px;font-size:34px;line-height:1.15;font-weight:700}
   .sub{color:var(--muted);margin:0;max-width:640px}
   .stats{display:flex;gap:10px}
@@ -168,7 +167,6 @@ PAGE = r"""<!DOCTYPE html>
 <div class="wrap">
   <header>
     <div>
-      <div class="eyebrow">CMPS454 · NLP Project</div>
       <h1>Franco → Egyptian Arabic</h1>
       <p class="sub">Character-level neural transliteration of Egyptian Arabizi (Latin letters + digits like 2, 3, 5, 7)
         into Arabic script, keeping the dialect.</p>
