@@ -6,8 +6,10 @@ Runs a small local web page (Python standard library only, works offline) on top
     python demo/app.py --port 8080 --no-browser
     python demo/app.py --cli           # terminal-only fallback: type Franco, get Arabic
 
-Models: models/<run>/weights.pt for bilstm_v1 (best), transformer_v1 and s_wide. Same pipeline as evaluation:
-normalize_franco (configs/normalize.json) -> char seq2seq -> Arabic, line by line.
+Models: our final system, the ensemble of cont_wide_v2 + cont_wide_s2 (BiLSTM + attention) and cont_full_47M
+(Transformer), decoded together (averaged probabilities). Each of the three can also be chosen alone.
+Same pipeline as the competition submission: normalize_franco (configs/normalize.json) -> char seq2seq -> Arabic,
+line by line.
 """
 from __future__ import annotations
 
@@ -30,12 +32,16 @@ os.chdir(ROOT)  # vocab / config loaders use repo-relative paths
 from normalize import load_config, normalize_franco  # noqa: E402
 from train_bilstm import build_model, load_vocabs, transliterate_lines  # noqa: E402
 
-# Dev-set scores from README (full dev set, 97,394 lines, greedy decoding, data v1).
+from ensemble import EnsembleModel  # noqa: E402
+
+ENSEMBLE_RUNS = ["cont_wide_v2", "cont_wide_s2", "cont_full_47M"]
 MODELS = {
-    "bilstm_v1": {"name": "BiLSTM + attention", "tag": "best", "cer": 7.18, "wer": 14.76},
-    "transformer_v1": {"name": "Transformer", "tag": "", "cer": 7.34, "wer": 15.70},
-    "s_wide": {"name": "BiLSTM (wide)", "tag": "", "cer": 7.42, "wer": 15.41},
+    "ensemble": {"name": "Ensemble of 3 models", "tag": "best"},
+    "cont_wide_v2": {"name": "BiLSTM + attention (wide_v2)", "tag": ""},
+    "cont_wide_s2": {"name": "BiLSTM + attention (wide_s2)", "tag": ""},
+    "cont_full_47M": {"name": "Transformer (47M)", "tag": ""},
 }
+DEFAULT = "ensemble"
 MAX_CHARS = 5000
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -45,19 +51,28 @@ _loaded: dict[str, tuple] = {}
 _lock = threading.Lock()
 
 
+def _load_one(run: str):
+    ck = torch.load(os.path.join(ROOT, "models", run, "weights.pt"), map_location=DEVICE, weights_only=True)
+    args = argparse.Namespace(**ck["args"])
+    model = build_model(args, VS, VT).to(DEVICE)
+    # weights.pt stores 16-bit weights; the model runs in 32-bit
+    model.load_state_dict({k: v.float() if v.is_floating_point() else v for k, v in ck["model"].items()})
+    model.eval()
+    return model, args
+
+
 def get_model(run: str):
+    """One model, or the ensemble ("ensemble"): the three models write each character together."""
     with _lock:
-        if run not in _loaded:
-            ck = torch.load(os.path.join(ROOT, "models", run, "weights.pt"), map_location=DEVICE, weights_only=True)
-            args = argparse.Namespace(**ck["args"])
-            model = build_model(args, VS, VT).to(DEVICE)
-            model.load_state_dict(ck["model"])
-            model.eval()
-            _loaded[run] = (model, args)
+        for r in (ENSEMBLE_RUNS if run == "ensemble" else [run]):
+            if r not in _loaded:
+                _loaded[r] = _load_one(r)
+        if run == "ensemble" and run not in _loaded:
+            _loaded[run] = (EnsembleModel([_loaded[r][0] for r in ENSEMBLE_RUNS]), _loaded[ENSEMBLE_RUNS[0]][1])
         return _loaded[run]
 
 
-def transliterate(text: str, run: str = "bilstm_v1", beam: int = 3) -> dict:
+def transliterate(text: str, run: str = DEFAULT, beam: int = 3) -> dict:
     model, args = get_model(run)
     t0 = time.perf_counter()
     raw_lines = text.replace("\r\n", "\n").split("\n")
@@ -158,16 +173,12 @@ PAGE = r"""<!DOCTYPE html>
       <p class="sub">Character-level neural transliteration of Egyptian Arabizi (Latin letters + digits like 2, 3, 5, 7)
         into Arabic script, keeping the dialect.</p>
     </div>
-    <div class="stats">
-      <div class="stat"><b id="s-cer">7.18%</b><span>dev CER</span></div>
-      <div class="stat"><b id="s-wer">14.76%</b><span>dev WER</span></div>
-      <div class="stat"><b>97k</b><span>dev lines</span></div>
-    </div>
   </header>
 
   <div class="controls">
     <select id="model" aria-label="Model"></select>
     <select id="beam" aria-label="Decoding">
+      <option value="5">Beam search (k=5)</option>
       <option value="3" selected>Beam search (k=3)</option>
       <option value="1">Greedy</option>
     </select>
@@ -191,8 +202,8 @@ PAGE = r"""<!DOCTYPE html>
   </div>
 
   <div class="compare" id="cmpbox">
-    <h3>Model comparison <span style="text-transform:none;letter-spacing:0">· words that differ from the best model are highlighted</span></h3>
-    <table><thead><tr><th style="width:30%">Model</th><th style="width:12%">Dev CER</th><th>Output</th></tr></thead>
+    <h3>Model comparison <span style="text-transform:none;letter-spacing:0">· words that differ from the ensemble are highlighted</span></h3>
+    <table><thead><tr><th style="width:30%">Model</th><th>Output</th></tr></thead>
       <tbody id="cmprows"></tbody></table>
   </div>
 
@@ -230,7 +241,7 @@ $("dev").textContent = "__DEVICE__";
 
 for (const [run, m] of Object.entries(MODELS)) {
   const o = document.createElement("option");
-  o.value = run; o.textContent = m.name + (m.tag ? "  (best)" : "") + "  ·  CER " + m.cer + "%";
+  o.value = run; o.textContent = m.name + (m.tag ? "  (best)" : "");
   $("model").appendChild(o);
 }
 for (const ex of EXAMPLES) {
@@ -240,8 +251,6 @@ for (const ex of EXAMPLES) {
   $("chips").appendChild(c);
 }
 $("model").onchange = () => {
-  const m = MODELS[$("model").value];
-  $("s-cer").textContent = m.cer + "%"; $("s-wer").textContent = m.wer + "%";
   if ($("src").value.trim()) run();
 };
 $("beam").onchange = () => { if ($("src").value.trim()) run(); };
@@ -289,11 +298,11 @@ async function run() {
     if ($("cmp").checked) {
       const rows = [];
       for (const run of Object.keys(MODELS)) rows.push([run, run === model ? j : await call(text, run, beam)]);
-      const ref = rows.find(r => r[0] === "bilstm_v1")[1].arabic;
+      const ref = rows.find(r => r[0] === "ensemble")[1].arabic;
       $("cmprows").innerHTML = rows.map(([run, r]) => {
         const m = MODELS[run];
-        return `<tr><td>${m.name}${m.tag ? '<span class="badge">best</span>' : ""}</td><td>${m.cer}%</td>` +
-               `<td class="ar">${run === "bilstm_v1" ? esc(r.arabic) : highlight(r.arabic, ref)}</td></tr>`;
+        return `<tr><td>${m.name}${m.tag ? '<span class="badge">best</span>' : ""}</td>` +
+               `<td class="ar">${run === "ensemble" ? esc(r.arabic) : highlight(r.arabic, ref)}</td></tr>`;
       }).join("");
     }
   } catch (e) {
@@ -336,7 +345,7 @@ class Handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length", 0))
             req = json.loads(self.rfile.read(n).decode("utf-8"))
             text = str(req.get("text", ""))[:MAX_CHARS]
-            run = req.get("model", "bilstm_v1")
+            run = req.get("model", DEFAULT)
             if run not in MODELS:
                 return self._json(400, {"error": f"unknown model {run}"})
             beam = max(1, min(5, int(req.get("beam", 3))))
@@ -346,7 +355,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def cli(run: str, beam: int):
-    print(f"Franco -> Arabic  ({MODELS[run]['name']}, dev CER {MODELS[run]['cer']}%).  Empty line or Ctrl+C to quit.\n")
+    print(f"Franco -> Arabic  ({MODELS[run]['name']}).  Empty line or Ctrl+C to quit.\n")
     while True:
         try:
             line = input("franco> ")
@@ -364,7 +373,7 @@ def main():
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-browser", action="store_true")
     ap.add_argument("--cli", action="store_true", help="terminal mode instead of the web page")
-    ap.add_argument("--model", default="bilstm_v1", choices=list(MODELS))
+    ap.add_argument("--model", default=DEFAULT, choices=list(MODELS))
     ap.add_argument("--beam", type=int, default=3)
     a = ap.parse_args()
 
